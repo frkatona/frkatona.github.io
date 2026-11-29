@@ -1,4 +1,4 @@
-/* Economy reviewed: 2026-11-04, through the 2026-10-30 gameplay patch.
+/* Economy reviewed: 2026-11-29, through the 2026-11-27 follow-up patch.
  * Curated hero-guide snapshot: 2026-10-12. No live API or game connection.
  * Formulas are full, unshared bounties. Fractions are retained for plotting.
  * Guide milestones are editorial build advice; their minute marks are our model,
@@ -68,7 +68,7 @@
     killDistribution: "https://www.dltimes.com/articles/deadlock-comeback-system",
     rift: "https://deadlock.wiki/Unstable_Rift",
     urn: "https://deadlock.wiki/Soul_Urn",
-    patch: "https://store.steampowered.com/news/app/1422450/view/680765564125186045",
+    patch: "https://store.steampowered.com/news/app/1422450/view/680768104678032838",
   };
   // Representative composition means, NOT a census weighted by map locations.
   // Medium: mean of [2S+M, S+2M, 3M]. Large: mean of [L+2M, 3L].
@@ -77,6 +77,16 @@
     "medium-camp": { start: 5, small: 1, medium: 2, large: 0 },
     "large-camp": { start: 8, small: 0, medium: 1, large: 2 },
   });
+  const rewardRules = Object.freeze({
+    npcComebackCap: 0.285,
+    // Nov 26 says approximately 5% less comeback souls from all sources.
+    // Apply that reduction to the prior special-bonus model, not the base.
+    // These two special-bonus bands are estimates, not verified hard caps.
+    specialComebackScale: 0.95,
+    firstKillBonus: 175,
+  });
+  const hauntValues = minute => ({ small: 43 + 0.46 * minute,
+    medium: 71 + 0.77 * minute, large: 189 + 2.04 * minute });
   const initiallyHidden = Object.freeze(["rift", "urn", "hero-kill"]);
   const initialHiddenSeries = saved => [...new Set([
     ...(Array.isArray(saved) ? saved.filter(id => typeof id === "string") : []),
@@ -85,15 +95,18 @@
   const bounty = (type, minute, { wave = false, run = false, onDrop = false, soloKill = true, riftTeam = false } = {}) => {
     const t = Math.max(0, minute);
     if (type === "creep") return (100 + 2 * t) * (wave ? 4 : 1);
-    if (type === "box") return t < 3 ? null : (23 + 1.8 * t) * (onDrop ? 1 : 0.6) * (run ? 10 : 1);
+    if (type === "box") return t < 3 ? null : (18 + 2 * t) * (onDrop ? 1 : 0.6) * (run ? 10 : 1);
     if (type === "sinner") return t < 8 ? null : 310 + 3.35 * t;
     // Nominal first Rift; actual availability varies. No comeback bonus.
     if (type === "rift") return t < 13 ? null : (1482 + 222 * (t - 13)) / (riftTeam ? 1 : 6);
     // Latest scheduled Urn spawn, not a tracked live urn. No decay or sharing.
     if (type === "urn") return t < 10 ? null : 250 + 70 * (Math.floor(t / 5) * 5);
     const camp = campCompositions[type];
-    // Published post-Oct-30 tier coefficients; curves retain fractions.
-    if (camp) return t < camp.start ? null : camp.small * (45 + 0.49 * t) + camp.medium * (75 + 0.81 * t) + camp.large * (199 + 2.15 * t);
+    // Published post-Nov-26 tier coefficients; curves retain fractions.
+    if (camp) {
+      const values = hauntValues(t);
+      return t < camp.start ? null : camp.small * values.small + camp.medium * values.medium + camp.large * values.large;
+    }
     // Equal team net worth, victim at killer-team average; no first-kill,
     // comeback or hero-specific bonus, no dropped haunted souls. Continuous
     // reward curve (actual per-kill rounding can differ by about one soul).
@@ -112,30 +125,30 @@
       const base = bounty(type, minute, { soloKill: false });
       const cap = minute < 8 ? 5 : 7;
       return { min: base * 0.498 * 2.2 / 7.2,
-        max: base * 1.25 * (1 + 0.30 * 0.40 * (cap + 0.15 - 1)),
-        note: "Killer payout: five assisters with no bonus → solo plus the reference formula's maximum direct comeback share. Excludes first-kill and hero/item bonuses. Not an assist payout; special-bonus bounds are formula estimates." };
+        max: base * 1.25 * (1 + 0.30 * 0.40 * rewardRules.specialComebackScale * (cap + 0.15 - 1)),
+        note: "Killer payout: five assisters without bonuses → solo plus modeled maximum direct comeback share, assuming no redirect. Prior special-bonus formula adjusted down 5% per Nov 26; approximate, not a verified hard cap. First-kill, passive catch-up and hero/item bonuses excluded." };
     }
-    if (type === "creep") return { min: value * 0.16, max: value * 1.30,
-      note: "Personal reward: six-player lane share → solo with up to 30% NPC comeback bonus. Full wave when selected. No denies or passive catch-up pool." };
+    if (type === "creep") return { min: value * 0.16, max: value * (1 + rewardRules.npcComebackCap),
+      note: "Personal reward: six-player lane share → solo with up to 28.5% NPC comeback bonus and no redirect. Full wave when selected. No denies or passive catch-up pool." };
     if (type === "box") return { min: options.onDrop ? value : 0,
       max: bounty(type, minute, { ...options, onDrop: true }),
       note: options.onDrop ? "Every selected box is assumed to drop; no random-drop band in this mode."
         : "Possible drop outcomes: zero drops → every selected box drops. The line is the 60% drop-rate mean, not the center of a confidence interval." };
     if (type === "urn") return { min: 0, max: value,
       note: "Zero after decay/denies → full courier bounty before bonuses. Orb sharing can reduce the courier's reward. Urn's special comeback bonus has no verified cap here and is excluded; rewards can exceed this band." };
-    if (type === "rift") return { min: value, max: value * (1 + 10 / 7),
-      note: "Successful capture: normal reward → maximum special comeback extra in the linked formula reference. Uses the selected per-hero or team basis. Excludes draw/orb outcomes and is a formula estimate." };
-    if (type === "sinner") return { min: value / 6, max: value * 1.30,
-      note: "One machine, shared six ways → solo with up to 30% NPC comeback bonus. Excludes permanent buffs and passive catch-up pools." };
-    const s = 45 + 0.49 * minute, m = 75 + 0.81 * minute, l = 199 + 2.15 * minute;
+    if (type === "rift") return { min: value, max: value * (1 + 10 / 7 * rewardRules.specialComebackScale),
+      note: "Successful capture: normal reward → prior special-bonus estimate reduced by 5% per Nov 26. Selected per-hero or team basis, no redirect. Approximate, not a verified hard cap; draw/orb outcomes excluded." };
+    if (type === "sinner") return { min: value / 6, max: value * (1 + rewardRules.npcComebackCap),
+      note: "One machine, shared six ways → solo with up to 28.5% NPC comeback bonus and no redirect. Excludes permanent buffs and passive catch-up pools." };
+    const { small: s, medium: m, large: l } = hauntValues(Math.max(0, minute));
     const layouts = { "small-camp": [3 * s, 3 * s], "medium-camp": [2 * s + m, 3 * m], "large-camp": [l + 2 * m, 3 * l] };
     const [low, high] = layouts[type];
-    return { min: low / 6, max: high * 1.30,
-      note: "Modeled camp layouts: lowest modeled composition shared six ways → highest modeled composition solo with up to 30% NPC comeback bonus. Current map has additional layouts outside this model." };
+    return { min: low / 6, max: high * (1 + rewardRules.npcComebackCap),
+      note: "Modeled camp layouts: lowest modeled composition shared six ways → highest modeled composition solo with up to 28.5% NPC comeback bonus and no redirect. Current map has additional layouts outside this model." };
   };
-  const laneRange = minute => ({ min: laneSupply(minute) * 0.16, max: laneSupply(minute) * 1.30 });
+  const laneRange = minute => ({ min: laneSupply(minute) * 0.16, max: laneSupply(minute) * (1 + rewardRules.npcComebackCap) });
   const milestoneTime = (totalSouls, income) => Math.max(0, (totalSouls - 600) / Math.max(1, income));
-  const api = Object.freeze({ heroes, guides, sources, campCompositions, initialHiddenSeries, bounty, bountyRange, laneRange, waveInterval, laneSupply, milestoneTime });
+  const api = Object.freeze({ heroes, guides, sources, campCompositions, rewardRules, initialHiddenSeries, bounty, bountyRange, laneRange, waveInterval, laneSupply, milestoneTime });
   if (typeof window !== "undefined") window.DeadlockEconomy = api;
   if (typeof module !== "undefined") module.exports = api;
 })();

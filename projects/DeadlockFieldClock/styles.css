@@ -791,15 +791,16 @@ a:focus-visible,
 
 .preset-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 11px;
   padding: 22px 22px 16px;
 }
 
 .timer-preset {
   --preset-color: var(--cyan);
+  grid-column: span 2;
   min-width: 0;
-  min-height: 175px;
+  min-height: 150px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -814,6 +815,10 @@ a:focus-visible,
   text-align: center;
   cursor: pointer;
   transition: background 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.timer-preset:nth-last-child(-n + 2) {
+  grid-column: span 3;
 }
 
 .timer-preset:hover {
@@ -845,6 +850,10 @@ a:focus-visible,
   object-fit: contain;
 }
 
+img[src$="healing-bat.webp"] {
+  filter: brightness(1.9) saturate(1.35) drop-shadow(0 0 6px rgba(126, 226, 166, 0.25));
+}
+
 .preset-icon img.preset-icon-large {
   position: absolute;
   top: 50%;
@@ -862,7 +871,7 @@ a:focus-visible,
 .timer-preset strong {
   width: 100%;
   padding-inline: 2px;
-  font-size: clamp(9px, 0.72vw, 13px);
+  font-size: clamp(11px, 0.72vw, 13px);
   line-height: 1.18;
   letter-spacing: 0.04em;
   overflow-wrap: anywhere;
@@ -1157,7 +1166,7 @@ footer a:hover {
   }
 
   .timer-preset {
-    min-height: 156px;
+    min-height: 145px;
   }
 
   .preset-icon {

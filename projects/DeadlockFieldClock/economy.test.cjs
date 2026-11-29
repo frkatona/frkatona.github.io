@@ -2,24 +2,37 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { bounty, bountyRange, laneRange, initialHiddenSeries, laneSupply, waveInterval, milestoneTime, heroes, guides } = require("./economy-data.js");
+const { bounty, bountyRange, laneRange, initialHiddenSeries, laneSupply, waveInterval, milestoneTime, heroes, guides, rewardRules } = require("./economy-data.js");
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-8, `${actual} != ${expected}`);
+
+test("November 26 reward rules distinguish base payouts from comeback adjustments", () => {
+  assert.equal(rewardRules.npcComebackCap, .285);
+  assert.equal(rewardRules.specialComebackScale, .95);
+  assert.equal(rewardRules.firstKillBonus, 175);
+  // Base kill, Trooper, Sinner, Rift and Urn bounties did not change.
+  assert.equal(bounty("hero-kill", 20), 1500);
+  assert.equal(bounty("creep", 20), 140);
+  assert.equal(bounty("sinner", 20), 377);
+  // The normal box's new, faster growth overtakes the old formula after 25m.
+  close(bounty("box", 25, {onDrop:true}), 68);
+  assert.ok(bounty("box", 30, {onDrop:true}) > 23 + 1.8 * 30);
+});
 
 test("modeled payout bands respect sharing, drop modes and dedicated bonus rules", () => {
   close(bountyRange("creep", 10).min, 19.2);
-  close(bountyRange("creep", 10, {wave:true}).max, 624);
+  close(bountyRange("creep", 10, {wave:true}).max, 616.8);
   close(bountyRange("hero-kill", 10).min, 700 * 0.498 * 2.2 / 7.2);
-  close(bountyRange("hero-kill", 10).max, 700 * 2.1725);
+  close(bountyRange("hero-kill", 10).max, 700 * 2.126375);
   assert.ok(bountyRange("hero-kill", 8).max > bountyRange("hero-kill", 7.999).max);
-  close(bountyRange("rift", 20).max, 506 * 17 / 7);
-  close(bountyRange("rift", 20, {riftTeam:true}).max, 3036 * 17 / 7);
+  close(bountyRange("rift", 20).max, 506 * 33 / 14);
+  close(bountyRange("rift", 20, {riftTeam:true}).max, 3036 * 33 / 14);
   close(bountyRange("box", 10, {run:true}).min, 0);
-  close(bountyRange("box", 10, {run:true}).max, 410);
-  close(bountyRange("box", 10, {onDrop:true}).min, 41);
-  close(bountyRange("box", 10, {onDrop:true}).max, 41);
+  close(bountyRange("box", 10, {run:true}).max, 380);
+  close(bountyRange("box", 10, {onDrop:true}).min, 38);
+  close(bountyRange("box", 10, {onDrop:true}).max, 38);
   assert.equal(bountyRange("urn", 9), null);
   close(bountyRange("urn", 10).max, 950); // Special Urn bonus is deliberately unbounded here.
-  close(laneRange(20).max, laneSupply(20) * 1.3);
+  close(laneRange(20).max, laneSupply(20) * 1.285);
   close(laneRange(20).min, laneSupply(20) * .16);
 });
 
@@ -55,17 +68,17 @@ test("Rift, Urn and Kill start hidden even with saved opt-ins", () => {
 test("full bounty formulas and independent group toggles", () => {
   assert.equal(bounty("creep", 10), 120);
   assert.equal(bounty("creep", 10, { wave: true }), 480);
-  close(bounty("box", 10), 24.6);
-  close(bounty("box", 10, { run: true }), 246);
-  assert.equal(bounty("box", 10, { onDrop: true }), 41);
-  assert.equal(bounty("box", 10, { onDrop: true, run: true }), 410);
+  close(bounty("box", 10), 22.8);
+  close(bounty("box", 10, { run: true }), 228);
+  assert.equal(bounty("box", 10, { onDrop: true }), 38);
+  assert.equal(bounty("box", 10, { onDrop: true, run: true }), 380);
   assert.equal(bounty("sinner", 10), 343.5);
   assert.equal(bounty("sinner", 10, { run: true, wave: true }), 343.5);
 });
 
 test("availability starts at actual spawn times, scaling starts at zero", () => {
   assert.equal(bounty("box", 2.999), null);
-  close(bounty("box", 3), 17.04);
+  close(bounty("box", 3), 14.4);
   assert.equal(bounty("sinner", 7.999), null);
   assert.equal(bounty("sinner", 8), 336.8);
   assert.equal(bounty("creep", -2), 100);
@@ -85,15 +98,15 @@ test("camp curves use documented, explicit representative composition means", ()
   assert.equal(bounty("small-camp", 1.999), null);
   assert.equal(bounty("medium-camp", 4.999), null);
   assert.equal(bounty("large-camp", 7.999), null);
-  close(bounty("small-camp", 2), 137.94);
-  close(bounty("medium-camp", 5), 205.55);
-  close(bounty("large-camp", 8), 513.88);
-  close(bounty("small-camp", 10), 149.7);
-  close(bounty("medium-camp", 10), 216.1);
-  close(bounty("large-camp", 10), 524.1);
-  close(bounty("medium-camp", 10, {wave: true, run: true}), 216.1);
-  close(bounty("box", 30), 46.2);
-  close(bounty("small-camp", 30), 179.1);
+  close(bounty("small-camp", 2), 131.76);
+  close(bounty("medium-camp", 5), 195);
+  close(bounty("large-camp", 8), 487.8);
+  close(bounty("small-camp", 10), 142.8);
+  close(bounty("medium-camp", 10), 205);
+  close(bounty("large-camp", 10), 497.5);
+  close(bounty("medium-camp", 10, {wave: true, run: true}), 205);
+  close(bounty("box", 30), 46.8);
+  close(bounty("small-camp", 30), 170.4);
 });
 
 test("equal-worth hero kill curve includes solo credit and a 40-minute cap", () => {

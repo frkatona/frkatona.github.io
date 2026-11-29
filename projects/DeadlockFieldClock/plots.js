@@ -239,7 +239,7 @@
     points.push([state.end, data.laneSupply(state.end)]);
     const path = points.map(([t, val], index) => `${index ? "L" : "M"} ${x(t)} ${y(val)}`).join(" ");
     if (state.ranges) {
-      const band = [...points.map(([t, value]) => [x(t), y(value * 1.30)]),
+      const band = [...points.map(([t, value]) => [x(t), y(value * (1 + data.rewardRules.npcComebackCap))]),
         ...[...points].reverse().map(([t, value]) => [x(t), y(value * 0.16)])]
         .map(([px, py], index) => `${index ? "L" : "M"} ${px} ${py}`).join(" ") + " Z";
       html += `<path class="reward-band" data-band="lane" d="${band}" fill="#5bd8ea"/>`;

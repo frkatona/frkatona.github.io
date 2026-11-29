@@ -23,18 +23,18 @@
   const baseEvents = [
     event("small-camps", 2 * MINUTE, "02:00", "SMALL CAMPS", "camp", "camps", "icons/neutral-small.png", "HAUNT CAMPS", "Small Haunt camps become available. Clear every creature to start the return clock.", [["RESPAWN", "1:25"], ["SOULS", "UNSECURED"]]),
     event("early-camps", 2 * MINUTE, "02:00", "EARLY CAMP EXCEPTIONS", "camp", "camps", "icons/neutral-medium.png", "BODEGA · THEATER · PLAZA", "Bodega upstairs, northeast Theater upstairs, and Plaza rink 01 use a special early schedule. Select EARLY CAMP for their retrigger timer.", [["FIRST SPAWN", "02:00"], ["FULL-CLEAR RETURN", "5:00"]]),
-    event("healing-snacks", 2 * MINUTE + 30, "~02:30", "HEALING SNACKS", "healing", "healing", "icons/healing-snack.svg", "MAP HEALING", "First appearance is approximately 2:30, based on reported match timing; the configured return interval is three minutes. Snacks restore 10% max health over four seconds.", [["FIRST SPAWN", "~02:30"], ["RETURN INTERVAL", "3:00"]]),
+    event("healing-snacks", 2 * MINUTE + 30, "02:30", "HEALING BATS SPAWN", "healing", "healing", "icons/healing-bat.webp", "HEALING SNACKS", "Floating Healing Snacks (healing bats) restore 14% max health over four seconds. Each returns two minutes after pickup; use BAT PICKED UP to track the location you collected. Pickup range is 3.5m.", [["FIRST SPAWN", "02:30"], ["AFTER PICKUP", "2:00"]]),
     event("breakables", 3 * MINUTE, "03:00", "BOXES + STAT BUFFS SPAWN", "economy", "economy", "icons/golden-statue.png", "MAP ECONOMY", "Ordinary crates, Tough Crates, and Buff Containers appear. Tough Crates require heavy melee; Buff Containers replace Golden Statues and grant permanent stats.", [["RESPAWN", "3:00"], ["BUFF", "PERMANENT"]]),
     event("medium-camps", 5 * MINUTE, "05:00", "MEDIUM CAMPS", "camp", "camps", "icons/neutral-medium.png", "HAUNT CAMPS", "Ordinary medium Haunt camps become available; the three early-camp exceptions appeared at 2:00.", [["FIRST SPAWN", "05:00"], ["RESPAWN", "4:50"]]),
     event("tunnel-breakables", 5 * MINUTE, "05:00", "TUNNEL BOXES SPAWN", "economy", "economy", "icons/breakable-box.png", "UNDERGROUND ECONOMY", "Breakables in the underground tunnels use a later schedule than surface boxes.", [["FIRST SPAWN", "05:00"], ["RESPAWN", "5:00"]]),
     event("five-minute-breakables", 5 * MINUTE, "05:00", "BELL TOWER + LATE BOXES", "economy", "economy", "icons/breakable-box.png", "MAP ECONOMY", "The separate five-minute breakable group, including Bell Tower Tough Crates and Buff Containers, appears. These return faster than tunnel boxes.", [["FIRST SPAWN", "05:00"], ["RESPAWN", "3:00"]]),
     event("tower-t1-zero", 6 * MINUTE, "06:00", "T1 PASSIVE DR HITS 0%", "tower", "towers", "icons/tower-t1.svg", "PUSH WINDOW", "Lane Guardians cross 0% on their time-based damage resistance curve and continue becoming more vulnerable.", [["CURVE", "+50% → −50%"], ["FULL CURVE", "12:00"]]),
-    event("large-camps", 8 * MINUTE, "08:00", "LARGE CAMPS + SINNER’S", "sinner", "camps", "icons/neutral-vault.png", "HAUNT CAMPS + SACRIFICES", "Large camps and Sinner’s Sacrifices enter the map, including Bell Tower and Sunken Plaza sacrifices. Finish the whole camp to start its return clock.", [["SINNER", "5:00"], ["LARGE", "5:35"]]),
+    event("large-camps", 8 * MINUTE, "08:00", "LARGE CAMPS + SINNER’S", "sinner", "camps", "icons/neutral-vault.png", "HAUNT CAMPS + SACRIFICES", "Large camps and Sinner’s Sacrifices enter the map. Finish every Haunt and machine in a hybrid camp to start its return clock. Sinner’s now deals 80 + 1% max health per hit (except the free final Jackpot hit).", [["SINNER", "5:00"], ["LARGE", "5:35"]]),
     event("tower-t2-zero", 9 * MINUTE, "09:00", "T2 PASSIVE DR HITS 0%", "tower", "towers", "icons/tower-t2.svg", "PUSH WINDOW", "Walkers cross 0% on their time-based damage resistance curve and continue toward negative resistance.", [["CURVE", "+65% → −65%"], ["FULL CURVE", "18:00"]]),
     event("mid-boxes", 10 * MINUTE, "10:00", "MID BOXES SPAWN", "economy", "economy", "icons/breakable-box.png", "MAP ECONOMY", "The dense central breakables around the Mid Boss area become available.", [["FIRST SPAWN", "10:00"], ["RESPAWN", "3:00"]]),
-    event("statue-tier-2", 10 * MINUTE, "10:00", "STAT BUFFS IMPROVE", "economy", "economy", "icons/golden-statue.png", "PERMANENT STATS · TIER 2", "Buff Container bonuses reach their second strength tier. The new pool also includes Bullet Resist, Spirit Resist, ability range, and move speed.", [["TIER", "2 OF 3"], ["NEXT UPGRADE", "30:00"]]),
+    event("statue-tier-2", 10 * MINUTE, "10:00", "STAT BUFFS IMPROVE", "economy", "economy", "icons/golden-statue.png", "PERMANENT STATS · TIER 2", "Buff Container bonuses reach tier two: Bullet/Spirit Resist +1%, Ability Range +0.75%, and Move Speed +0.2m/s for those rolls. The Nov 26 patch improved several permanent buffs.", [["TIER", "2 OF 3"], ["NEXT UPGRADE", "30:00"]]),
     event("troopers-20", 20 * MINUTE, "20:00", "TROOPER WAVES SPEED UP", "creeps", "creeps", "icons/trooper.png", "LANE PRESSURE", "Lane Trooper waves become more frequent and their Spirit Resistance begins scaling upward.", [["WAVE INTERVAL", "25s"], ["SPIRIT RESIST", "SCALES UP"]]),
-    event("statue-tier-3", 30 * MINUTE, "30:00", "STAT BUFFS IMPROVE AGAIN", "economy", "economy", "icons/golden-statue.png", "PERMANENT STATS · TIER 3", "Buff Container permanent bonuses reach their late-game strength tier.", [["TIER", "3 OF 3"], ["HEALTH ROLL", "+30"]]),
+    event("statue-tier-3", 30 * MINUTE, "30:00", "STAT BUFFS IMPROVE AGAIN", "economy", "economy", "icons/golden-statue.png", "PERMANENT STATS · TIER 3", "Buff Container bonuses reach tier three: Bullet/Spirit Resist +1.5%, Ability Range +1%, and Move Speed +0.4m/s for those rolls.", [["TIER", "3 OF 3"], ["HEALTH ROLL", "+30"]]),
     event("troopers-35", 35 * MINUTE, "35:00", "TROOPERS EMPOWERED", "creeps", "creeps", "icons/trooper.png", "LATE-GAME LANE PRESSURE", "Lane Troopers grow larger, gain 50% health, and waves arrive more frequently.", [["WAVE INTERVAL", "20s"], ["HEALTH", "+50%"]]),
   ];
 
@@ -55,7 +55,7 @@
       const start = centre - MINUTE;
       const end = centre + MINUTE;
       const first = centre === 12 * MINUTE;
-      events.push(windowEvent(`rift-${centre}`, start, end, `${formatTime(start)}–${formatTime(end)}`, first ? "FIRST UNSTABLE RIFT" : "RIFT EXPECTED", "rift", "rift", "icons/unstable-rift.svg", "ESTIMATED SPAWN WINDOW", "Expected spawn window on the match schedule, not a countdown from capture. An existing objective can delay the Rift beyond this window; check the in-game announcement.", [["SCHEDULED STEP", "7:00"], ["GLOBAL CALL", "20s BEFORE"]]));
+      events.push(windowEvent(`rift-${centre}`, start, end, `${formatTime(start)}–${formatTime(end)}`, first ? "FIRST UNSTABLE RIFT" : "RIFT EXPECTED", "rift", "rift", "icons/unstable-rift.svg", "ESTIMATED SPAWN WINDOW", "Expected spawn window on the match schedule, not a countdown from capture. An existing objective can delay it; check the in-game announcement. Trailing-team resists, capture speed and Trooper count now reach full strength at a 20% net-worth deficit (previously 15%).", [["SCHEDULED STEP", "7:00"], ["GLOBAL CALL", "20s BEFORE"]]));
     }
 
     for (let time = 5 * MINUTE; time <= TRACKED_DURATION; time += 5 * MINUTE) {
@@ -65,7 +65,7 @@
     for (let time = 10 * MINUTE; time <= TRACKED_DURATION; time += 5 * MINUTE) {
       const spawnSide = (time / (5 * MINUTE)) % 2 === 0 ? "YELLOW" : "GREEN";
       const deliverySide = spawnSide === "YELLOW" ? "GREEN" : "YELLOW";
-      events.push(event(`urn-${time}`, time, formatTime(time), `SOUL URN · ${spawnSide}`, "urn", "urn", "icons/soul-urn.png", `${spawnSide} SIDE SPAWN`, `The Urn appears on the ${spawnSide.toLowerCase()} side. Carry it to the ${deliverySide.toLowerCase()} side for the team bounty.`, [["SPAWN SIDE", spawnSide], ["DELIVER TO", deliverySide]]));
+      events.push(event(`urn-${time}`, time, formatTime(time), `SOUL URN · ${spawnSide}`, "urn", "urn", "icons/soul-urn.png", `${spawnSide} SIDE SPAWN`, `The Urn appears on the ${spawnSide.toLowerCase()} side. Carry it to the ${deliverySide.toLowerCase()} side for the courier bounty and confirm its orbs. Nearby allies can share confirmed orb rewards.`, [["SPAWN SIDE", spawnSide], ["DELIVER TO", deliverySide]]));
     }
 
     return events.sort((a, b) => a.start - b.start || a.end - b.end || a.title.localeCompare(b.title));
@@ -197,6 +197,7 @@
     document.querySelector('[data-timer="rejuvenator"]').addEventListener("click", () => startTimer({ title: "REJUVENATOR", duration: 3 * MINUTE, icon: "icons/rejuvenator.svg", color: "green" }));
     document.querySelector('[data-timer="sinner"]').addEventListener("click", () => startTimer({ title: "SINNER’S", duration: 5 * MINUTE, icon: "icons/neutral-vault.png", color: "amber" }));
     document.querySelector('[data-timer="camp"]').addEventListener("click", () => startTimer({ ...campPresets[Number(campSelect.value)], color: "cyan" }));
+    document.querySelector('[data-timer="healing"]').addEventListener("click", () => startTimer({ title: "HEALING BAT", duration: 2 * MINUTE, icon: "icons/healing-bat.webp", color: "green", allowMultiple: true }));
 
     campSelect.addEventListener("change", () => {
       campIcon.src = campPresets[Number(campSelect.value)].icon;
@@ -228,7 +229,7 @@
 
   function startTimer(preset) {
     const timer = { ...preset, id: nextTimerId++, targetSecond: seconds + preset.duration };
-    timers = [timer, ...timers.filter((item) => item.title !== timer.title)];
+    timers = [timer, ...timers.filter((item) => preset.allowMultiple || item.title !== timer.title)];
     renderTimers();
   }
 
