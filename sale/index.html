@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving sale</title>
+<link rel="stylesheet" href="style.css">
+<header>
+<h1><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path fill="#f8b76e" d="M4 13l18-9 18 9v19l-18 9-18-9Z"/><path fill="#ffe2b6" d="M4 13l18-9 18 9-18 9Z"/><path d="M22 41V22L4 13m18 9 18-9M13 8.5l18 9v8l4-2v-8l-18-9" fill="#fff8e8"/><path d="m9 28 7 3.5"/></svg>Moving sale</h1>
+<label class="search"><input type="search" id="query" placeholder="Search items" aria-label="Search items"></label>
+<button id="saved" aria-pressed="false"></button>
+</header>
+<main>
+<div class="bar">
+<nav aria-label="Categories"></nav>
+<label class="sort"><select aria-label="Sort items"><option value="0">Sort by</option><option value="1">Price ↑</option><option value="-1">Price ↓</option><option value="az">Name A–Z</option></select></label>
+</div>
+<div id="grid"></div>
+<p role="status" class="sr"></p>
+<p class="contact-note">For availability and pickup, reply to the message where you received this link.</p>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<dialog aria-labelledby="name">
+<button class="close circle" aria-label="Close"></button>
+<section><div class="line"><h2 id="name"></h2><strong></strong></div><b></b><p></p></section>
+<div id="gallery"></div>
+<p id="photo-caption" hidden></p>
+</dialog>
+<script src="items.js"></script>
+<script src="references.js"></script>
+<script src="app.js"></script>
+</html>
