@@ -69,7 +69,7 @@ const items = [
     ]
   ],
   [
-    "Outdoors",
+    "Outdoors & Fitness",
     "Folding camp chairs",
     10,
     "4 red chairs · Cup holders",
@@ -84,7 +84,7 @@ const items = [
     "each"
   ],
   [
-    "Fitness",
+    "Outdoors & Fitness",
     "ETHOS dumbbells",
     null,
     "One 25 lb and one 30 lb",
@@ -221,6 +221,26 @@ const items = [
     true
   ],
   [
+    "Music",
+    "Mackie ProFX8v2 mixer",
+    125,
+    "8-channel USB mixer · Testing pending",
+    "ProFX8v2 with onboard effects and graphic EQ. Price assumes working condition. Channel, USB and effects checks are pending. Power cable and pictured bag inclusion still to be confirmed.",
+    [
+      62
+    ]
+  ],
+  [
+    "Music",
+    "Amazon Basics speaker tripod",
+    20,
+    "Adjustable stand · Price tentative",
+    "One adjustable Amazon Basics speaker tripod. Reference image supplied. Condition, locking knobs and safety pin still to be checked.",
+    [
+      63
+    ]
+  ],
+  [
     "Electronics",
     "Sony a7S II body",
     550,
@@ -254,7 +274,7 @@ const items = [
     ]
   ],
   [
-    "Outdoors",
+    "Outdoors & Fitness",
     "Greenworks Pro 21″ mower",
     275,
     "80V kit · Price tentative",

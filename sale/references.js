@@ -46,5 +46,9 @@ const referencePhotos = {
   "57": {
     "label": "Sony manufacturer reference photo · Actual camera photos pending",
     "url": "https://www.sony.jp/ichigan/special/ilc_contest19summer/"
+  },
+  "63": {
+    "label": "Reference image · Actual stand photos pending",
+    "url": "https://www.amazon.com/dp/B07S62HZR7"
   }
 };

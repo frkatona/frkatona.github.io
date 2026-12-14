@@ -5,8 +5,7 @@ const paths = {
   Music:'M9 18V5l12-3v13M9 18a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 15a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0',
   Home:'M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9',
   Electronics:'M2 4h20v13H2zM12 17v4m-5 0h10',
-  Fitness:'M2 12h2m4 0h8m4 0h2M4 6h4v12H4zM16 6h4v12h-4z',
-  Outdoors:'M12 2 5 11h3l-5 7h18l-5-7h3ZM12 18v4',
+  'Outdoors & Fitness':'M12 2 5 11h3l-5 7h18l-5-7h3ZM12 18v4',
   sort:'M7 3v18m-4-4 4 4 4-4M17 21V3m-4 4 4-4 4 4',
   down:'m6 9 6 6 6-6',prev:'m15 6-6 6 6 6',next:'m9 6 6 6-6 6',
   close:'M6 6l12 12M6 18 18 6',
@@ -23,10 +22,27 @@ $('.search').insertAdjacentHTML('afterbegin',icon('search',19))
 $('.sort').insertAdjacentHTML('afterbegin',icon('sort'))
 $('.sort').insertAdjacentHTML('beforeend',icon('down',16))
 $('.close').innerHTML=icon('close',21)
-const categories=[category,'Music','Home','Electronics','Outdoors','Fitness']
+const categories=['All items','Music','Home','Electronics','Outdoors & Fitness']
+const categorySlug = name => name.toLowerCase().replaceAll(' & ','-').replaceAll(' ','-')
+function categoryFromUrl(){
+  const requested=(new URL(window.location.href).searchParams.get('category') || '').trim().toLowerCase()
+  return categories.find(name=>categorySlug(name)===requested || name.toLowerCase()===requested) || categories[0]
+}
+category=categoryFromUrl()
 $('nav').innerHTML=categories.map((c,i)=>`<button>${i?icon(c,17):''}${c}${i?'':' <small>'+items.length+'</small>'}</button>`).join('')
 const tabs=[...document.querySelectorAll('nav button')]
-tabs.forEach((t,i)=>t.onclick=()=>{ category=categories[i]; render() })
+tabs.forEach((tab,index)=>tab.onclick=()=>{
+  category=categories[index]
+  const url=new URL(window.location.href)
+  if(index===0) url.searchParams.delete('category')
+  else url.searchParams.set('category',categorySlug(category))
+  if(url.href!==window.location.href) window.history.pushState(null,'',url)
+  render()
+})
+window.addEventListener('popstate',()=>{
+  category=categoryFromUrl()
+  render()
+})
 favorites=new Set(items.map(item=>item[1]).filter(name=>favorites.has(name)))
 const photoUrl = photo => 'images/'+(typeof photo==='object' ? photo.file : photo+'.webp')
 const price = item => item[2] == null ? 'Ask' : '$'+item[2]+(item[6]?' <small>'+item[6]+'</small>':'')
@@ -58,7 +74,7 @@ function render(){
   }).join('')
   if(!list.length){
     grid.innerHTML='<div style="grid-column:1/-1"><p>'+(onlySaved&&!favorites.size?'No saved items yet. Tap a heart to save an item.':'No matching items.')+'</p><button><u>Show all items</u></button></div>'
-    grid.querySelector('button').onclick=()=>{onlySaved=false;category=categories[0];query.value='';render()}
+    grid.querySelector('button').onclick=()=>{onlySaved=false;query.value='';tabs[0].onclick()}
   }
   grid.querySelectorAll('article').forEach((card,i)=>{
     const item=list[i], name=item[1], heart=card.querySelector('.circle'), info=card.querySelector('.info')
