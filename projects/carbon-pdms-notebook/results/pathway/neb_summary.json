@@ -1,0 +1,24 @@
+{
+ "images_moving": 9,
+ "stopped_early": true,
+ "force_calls": 187,
+ "stage_calls": {
+  "plain": 67,
+  "climb": 120
+ },
+ "last_residual_eV_A": 0.0964,
+ "last_stage": "climb",
+ "climb_energy_range_kcal": [
+  14.045,
+  33.982
+ ],
+ "barrier_raw_kcal": 31.092,
+ "reaction_energy_kcal": 6.691,
+ "highest_image": 5,
+ "highest_image_key_distances_A": {
+  "O_h-Si_e": 1.8537592313603088,
+  "Si_e-O_f": 1.8960081837410525,
+  "O_f-H_h": 1.579858393111659,
+  "O_h-H_h": 1.0308632933727175
+ }
+}

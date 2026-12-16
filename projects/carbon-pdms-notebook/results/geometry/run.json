@@ -1,0 +1,19 @@
+{
+  "ase": "3.30.0",
+  "python": "3.13.13",
+  "elapsed_seconds": 1.315991600000416,
+  "files_checked": 21,
+  "spacings_A": [
+    3.0,
+    3.15,
+    3.3,
+    3.45,
+    3.6,
+    3.8,
+    4.1
+  ],
+  "max_cell_error_A": 8.881784197001252e-16,
+  "max_position_error_A": 1.420281779727377e-10,
+  "mean_bond_A": 1.4202816622064791,
+  "energy_calculations": 0
+}

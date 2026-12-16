@@ -1,0 +1,14 @@
+# Run after cloning WuGroup-XJTLU/PDMS_benchmark beside this file.
+# The published, equilibrated 32,448-atom box stores atomic charges and velocities.
+variable root index PDMS_benchmark
+variable steps index 10000
+include ${root}/param/COMPASS/system.in.init
+boundary p p p
+read_data ${root}/input/density_HeatCapacity_IsothermalCompressibility/eq.data
+include ${root}/param/COMPASS/system.in.settings
+timestep 1.0
+thermo 500
+thermo_style custom step temp press density pe ke etotal
+fix sample all npt temp 300 300 100 iso 1 1 1000
+run 2000
+run ${steps}

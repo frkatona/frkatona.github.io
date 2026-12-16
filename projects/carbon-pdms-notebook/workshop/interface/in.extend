@@ -1,0 +1,18 @@
+units real
+read_restart final.restart
+pair_style hybrid lj/class2/coul/long 10.0 tersoff lj/cut 10.0
+pair_modify mix sixthpower
+include pairs.in
+kspace_style pppm 1e-4
+timestep 0.25
+compute ts sheet temp/com
+compute tp polymer temp/com
+fix free all nve
+variable energy equal etotal
+fix trace all ave/time 10 10 100 c_ts c_tp v_energy file extended.dat format "%20.12g"
+thermo 10000
+thermo_style custom step c_ts c_tp etotal
+thermo_modify flush yes
+restart 40000 continuation_a.restart continuation_b.restart
+run 320000
+write_restart extended.restart

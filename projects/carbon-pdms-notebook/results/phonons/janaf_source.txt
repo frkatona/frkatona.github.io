@@ -1,0 +1,1 @@
+# source: NIST-JANAF Thermochemical Tables, carbon reference state (graphite), table C-002, https://janaf.nist.gov/tables/C-002.txt

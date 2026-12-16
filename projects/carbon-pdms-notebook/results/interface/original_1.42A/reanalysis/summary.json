@@ -1,0 +1,315 @@
+{
+  "scales": [
+    {
+      "scale": 0.8,
+      "preparations": 2,
+      "release_ps": 40,
+      "mean_fit": {
+        "tau": 92.84892037943577,
+        "rate": 0.010770184466479597,
+        "amplitude": 44.7144654933625,
+        "rms": 4.329758311399693,
+        "r2": 0.5221602449043037,
+        "resolved": false
+      },
+      "G": 7.215127762395079,
+      "G_95": [
+        2.656586178736435,
+        10.382760992866997
+      ],
+      "tau_95_ps": [
+        64.50642095304461,
+        252.23182837444352
+      ],
+      "G_individual_median": 6.519673585801716,
+      "G_individual_range": [
+        2.656586178736435,
+        10.382760992866997
+      ],
+      "fit_window_tau_ps": [
+        92.84892037943577,
+        92.03500175728428,
+        74.20607481606089,
+        100.59484688249252
+      ],
+      "capacity_mean": [
+        1.7309829975795354,
+        9.117712116883716
+      ],
+      "contacts_per_nm2": 27.23600681532822,
+      "lateral_pressure_atm": [
+        8387.916646,
+        8410.0340388
+      ],
+      "sheet_rms_height_A": 0.6959760190529112,
+      "samples": [
+        {
+          "seed": 87413,
+          "scale": 0.8,
+          "capacity_sheet": 1.7317532255323531,
+          "capacity_PDMS": 9.082658763536642,
+          "contacts_per_nm2": 28.56967880147766,
+          "tau_ps": 64.50642095304461,
+          "rate_per_ps": 0.01550233271704716,
+          "resolved": false,
+          "G": 10.382760992866997,
+          "sheet_rms_height_A": 0.6835996244476231,
+          "late_pressure_atm": 5491.69472,
+          "late_lateral_pressure_atm": 8387.916646,
+          "late_normal_pressure_atm": -300.7491319999999,
+          "late_height_A": 30.7257471,
+          "first_delta_K": 53.298116253375,
+          "last_delta_K": 31.991802828975004,
+          "T_near_minus_far_early_K": 3.025281246811062,
+          "T_near_minus_far_late_K": -4.742042690839071,
+          "energy_drift_meV_atom": -0.006523600879402074,
+          "energy_range_meV_atom": 0.06483772543899484,
+          "release_seconds": 1685.1,
+          "trajectory_wall_seconds": 2852,
+          "face_area_A2": 754.3815656504869
+        },
+        {
+          "seed": 39317,
+          "scale": 0.8,
+          "capacity_sheet": 1.730212769626718,
+          "capacity_PDMS": 9.152765470230788,
+          "contacts_per_nm2": 25.90233482917878,
+          "tau_ps": 252.23182837444352,
+          "rate_per_ps": 0.003964606712977867,
+          "resolved": false,
+          "G": 2.656586178736435,
+          "sheet_rms_height_A": 0.7083524136581993,
+          "late_pressure_atm": 5686.43552,
+          "late_lateral_pressure_atm": 8410.0340388,
+          "late_normal_pressure_atm": 239.2384824,
+          "late_height_A": 32.330445600000004,
+          "first_delta_K": 33.8857081131,
+          "last_delta_K": 23.272769636239996,
+          "T_near_minus_far_early_K": 18.39392165162684,
+          "T_near_minus_far_late_K": 2.9016865841582558,
+          "energy_drift_meV_atom": -0.019837938942869733,
+          "energy_range_meV_atom": 0.08127593301108099,
+          "release_seconds": 1631.16,
+          "trajectory_wall_seconds": 2773,
+          "face_area_A2": 754.3815656504869
+        }
+      ]
+    },
+    {
+      "scale": 1.0,
+      "preparations": 2,
+      "release_ps": 40,
+      "mean_fit": {
+        "tau": 36.191447371566326,
+        "rate": 0.02763083746646856,
+        "amplitude": 46.93975936547773,
+        "rms": 5.971088710196757,
+        "r2": 0.6770351864696005,
+        "resolved": true
+      },
+      "G": 18.058639588739904,
+      "G_95": [
+        16.349333727099083,
+        23.867462584982917
+      ],
+      "tau_95_ps": [
+        27.592180603411094,
+        39.66257692567543
+      ],
+      "G_individual_median": 20.108398156040998,
+      "G_individual_range": [
+        16.349333727099083,
+        23.867462584982917
+      ],
+      "fit_window_tau_ps": [
+        36.191447371566326,
+        38.22321245740803,
+        25.610956619902215,
+        35.979915198199826
+      ],
+      "capacity_mean": [
+        1.689715347285747,
+        8.868253542658351
+      ],
+      "contacts_per_nm2": 24.553305408037318,
+      "lateral_pressure_atm": [
+        7434.416837000002,
+        7516.427226
+      ],
+      "sheet_rms_height_A": 0.7048498076193576,
+      "samples": [
+        {
+          "seed": 87413,
+          "scale": 1.0,
+          "capacity_sheet": 1.695567867682583,
+          "capacity_PDMS": 9.135008410506238,
+          "contacts_per_nm2": 22.594828303528168,
+          "tau_ps": 27.592180603411094,
+          "rate_per_ps": 0.03624215187531697,
+          "resolved": true,
+          "G": 23.867462584982917,
+          "sheet_rms_height_A": 0.7088279226389163,
+          "late_pressure_atm": 4909.18186,
+          "late_lateral_pressure_atm": 7434.416837000002,
+          "late_normal_pressure_atm": -141.2880940000001,
+          "late_height_A": 31.9980621,
+          "first_delta_K": 37.08065943712499,
+          "last_delta_K": 15.72795555807,
+          "T_near_minus_far_early_K": -3.8500855343584703,
+          "T_near_minus_far_late_K": -16.925203405804723,
+          "energy_drift_meV_atom": -0.033866574170793015,
+          "energy_range_meV_atom": 0.09550889970538723,
+          "release_seconds": 1624.39,
+          "trajectory_wall_seconds": 2761,
+          "face_area_A2": 754.3815656504869
+        },
+        {
+          "seed": 39317,
+          "scale": 1.0,
+          "capacity_sheet": 1.683862826888911,
+          "capacity_PDMS": 8.601498674810463,
+          "contacts_per_nm2": 26.511782512546468,
+          "tau_ps": 39.66257692567543,
+          "rate_per_ps": 0.025212683529714217,
+          "resolved": true,
+          "G": 16.349333727099083,
+          "sheet_rms_height_A": 0.7008716925997989,
+          "late_pressure_atm": 5190.03627,
+          "late_lateral_pressure_atm": 7516.427226,
+          "late_normal_pressure_atm": 537.254358,
+          "late_height_A": 31.125433000000005,
+          "first_delta_K": 70.809525519625,
+          "last_delta_K": 26.70086692834,
+          "T_near_minus_far_early_K": -12.09836616045368,
+          "T_near_minus_far_late_K": 4.324110902106952,
+          "energy_drift_meV_atom": -0.07228592380645593,
+          "energy_range_meV_atom": 0.09958531725193338,
+          "release_seconds": 1665.12,
+          "trajectory_wall_seconds": 2807,
+          "face_area_A2": 754.3815656504869
+        }
+      ]
+    },
+    {
+      "scale": 1.2,
+      "preparations": 2,
+      "release_ps": 40,
+      "mean_fit": {
+        "tau": 14.28356067101054,
+        "rate": 0.07001055430314153,
+        "amplitude": 64.70301318918533,
+        "rms": 7.191519509808397,
+        "r2": 0.8612663118232916,
+        "resolved": true
+      },
+      "G": 47.18661013416828,
+      "G_95": [
+        40.784532402748546,
+        54.37845739492422
+      ],
+      "tau_95_ps": [
+        11.938885396685365,
+        17.124728684449618
+      ],
+      "G_individual_median": 47.58149489883638,
+      "G_individual_range": [
+        40.784532402748546,
+        54.37845739492422
+      ],
+      "fit_window_tau_ps": [
+        14.28356067101054,
+        13.763975113750345,
+        16.95915090477786,
+        14.434893254360766
+      ],
+      "capacity_mean": [
+        1.7431163268514744,
+        9.129008516507021
+      ],
+      "contacts_per_nm2": 28.3732652907902,
+      "lateral_pressure_atm": [
+        8572.953621999997,
+        9227.114214500001
+      ],
+      "sheet_rms_height_A": 0.6775164982841819,
+      "samples": [
+        {
+          "seed": 87413,
+          "scale": 1.2,
+          "capacity_sheet": 1.8188995426400778,
+          "capacity_PDMS": 9.128792417580701,
+          "contacts_per_nm2": 29.816055893988235,
+          "tau_ps": 17.124728684449618,
+          "rate_per_ps": 0.058395085751522934,
+          "resolved": true,
+          "G": 40.784532402748546,
+          "sheet_rms_height_A": 0.669728344757756,
+          "late_pressure_atm": 6223.0208,
+          "late_lateral_pressure_atm": 9227.114214500001,
+          "late_normal_pressure_atm": 214.83397099999996,
+          "late_height_A": 31.428977799999995,
+          "first_delta_K": 59.61261826085001,
+          "last_delta_K": -0.39550788000999915,
+          "T_near_minus_far_early_K": -5.968669328091835,
+          "T_near_minus_far_late_K": 8.848765024165857,
+          "energy_drift_meV_atom": -0.025160409275424143,
+          "energy_range_meV_atom": 0.06944072080397104,
+          "release_seconds": 1674.44,
+          "trajectory_wall_seconds": 2838,
+          "face_area_A2": 754.3815656504869
+        },
+        {
+          "seed": 39317,
+          "scale": 1.2,
+          "capacity_sheet": 1.667333111062871,
+          "capacity_PDMS": 9.129224615433342,
+          "contacts_per_nm2": 26.930474687592167,
+          "tau_ps": 11.938885396685365,
+          "rate_per_ps": 0.0837599128204743,
+          "resolved": true,
+          "G": 54.37845739492422,
+          "sheet_rms_height_A": 0.6853046518106078,
+          "late_pressure_atm": 5587.934719999999,
+          "late_lateral_pressure_atm": 8572.953621999997,
+          "late_normal_pressure_atm": -382.10308399999997,
+          "late_height_A": 32.57897799999999,
+          "first_delta_K": 49.6695793255,
+          "last_delta_K": -10.707596647275,
+          "T_near_minus_far_early_K": -8.890125138074666,
+          "T_near_minus_far_late_K": -6.01278743361911,
+          "energy_drift_meV_atom": -0.03686905295385296,
+          "energy_range_meV_atom": 0.11333346415476475,
+          "release_seconds": 1639.47,
+          "trajectory_wall_seconds": 2751,
+          "face_area_A2": 754.3815656504869
+        }
+      ]
+    }
+  ],
+  "ratios": {
+    "1.0/0.8": {
+      "point": 2.5028856291167454,
+      "ratio_95": [
+        2.2987587407029757,
+        6.154264393137586
+      ],
+      "fraction_above_1": 1.0
+    },
+    "1.2/0.8": {
+      "point": 6.539954895892873,
+      "ratio_95": [
+        3.928100861684835,
+        20.46929921949248
+      ],
+      "fraction_above_1": 1.0
+    },
+    "1.2/1.0": {
+      "point": 2.612965938120307,
+      "ratio_95": [
+        1.7087921373095445,
+        3.3260350729028008
+      ],
+      "fraction_above_1": 1.0
+    }
+  }
+}

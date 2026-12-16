@@ -1,0 +1,37 @@
+<p class="highlight"><b>The gap persisted when both branches used the same heat-flow measurement.</b> Over 80 ps the apparent conductance was <b>71.7 MW m⁻² K⁻¹</b> with continued heating and <b>18.1 MW m⁻² K⁻¹</b> after release. This 3.97-fold difference describes how the simulated interface responded to two thermal histories. The experiment does not establish a fourfold change in the material itself.</p>
+<div class="tablewrap"><table>
+<caption>Conductance over 80 ps in MW m⁻² K⁻¹. Each cell combines four pairs. The last column applies the Study 5 fitting method to the new releases.</caption>
+<thead><tr><th scope="col">Preparation</th><th scope="col">Heating</th><th scope="col">Release</th><th scope="col">Heating / release</th><th scope="col">Release fit</th></tr></thead>
+<tbody>
+<tr><td>94603</td><td>75.9</td><td>15.0</td><td>5.05</td><td>11.1</td></tr>
+<tr><td>39317</td><td>69.6</td><td>16.9</td><td>4.13</td><td>16.5</td></tr>
+<tr><td>50021</td><td>69.9</td><td>23.6</td><td>2.97</td><td>25.5</td></tr>
+<tr><td>All three</td><td>71.7</td><td>18.1</td><td>3.97</td><td>17.4</td></tr>
+</tbody></table></div>
+<figure class="datafig"><img src="{{branches.png}}" alt="Carbon stays about 37 K hotter than PDMS under continued heating. After release the gap narrows and the transferred energy levels off."><figcaption><b>Figure 3.</b> Temperature gaps in 1 ps bins and mean cumulative energy per trajectory in kcal per mole of simulated cells. Open circles estimate transfer from the carbon energy balance. The dashed line fits the mean release temperature gap.</figcaption></figure>
+<h3>Could the exponential fit explain the difference?</h3>
+<p>The new mean cooling trace gave a decay time of 38.7 ps and a fitted conductance of 17.4 MW m⁻² K⁻¹ using the original phase heat capacities. Measuring the work across the interface directly gave 18.1. The old releases from the same three preparations gave 18.6 when refitted at the same 0.1 ps spacing. Study 5’s 15.8 used all eight preparations. The choice of fit alone cannot explain the much larger heating result.</p>
+<h3>Why keep the first 10 ps and the full 80 ps?</h3>
+<p>At 10 ps the time-averaged temperature gaps were already 36.6 K during heating and 29.8 K after release. By 80 ps they were 36.6 and 13.9 K. Matching the starting atoms removes one source of ambiguity, but the baths maintain a large temperature difference and can change which atomic motions carry heat. A comparison at exactly the same sustained temperature gap remains open.</p>
+<div class="tablewrap"><table>
+<caption>Totals over the same 12 pairs at each duration. Each entry gives heating / release. Q is in kcal mol⁻¹, D in K ps and G in MW m⁻² K⁻¹.</caption>
+<thead><tr><th scope="col">Elapsed</th><th scope="col">Energy Q</th><th scope="col">Temperature integral D</th><th scope="col">Conductance G</th></tr></thead>
+<tbody>
+<tr><td>1 ps</td><td>43.1 / 43.1</td><td>435 / 444</td><td>44.5 / 43.6</td></tr>
+<tr><td>10 ps</td><td>702.5 / 225.6</td><td>4,393 / 3,576</td><td>71.7 / 28.3</td></tr>
+<tr><td>20 ps</td><td>1,335.7 / 369.3</td><td>8,851 / 6,125</td><td>67.7 / 27.0</td></tr>
+<tr><td>40 ps</td><td>2,870.5 / 435.2</td><td>17,604 / 9,541</td><td>73.1 / 20.5</td></tr>
+<tr><td>80 ps</td><td>5,624.0 / 537.2</td><td>35,176 / 13,327</td><td>71.7 / 18.1</td></tr>
+</tbody></table></div>
+<p><b>Why the first picosecond is inconclusive.</b> We added this short check to see what happens while the two gaps are closest. Four of twelve trajectories in each branch had net heat flow toward carbon. Omitting cell 50021 made the release estimate larger than the driven one. Omitting 39317 gave the opposite order. The near equality of the pooled values is fragile.</p>
+<p><b>Why we kept signed measurements.</b> In the first release of cell 94603, Q was +84.8 kcal mol⁻¹, yet the 80 ps average temperature gap was −0.91 K as the temperatures crossed. We left its individual G blank and retained both signed totals in the combined result. In cell 50021 the fourth release averaged only 1.87 K, giving an unstable G of 157.3. Averaging individual ratios would give this trace disproportionate influence.</p>
+<figure class="datafig"><img src="{{windows.png}}" alt="The cumulative heating estimate stays above release after the first picosecond. Consecutive driven intervals fluctuate, particularly in cell 39317."><figcaption><b>Figure 4.</b> At left each point uses the full interval since the split. Dots mark the four windows chosen before production. At right each point uses a distinct 80 ps period after the 270 ps of prior heating. Lines connect repeated measurements of a single preparation.</figcaption></figure>
+<h3>Which conclusions survive the checks?</h3>
+<p><b>The ordering survives omission of any one cell.</b> The 80 ps ratio ranged from 3.54 to 4.55 after dropping one preparation at a time. Omitting a split time across all three cells gave 3.39–4.41. These ranges show sensitivity to the sample. They cannot serve as confidence intervals for new packings.</p>
+<p><b>The cells have yet to establish a common steady value.</b> Combining the first and last 160 ps of heating separately gave 74.0 and 69.5 MW m⁻² K⁻¹. Cell 50021 fell from 79.1 to 61.7, while 39317 went from 53.3 to 90.4 in its last two 80 ps windows. We therefore report descriptive totals and avoid ranking the cells. The earlier rise under heating did not continue consistently.</p>
+<p><b>Where temperature is measured matters.</b> Using identical 0.1 ps snapshots and raw kinetic temperatures for both definitions gave 72.0 / 18.2 for the whole polymer and 95.2 / 20.4 for atoms within 5 Å. The polymer near carbon was warmer, especially during heating. Dividing by that smaller gap raises the estimate. Across 9,600 post-start driven snapshots no cooled atom entered the 5 Å contact region, although only 69% of the original cold group occupied the opposite 3 Å band on average.</p>
+<p><b>Energy accounting supports the result.</b> All 12 pairs shared identical starting coordinates and velocities. LAMMPS warned about its hybrid force tally. Only the pairwise carbon–polymer attraction and repulsion cross the interface here. Independent force sums at all 48 branch boundaries agreed within 2.8 × 10<sup>−13</sup> in relative vector norm. At 80 ps the two energy-balance estimates differed from total integrated heat by at most 0.04% during heating and 1.01% after release. Individual releases differed by as much as 6.87%. The largest absolute end-to-start total energy change in a release was 1.39 kcal mol⁻¹. These checks verify the accounting within this force model.</p>
+<h3>What to carry into a laser-heating calculation</h3>
+<p>Keep the driven and free-cooling estimates as separate sensitivity cases. A carbon particle under a pulse can experience both conditions, and this calculation supplies no rule for switching between them. The sheet has two flat periodic faces and the polymer consists of three uncured chains. The estimates do not calibrate a carbon-black aggregate in crosslinked PDMS.</p>
+<p><b>Follow-up completed.</b> We changed the hot thermostat’s damping time from 100 to 500 fs. <a href="#spectra--damping">See the paired damping comparison and what it explains.</a></p>
+<p class="support">The 24 trajectories total 1.92 ns and 7.68 million integration steps. Three simultaneous six-rank MPI jobs on the Ryzen 9 7950X completed production in about 1 h 46 min. Each 80 ps trajectory took 12.4–13.9 min. The short pilot is excluded.</p>

@@ -1,0 +1,28 @@
+# Zero-stress lattice of the bare SiC.tersoff carbon sheet used in Study 4 (proxy.data).
+# Same 12 x 8 rectangular supercell (384 atoms); in-plane barostat only, 20 A of vacuum.
+# lmp -in in.proxy-lattice -var T 300  ->  proxy_lattice_300.dat: block means of the projected
+# C-C bond from lx and ly, then pxx and pyy (bar). Use the 300 K mean as build_proxy.py --bond.
+units metal
+boundary p p p
+atom_style atomic
+variable T index 300
+variable b equal 1.46
+variable a equal ${b}*sqrt(3)
+lattice custom ${a} a1 1 0 0 a2 0 $(sqrt(3)) 0 a3 0 0 $(20/v_a) &
+  basis 0 0 0 basis 0.5 $(0.5/3) 0 basis 0.5 0.5 0 basis 0 $(2/3) 0 spacing 1 $(sqrt(3)) $(20/v_a)
+region box block 0 12 0 8 0 1
+create_box 1 box
+create_atoms 1 box
+mass 1 12.011
+pair_style tersoff
+pair_coeff * * SiC.tersoff C
+timestep 0.0005
+velocity all create ${T} 4928459 mom yes rot yes dist gaussian
+fix bar all npt temp ${T} ${T} 0.1 x 0 0 1.0 y 0 0 1.0 couple none
+thermo_style custom step temp pxx pyy lx ly
+thermo 2000
+run 40000
+variable bx equal lx/(12*sqrt(3))
+variable by equal ly/24
+fix avg all ave/time 10 400 4000 v_bx v_by c_thermo_press[1] c_thermo_press[2] file proxy_lattice_${T}.dat
+run 160000

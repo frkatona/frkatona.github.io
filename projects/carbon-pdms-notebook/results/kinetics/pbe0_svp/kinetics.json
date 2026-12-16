@@ -1,0 +1,71 @@
+{
+ "rates_file": "../../results/kinetics/pbe0_svp/rates_pbe0_svp.csv",
+ "rate_column": "k_qrrho_s",
+ "xn": 50,
+ "units_per_event": 3,
+ "kissinger_Ea_kcal": 25.237461659703918,
+ "tga": [
+  {
+   "beta_K_min": 2,
+   "T_peak_K": 388.8,
+   "T_5pct_K": 358.61337104124965,
+   "T_50pct_K": 385.2941775017577
+  },
+  {
+   "beta_K_min": 5,
+   "T_peak_K": 399.2,
+   "T_5pct_K": 367.6248498004389,
+   "T_50pct_K": 395.6639142488606
+  },
+  {
+   "beta_K_min": 10,
+   "T_peak_K": 407.6,
+   "T_5pct_K": 374.73763829072993,
+   "T_50pct_K": 403.87228296164415
+  },
+  {
+   "beta_K_min": 20,
+   "T_peak_K": 416.4,
+   "T_5pct_K": 382.1215959886231,
+   "T_50pct_K": 412.41537733035454
+  }
+ ],
+ "kmc_vs_exact_max_abs_diff": 0.014582308069922223,
+ "pulse": {
+  "radius_m": 3e-08,
+  "G_W_m2K": 20000000.0,
+  "ambient_K": 300.0,
+  "probe_radii_over_R": [
+   1.0095972493971352,
+   1.5050351622946927,
+   2.0017171462296077
+  ],
+  "peak_particle_K_for_reacted_fraction": {
+   "particle": {
+    "1e-06": 642.8020935972845,
+    "0.001": 972.236077014898,
+    "0.01": 1173.9778550997287,
+    "0.5": null
+   },
+   "r=1.01R": {
+    "1e-06": 1141.4453118649533,
+    "0.001": null,
+    "0.01": null,
+    "0.5": null
+   },
+   "r=1.51R": {
+    "1e-06": null,
+    "0.001": null,
+    "0.01": null,
+    "0.5": null
+   },
+   "r=2.00R": {
+    "1e-06": null,
+    "0.001": null,
+    "0.01": null,
+    "0.5": null
+   }
+  },
+  "time_to_halve_particle_rise_ns": 0.9542476237683355
+ }
+}

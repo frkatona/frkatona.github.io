@@ -1,0 +1,144 @@
+{
+  "note": "Diagnostics after the frozen score. Fits to 50 degree labels are not candidate models.",
+  "train_standard_errors": {
+    "depth_scale": 0.018637448968335184,
+    "distance_scale": 0.0031395206913867975,
+    "correlation": -0.15703064164141411
+  },
+  "near_contact_50deg_2p4A": {
+    "prediction": 0.9662514524935203,
+    "distance_scale_minus_1pct": -0.8146158702684683,
+    "distance_scale_plus_1pct": 3.0695487517705,
+    "DFT": -5.010265078318097
+  },
+  "leave_one_gap_out_0deg": {
+    "residuals": [
+      6.667535170846325,
+      -1.2025807777273592,
+      0.666720837976559,
+      0.5548105716112319,
+      0.02934049411542583,
+      -0.16807100397821206
+    ],
+    "mae": 1.5481764760425187,
+    "mae_inner_four": 0.613363170357644,
+    "positive": 4
+  },
+  "held_out_50deg": {
+    "residuals": [
+      5.976516530811617,
+      1.2309612234019944,
+      1.4191748397376438,
+      1.0691560086366065,
+      0.3800402206073965,
+      0.0024256103142197283
+    ],
+    "mae": 1.6797124055849133,
+    "mae_inner_four": 1.0248330730959103,
+    "positive": 6
+  },
+  "refit_on_50deg_only": {
+    "depth_scale": 0.9798708988609174,
+    "distance_scale": 0.9646549468322718,
+    "mae_50deg": 0.3755032290746154
+  },
+  "one_set_for_both_tilts": {
+    "depth_scale": 0.8307833280310842,
+    "distance_scale": 0.9762619869012295,
+    "mae_0deg": 0.8582904096324598,
+    "mae_50deg": 1.024087680947987
+  },
+  "reverse_fit_50_test_0": {
+    "mae": 1.5736616621993338
+  },
+  "copy_closer": {
+    "count": 5,
+    "of": 6,
+    "one_sided_sign_test_p": 0.109375
+  },
+  "basis_check": [
+    {
+      "tilt_deg": 0,
+      "gap_A": 2.6,
+      "svp": -11.063020341869294,
+      "tzvp": -11.847146640282798,
+      "tzvp_minus_svp": -0.7841262984135042
+    },
+    {
+      "tilt_deg": 0,
+      "gap_A": 2.8,
+      "svp": -12.192767986345935,
+      "tzvp": -12.801050763552816,
+      "tzvp_minus_svp": -0.6082827772068811
+    },
+    {
+      "tilt_deg": 0,
+      "gap_A": 3.2,
+      "svp": -10.246848403572013,
+      "tzvp": -10.807235109303432,
+      "tzvp_minus_svp": -0.5603867057314194
+    },
+    {
+      "tilt_deg": 50,
+      "gap_A": 2.6,
+      "svp": -9.884091665833422,
+      "tzvp": -10.435438450146153,
+      "tzvp_minus_svp": -0.5513467843127309
+    },
+    {
+      "tilt_deg": 50,
+      "gap_A": 2.8,
+      "svp": -11.137261736624735,
+      "tzvp": -11.558750138099036,
+      "tzvp_minus_svp": -0.421488401474301
+    },
+    {
+      "tilt_deg": 50,
+      "gap_A": 3.2,
+      "svp": -9.405496504017462,
+      "tzvp": -9.830027344743064,
+      "tzvp_minus_svp": -0.4245308407256019
+    }
+  ],
+  "tilt_shift_kJ_mol": [
+    {
+      "gap_A": 2.6,
+      "svp": 1.1789286760358717,
+      "tzvp": 1.411708190136645
+    },
+    {
+      "gap_A": 2.8,
+      "svp": 1.0555062497211996,
+      "tzvp": 1.2423006254537796
+    },
+    {
+      "gap_A": 3.2,
+      "svp": 0.8413518995545513,
+      "tzvp": 0.9772077645603687
+    }
+  ],
+  "small_sample": {
+    "n_pairs": 8,
+    "t_quantile": 2.3646242515927844,
+    "contact_change_t95": [
+      1.6532239868249061,
+      3.7415645655551995
+    ],
+    "contact_change_bootstrap95": [
+      1.938923394790819,
+      3.5547094973617566
+    ],
+    "width_ratio_bootstrap_to_t": 0.7737177158877658,
+    "percentile_coverage_normal_mean": 0.890603267024149,
+    "pairs_with_more_contacts": 8,
+    "smallest_pair_change": 1.274613704001446,
+    "ratio_log_jackknife_t95": [
+      0.5263118412989682,
+      2.4587584221267105
+    ],
+    "ratio_bootstrap95": [
+      0.671465037753589,
+      2.1443488955443164
+    ]
+  }
+}

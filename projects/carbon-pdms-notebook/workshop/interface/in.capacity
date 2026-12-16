@@ -1,0 +1,25 @@
+units real
+read_restart packed.restart
+pair_style hybrid lj/class2/coul/long 10.0 tersoff lj/cut 10.0
+pair_modify mix sixthpower
+include pairs.in
+kspace_style pppm 1e-4
+timestep 0.25
+reset_timestep 0
+compute pa all pe/atom
+compute ka all ke/atom
+variable e atom c_pa+c_ka
+compute es sheet reduce sum v_e
+compute ep polymer reduce sum v_e
+compute ts sheet temp/com
+compute tp polymer temp/com
+velocity all scale ${target}
+fix sheetbath sheet nvt temp ${target} ${target} 50
+fix polbath polymer nvt temp ${target} ${target} 50
+fix_modify sheetbath temp ts
+fix_modify polbath temp tp
+thermo 2000
+thermo_style custom step temp c_ts c_tp etotal
+run 16000
+fix sample all ave/time 100 4 400 c_ts c_tp c_es c_ep file capacity.dat format "%20.12g"
+run 24000

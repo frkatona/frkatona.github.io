@@ -1,0 +1,16 @@
+{
+  "source_commit": "0053fda8449797e7e2b0790426cfc52dcd023e3e",
+  "git_blob": "b2fc3f04b813c06c3eb9e06c9d1eedf46c921fdd",
+  "atoms": 32448,
+  "chains": 64,
+  "box_lengths_A": [
+    70.97248457369068,
+    70.97248457369068,
+    70.97248457369068
+  ],
+  "volume_A3": 357495.04544911213,
+  "density_g_cm3": 1.106413656337637,
+  "kinetic_temperature_K": 300.94371068760205,
+  "mean_chain_Rg_A": 15.961725447890888,
+  "chain_Rg_SD_A": 3.3196243278064967
+}

@@ -1,0 +1,11 @@
+molecule,functional,geometry,n_carbon,lowest_eV,lowest_f,lowest_bright_eV,lowest_bright_f
+benzene,b3lyp,optimized,6,5.47,0.0,7.27,0.5889
+benzene,b3lyp,ideal,6,5.286,0.0,7.07,0.5709
+coronene,b3lyp,optimized,24,3.202,0.0,4.117,0.6682
+coronene,b3lyp,ideal,24,3.055,0.0,3.982,0.6622
+circumcoronene,b3lyp,ideal,54,2.075,0.0,2.743,0.901
+benzene,lrc-wpbeh,optimized,6,5.554,0.0,7.369,0.6032
+benzene,lrc-wpbeh,ideal,6,5.369,0.0,7.17,0.5856
+coronene,lrc-wpbeh,optimized,24,3.475,0.0,4.653,1.0309
+coronene,lrc-wpbeh,ideal,24,3.318,0.0,4.5,1.0004
+circumcoronene,lrc-wpbeh,ideal,54,2.411,0.0,3.337,1.5221

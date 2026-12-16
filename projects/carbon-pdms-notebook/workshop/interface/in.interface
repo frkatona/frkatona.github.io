@@ -1,0 +1,51 @@
+units real
+atom_style full
+boundary p p p
+variable release_steps index 160000
+bond_style class2
+angle_style class2
+dihedral_style class2
+improper_style class2
+pair_style hybrid lj/class2/coul/long 10.0 tersoff lj/cut 10.0
+pair_modify mix sixthpower
+special_bonds lj/coul 0 0 1 dihedral yes
+kspace_style pppm 1e-4
+read_data cell.data
+include pairs.in
+group sheet type 46
+group polymer subtract all sheet
+compute ts sheet temp/com
+compute tp polymer temp/com
+compute kinetic all ke/atom
+timestep 0.25
+thermo 2000
+thermo_style custom step temp c_ts c_tp pe ke etotal press pxx pyy pzz lz
+thermo_modify flush yes
+min_modify dmax 0.05
+minimize 0.0 0.1 2000 10000
+velocity all create 300 ${seed} mom yes rot no dist gaussian
+fix relax all nvt temp 300 300 50
+fix squeeze all deform 1 z final 0 27.5 remap x units box
+run 24000
+unfix squeeze
+unfix relax
+fix pack all npt temp 300 300 50 z 1 1 500
+run 60000
+unfix pack
+write_restart packed.restart
+fix hot sheet nvt temp 350 350 50
+fix cold polymer nvt temp 300 300 50
+fix_modify hot temp ts
+fix_modify cold temp tp
+run 32000
+unfix hot
+unfix cold
+write_restart heated.restart
+reset_timestep 0
+fix free all nve
+variable energy equal etotal
+fix traces all ave/time 10 10 100 c_ts c_tp v_energy file release.dat format "%20.12g"
+dump slices all custom 4000 profiles.dump type z c_kinetic
+dump_modify slices format float %.7g
+run ${release_steps}
+write_restart final.restart

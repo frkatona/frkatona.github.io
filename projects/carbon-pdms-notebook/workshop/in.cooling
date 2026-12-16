@@ -1,0 +1,55 @@
+# Thermal-release training model. Run in the folder with proxy.data and SiC.tersoff.
+# Variables can be overridden, e.g. -var tag weak -var eps_cross 0.0048.
+units metal
+atom_style molecular
+boundary p p p
+variable tag index demo
+variable eps_cross index 0.006
+variable seed index 87413
+variable eq_steps index 40000
+variable hold_steps index 20000
+variable steps index 40000
+read_data proxy.data
+
+bond_style harmonic
+bond_coeff 1 0.50 4.9190
+special_bonds lj 0.0 1.0 1.0
+pair_style hybrid tersoff lj/cut 10.0
+pair_coeff * * tersoff SiC.tersoff C NULL
+pair_coeff 1 2 lj/cut ${eps_cross} 3.70
+pair_coeff 2 2 lj/cut 0.025 4.30
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+timestep 0.0005
+
+group carbon type 1
+group polymer type 2
+compute TC carbon temp/com
+compute TP polymer temp/com
+# In-plane stress carried by the sheet (N/m, negative = compression): carbon share of the
+# stress tensor, including its half of the carbon-bead pairs, per unit sheet area.
+compute CS carbon stress/atom NULL
+compute SS carbon reduce sum c_CS[1] c_CS[2]
+variable sheet_N_m equal (c_SS[1]+c_SS[2])/(2*lx*ly)*1e-5
+thermo 2000
+thermo_style custom step temp c_TC c_TP pe ke etotal press pzz v_sheet_N_m
+minimize 1e-8 1e-5 500 5000
+velocity all create 300 ${seed} mom yes rot no dist gaussian
+fix eq all nvt temp 300 300 0.1
+run ${eq_steps}
+unfix eq
+
+fix hot carbon nvt temp 350 350 0.1
+fix cold polymer nvt temp 300 300 0.1
+fix_modify hot temp TC
+fix_modify cold temp TP
+run ${hold_steps}
+unfix hot
+unfix cold
+
+reset_timestep 0
+fix free all nve
+variable E equal etotal
+fix measurements all ave/time 10 10 100 c_TC c_TP v_E file cooling_${tag}.dat format "%20.12g"
+thermo 1000
+run ${steps}

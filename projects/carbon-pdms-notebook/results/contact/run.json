@@ -1,0 +1,38 @@
+{
+  "study": "Equilibrium contact at a model graphitic surface",
+  "started_utc": "2026-12-09T15:18:06.950763+00:00",
+  "finished_utc": "2026-12-09T15:18:22.422895+00:00",
+  "sampling_and_reference_seconds": 15.040973800000756,
+  "execution": "single Python process, CPU",
+  "platform": "Windows",
+  "python": "3.13.13",
+  "numpy": "2.1.2",
+  "scipy": "1.14.1",
+  "model_sha256": "350734540a03b1757677b587ce6521df12f11d1489cc0461c54f1c80ad92b505",
+  "runner_sha256": "419721b91dc69a19655e034bc2d071a13cc2b6103cac3b8f6102bfd882d0d4ed",
+  "temperatures_K": [
+    300,
+    350
+  ],
+  "well_depth_multipliers": [
+    0.8,
+    1.0,
+    1.2
+  ],
+  "nominal_site_depth_eV": 0.05,
+  "z_minimum_A": 3.7,
+  "center_height_bounds_A": [
+    2.0,
+    12.0
+  ],
+  "half_length_A": 1.55,
+  "both_sites_below_A": 4.5,
+  "replicas_per_condition": 8,
+  "proposals_per_replica": 500000,
+  "burn_in_per_replica": 100000,
+  "total_proposals": 24000000,
+  "total_retained": 19200000,
+  "seed_rule": "17000011 + temperature_K*10000 + 100*zero_based_depth_index + zero_based_replica_index",
+  "confidence_interval": "two-sided Student t, independent chain means, per condition",
+  "reference": "Gauss-Legendre over u and h; split h at contact boundary; 128 and 256 nodes per dimension"
+}

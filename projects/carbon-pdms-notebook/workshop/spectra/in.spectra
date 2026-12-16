@@ -1,0 +1,71 @@
+# Study 16: vibrational spectra and spectrally resolved heat flow across the graphene-PDMS interface.
+# Starts from a packed Study 5 cell (packed.restart, pairs.in and BNC.tersoff in this folder).
+#   lmp -in in.spectra -var seed 87413 -var scale 1.0
+# Stage A: 10 ps NVT at 300 K, then 20 ps NVE writing velocities every 4 fs (vel_eq.dump).
+# Stage B: hot sheet (Langevin, 350 K) and a cold polymer slab in the middle of the box (Langevin, 300 K);
+#          50 ps to reach a steady state (heat crosses the ~14 A polymer layer in ~20 ps), then nblock (default 44) blocks of 5 ps,
+#          each writing velocities and sheet-polymer cross forces every 4 fs to its own file (flux_1.dump ...). The Langevin fixes
+#          tally the energy they add and remove (flux_thermo.dat). A net current of a few kcal/mol/ps is small against the
+#          equilibrium fluctuations of the power exchanged at the interface, so the spectrum needs about 200 ps.
+units real
+read_restart packed.restart
+pair_style hybrid lj/class2/coul/long 10.0 tersoff lj/cut 10.0
+pair_modify mix sixthpower
+variable scale index 1.0
+variable seed index 87413
+include pairs.in
+kspace_style pppm 1e-4
+timestep 0.25
+group sheet type 46
+group polymer subtract all sheet
+compute ts sheet temp/com
+compute tp polymer temp/com
+compute cross sheet force/tally polymer
+thermo 4000
+thermo_style custom step temp c_ts c_tp pe etotal lz
+thermo_modify flush yes
+
+# ---- stage A: equilibrium at 300 K
+reset_timestep 0
+velocity all create 300 ${seed} mom yes rot no dist gaussian
+fix eq all nvt temp 300 300 25
+run 40000
+unfix eq
+fix free all nve
+dump va all custom 16 vel_eq.dump id type vx vy vz
+dump_modify va sort id format float %.6g
+run 80000
+undump va
+unfix free
+
+# ---- stage B: steady heat flow from the sheet to a cold slab at mid-height
+variable zmid equal lz/2
+variable zlo equal v_zmid-3.0
+variable zhi equal v_zmid+3.0
+region coldslab block INF INF INF INF ${zlo} ${zhi} units box
+group cold region coldslab
+group coldpoly intersect cold polymer
+fix free all nve
+fix hot sheet langevin 350 350 100 $(v_seed+1) tally yes
+fix sink coldpoly langevin 300 300 100 $(v_seed+2) tally yes
+thermo_style custom step temp c_ts c_tp f_hot f_sink etotal
+run 200000
+reset_timestep 0
+fix hot sheet langevin 350 350 100 $(v_seed+3) tally yes
+fix sink coldpoly langevin 300 300 100 $(v_seed+4) tally yes
+variable ehot equal f_hot
+variable esink equal f_sink
+fix flow all ave/time 16 1 16 c_ts c_tp v_ehot v_esink file flux_thermo.dat format " %.10g"
+variable nblock index 44
+dump localT all custom 400 contact.dump id type z vx vy vz
+dump_modify localT sort id format float %.8g
+variable b loop ${nblock}
+label block
+dump fl all custom 16 flux_${b}.dump id type vx vy vz c_cross[1] c_cross[2] c_cross[3]
+dump_modify fl sort id format float %.6g
+run 20000
+undump fl
+next b
+jump SELF block
+write_restart spectra_final.restart
+write_dump all custom final_pos.dump id type x y z modify sort id

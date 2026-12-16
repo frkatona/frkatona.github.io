@@ -1,0 +1,17 @@
+molecule,rings,functional,state,this_work_eV,f,expt_eV,richard_herbert_eV,error_vs_expt_eV
+naphthalene,2,b3lyp,La,4.408,0.0617,4.66,4.35,-0.252
+naphthalene,2,b3lyp,Lb,4.473,0.0001,4.13,4.44,0.343
+naphthalene,2,lrc-wpbeh,La,4.735,0.0807,4.66,4.66,0.075
+naphthalene,2,lrc-wpbeh,Lb,4.629,0.0001,4.13,4.59,0.499
+anthracene,3,b3lyp,La,3.236,0.0596,3.6,3.18,-0.364
+anthracene,3,b3lyp,Lb,3.865,0.0009,3.64,3.83,0.225
+anthracene,3,lrc-wpbeh,La,3.606,0.0893,3.6,3.53,0.006
+anthracene,3,lrc-wpbeh,Lb,4.051,0.0009,3.64,4.02,0.411
+tetracene,4,b3lyp,La,2.459,0.0507,2.88,2.41,-0.421
+tetracene,4,b3lyp,Lb,3.474,0.0033,3.39,3.45,0.084
+tetracene,4,lrc-wpbeh,La,2.855,0.0853,2.88,2.78,-0.025
+tetracene,4,lrc-wpbeh,Lb,3.684,0.003,3.39,3.65,0.294
+pentacene,5,b3lyp,La,1.915,0.042,2.37,1.86,-0.455
+pentacene,5,b3lyp,Lb,3.21,0.0079,3.12,3.18,0.09
+pentacene,5,lrc-wpbeh,La,2.333,0.0801,2.37,2.26,-0.037
+pentacene,5,lrc-wpbeh,Lb,3.437,0.007,3.12,3.41,0.317
