@@ -92,3 +92,6 @@ h2{font-size:16px}strong{font-size:19px}
 dialog section{padding-right:52px}
 
 .cover[src$="/63s.webp"]{object-fit:contain;background:#fff}
+
+/* Keep the new portrait furniture photos and keyboard fully visible. */
+.cover[src$="/64s.webp"],.cover[src$="/65s.webp"],.cover[src$="/66s.webp"],.cover[src$="/67s.webp"],.cover[src$="/68s.webp"],.cover[src$="/69s.webp"],.cover[src$="/70s.webp"],.cover[src$="/71s.webp"],.cover[src$="/72s.webp"],.cover[src$="/73s.webp"]{object-fit:contain;background:#f2f3f3}

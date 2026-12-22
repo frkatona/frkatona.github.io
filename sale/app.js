@@ -108,6 +108,8 @@ function openItem(item){
   $('dialog strong').innerHTML=price(item)
   $('dialog b').textContent=item[3]
   $('dialog p').textContent=item[4]
+  $('#photo-caption').replaceChildren()
+  $('#photo-caption').hidden=true
   const retail=retailReferences[item[1]]
   const pics=retail ? [...item[5],retail] : item[5]
   let index=0

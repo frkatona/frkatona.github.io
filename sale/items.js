@@ -14,13 +14,46 @@ const items = [
   ],
   [
     "Home",
-    "Round dining table",
-    85,
-    "Wood-tone top · Hairpin legs",
-    "Black metal legs. Dimensions and tabletop material still to be confirmed.",
+    "Sturdy four-shelf bookcase",
+    60,
+    "Sturdy construction · Price tentative",
+    "Sturdy bookcase with a warm brown wood-grain finish, three interior shelves and a bottom shelf. Visible scuffs and edge wear, especially along the base. Dimensions and material still to be confirmed. Local pickup.",
     [
-      38,
-      39
+      64
+    ]
+  ],
+  [
+    "Home",
+    "Gray upholstered chair",
+    25,
+    "Padded seat and back · One chair",
+    "One armless chair with gray woven upholstery, a padded seat and tall padded back, and dark legs. Fabric shows visible pilling and signs of use. Dimensions and maker unconfirmed. Local pickup.",
+    [
+      67,
+      68,
+      69
+    ]
+  ],
+  [
+    "Home",
+    "Red wooden chair",
+    20,
+    "Ladder back · Worn painted finish",
+    "One red-painted wooden chair with a decorative ladder back, shaped seat and turned front legs. Paint has visible chips, scratches and wear on the seat and frame. Dimensions and maker unconfirmed. Local pickup.",
+    [
+      70,
+      71
+    ]
+  ],
+  [
+    "Home",
+    "Black rolling shelf",
+    30,
+    "Open storage · Casters",
+    "Compact black shelving unit on casters with one interior shelf and two open storage compartments. Shelf-pin holes are visible for height adjustment. The top, edges and lower shelf show scratches and wear. Dimensions, load capacity and caster operation unconfirmed. Local pickup.",
+    [
+      72,
+      73
     ]
   ],
   [
@@ -35,16 +68,6 @@ const items = [
     ]
   ],
   [
-    "Music",
-    "Alesis Nitro drum kit",
-    275,
-    "Mesh pads · Untested",
-    "Electronic kit with four mesh pads, three cymbals, kick tower, pedals and rack pictured. Power supply, wiring and stool still to be confirmed.",
-    [
-      6
-    ]
-  ],
-  [
     "Electronics",
     "Philips 55″ 4K Smart TV + entertainment center + Roku",
     180,
@@ -56,17 +79,6 @@ const items = [
     ],
     "",
     true
-  ],
-  [
-    "Music",
-    "Casio digital piano",
-    225,
-    "CDP-130BK · 88 weighted keys",
-    "Includes power supply. Stand and sustain pedal unconfirmed. Keys and speakers still need testing.",
-    [
-      12,
-      11
-    ]
   ],
   [
     "Outdoors & Fitness",
@@ -146,8 +158,8 @@ const items = [
     "MOTÖR 49 · Untested",
     "USB MIDI controller with nine motorized faders. Power supply and operation unconfirmed. Keyboard only.",
     [
-      33,
-      32
+      65,
+      66
     ]
   ],
   [
@@ -198,8 +210,8 @@ const items = [
     "Music",
     "Knox Audio guitar case",
     45,
-    "Small acoustic hard case",
-    "Empty case with black plush lining and gold-tone latches. Interior measurements pending.",
+    "OM-size acoustic hard case",
+    "Hard case for OM-size (orchestra model) acoustic guitars, with black plush lining and gold-tone latches. Interior measurements pending. Check your guitar dimensions for fit. Case only.",
     [
       30,
       29,
