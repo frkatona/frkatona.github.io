@@ -1,0 +1,18 @@
+# Start from the authors' OPLS all-atom box. Read topology, ignore placeholder zero coefficients.
+include ${root}/param/OPLS/opls_system.in.init
+boundary p p p
+read_data ${root}/param/OPLS/opls_system.data nocoeff
+include ${root}/param/OPLS/opls_system.in.settings
+timestep 1.0
+compute chains all chunk/atom molecule
+compute rg all gyration/chunk chains
+fix record all ave/time 500 1 500 c_rg mode vector file gyration.dat
+variable density equal density
+variable P equal press
+variable Temp equal temp
+thermo 500
+thermo_style custom step temp press density pe ke etotal
+thermo_modify flush yes
+fix sample all npt temp 300 300 100 iso 1 1 1000
+fix blocks all ave/time 10 10 100 v_density v_P v_Temp file blocks.dat format " %.12g"
+run 16000

@@ -34,6 +34,21 @@
     showPeaks();
     controls.hidden = false;
   }
+  const film = document.querySelector('.filmcalc');
+  if (film) {
+    const peaks = JSON.parse(film.dataset.values);
+    const parameter = key => film.querySelector('[name="'+key+'"]').value;
+    function updateFilm() {
+      const pct = Number(parameter('absorbed'));
+      const [top,base,rear] = peaks[parameter('path')+parameter('loss')].map(v => (25+(v-25)*pct/35).toFixed(1));
+      const caution = Number(top) > 130 ? ' Outside the cure calculation range.' : '';
+      film.querySelector('output').textContent = pct+'% absorbed · surface '+top+' °C · film base '+base+' °C · silica back '+rear+' °C.'+caution;
+    }
+    film.addEventListener('input',updateFilm);
+    film.addEventListener('change',updateFilm);
+    updateFilm();
+    film.hidden = false;
+  }
   const float = document.getElementById('tipfloat');
   let activeTerm = null;
   let pinned = false;

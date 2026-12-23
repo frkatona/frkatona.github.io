@@ -133,3 +133,21 @@ math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math}
 html[data-theme=dark] .dispeq:target{background:#1b2925}
 @media(max-width:760px){.dispeq{grid-template-columns:minmax(0,1fr) auto}.dispeq math{grid-column:1;justify-self:center;font-size:1.08em}.dispeq .eqno{grid-column:2}}
 .anim video{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:3px}
+
+.filmcalc {display:flex;flex-wrap:wrap;gap:10px 22px;border:1px solid var(--rule);margin:18px 0;background:var(--paper);padding:15px;min-width:0}
+.filmcalc legend {font:600 18px var(--serif);padding:0 5px}
+.filmcalc label {display:grid;gap:6px;font:600 14px var(--sans)}
+.filmcalc select {font:inherit;color:var(--ink);padding:5px;border:1px solid var(--muted);background:var(--paper)}
+.filmcalc input {accent-color:var(--teal)}
+.filmcalc output {flex-basis:100%;color:var(--teal);font-weight:600}
+.filmcalc small {color:var(--muted);font-size:14px}
+.resultbox .support a[download] {display:inline-block;margin:3px 12px 3px 0}
+.resultbox .fittable td,.resultbox .fittable th {text-align:right}
+.resultbox .fittable td:first-child,.resultbox .fittable th:first-child {text-align:left}
+.resultbox details {margin:1em 0}
+.resultbox summary {color:var(--teal);font-weight:600;cursor:pointer;margin-bottom:.55em}
+
+/* Follow-up studies A-E */
+.followlist{padding-left:22px;margin:0 0 1.05em}.followlist li{font:normal clamp(17px,1.35vw,20px)/1.55 var(--serif);margin:0 0 8px}
+.followtable th[scope=row]{width:auto}.followup .datafig{margin:20px 0}.followup .datafig img[src$=".svg"]{background:#fff}
+.followhead{margin:34px 0 10px}

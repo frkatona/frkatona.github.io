@@ -1,0 +1,27 @@
+units real
+read_restart packed.restart
+pair_style hybrid lj/class2/coul/long 10.0 tersoff lj/cut 10.0
+pair_modify mix sixthpower
+include pairs.in
+kspace_style pppm 1e-4
+compute atomstress all stress/atom NULL
+compute S sheet reduce sum c_atomstress[1] c_atomstress[2] c_atomstress[3]
+compute P polymer reduce sum c_atomstress[1] c_atomstress[2] c_atomstress[3]
+variable sxy equal -(c_S[1]+c_S[2])/(2*vol)
+variable pxy equal -(c_P[1]+c_P[2])/(2*vol)
+variable sz equal -c_S[3]/vol
+variable pz equal -c_P[3]/vol
+reset_timestep 0
+timestep 0.25
+thermo 2000
+thermo_style custom step temp press pxx pyy pzz lx ly lz
+variable plane equal (pxx+pyy)*0.5
+variable zpressure equal pzz
+variable xlen equal lx
+variable ylen equal ly
+variable zlen equal lz
+variable tm equal temp
+if "${relax} == 0" then "fix bath all npt temp 300 300 50 z 1 1 500" else "fix bath all npt temp 300 300 50 x 1 1 500 y 1 1 500 z 1 1 500 couple xy"
+fix obs all ave/time 20 20 400 v_plane v_sxy v_pxy v_zpressure v_xlen v_ylen v_zlen v_tm file plane.dat format " %.12g"
+run 48000
+write_restart end.restart

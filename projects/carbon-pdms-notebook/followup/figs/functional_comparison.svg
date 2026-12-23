@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="920" height="600" role="img" aria-label="Excited-state energy levels from two functionals" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<title>Excited-state energy levels from two functionals</title>
+<rect x="0.5" y="0.5" width="919" height="599" rx="12" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
+<text x="40.0" y="36.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" >Do the charge-transfer states survive a better functional?</text>
+<text x="40.0" y="56.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal" >Lowest 12 excited singlets from each functional, same complex and geometry (Tamm–Dancoff approximation). One bar per state.</text>
+<line x1="120.0" y1="459.4" x2="640.0" y2="459.4" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round" />
+<text x="108.0" y="463.4" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">3</text>
+<line x1="120.0" y1="351.9" x2="640.0" y2="351.9" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round" />
+<text x="108.0" y="355.9" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">4</text>
+<line x1="120.0" y1="244.4" x2="640.0" y2="244.4" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round" />
+<text x="108.0" y="248.4" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5</text>
+<line x1="120.0" y1="136.9" x2="640.0" y2="136.9" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round" />
+<text x="108.0" y="140.9" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">6</text>
+<text x="52.0" y="325.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" transform="rotate(-90 52 325.0)">excitation energy (eV)</text>
+<text x="200.0" y="88.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600" >PBE</text>
+<text x="200.0" y="104.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" >pure GGA</text>
+<rect x="119.0" y="110.0" width="162.0" height="255.6" fill="#f9f9f9"/>
+<text x="200.0" y="243.8" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" >not computed</text>
+<g><title>3.08 eV, f = 0.000, 0.00 electron moved from the siloxane</title><line x1="125.0" y1="450.7" x2="275.0" y2="450.7" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>2.80 eV, f = 0.000, 0.00 electron moved from the siloxane</title><line x1="125.0" y1="481.2" x2="275.0" y2="481.2" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>3.69 eV, f = 0.000, 0.00 electron moved from the siloxane</title><line x1="125.0" y1="384.7" x2="275.0" y2="384.7" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>3.71 eV, f = 0.000, 0.01 electron moved from the siloxane</title><line x1="125.0" y1="383.0" x2="275.0" y2="383.0" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>3.71 eV, f = 0.001, 0.01 electron moved from the siloxane</title><line x1="125.0" y1="382.9" x2="275.0" y2="382.9" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>3.76 eV, f = 0.001, 0.07 electron moved from the siloxane</title><line x1="125.0" y1="377.9" x2="275.0" y2="377.9" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>3.63 eV, f = 0.010, 0.97 electron moved from the siloxane</title><line x1="125.0" y1="391.5" x2="275.0" y2="391.5" stroke="#f47230" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>3.78 eV, f = 0.011, 0.97 electron moved from the siloxane</title><line x1="125.0" y1="375.9" x2="275.0" y2="375.9" stroke="#f47230" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>3.78 eV, f = 0.013, 0.90 electron moved from the siloxane</title><line x1="125.0" y1="375.6" x2="275.0" y2="375.6" stroke="#f47230" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>3.63 eV, f = 0.014, 0.96 electron moved from the siloxane</title><line x1="125.0" y1="391.7" x2="275.0" y2="391.7" stroke="#f47230" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>3.83 eV, f = 0.532, 0.04 electron moved from the siloxane</title><line x1="125.0" y1="369.6" x2="275.0" y2="369.6" stroke="#257de0" stroke-width="4" stroke-linecap="round" /></g>
+<g><title>3.83 eV, f = 0.532, 0.04 electron moved from the siloxane</title><line x1="125.0" y1="369.8" x2="275.0" y2="369.8" stroke="#257de0" stroke-width="4" stroke-linecap="round" /></g>
+<path d="M281.0,393.7 H285.0 V373.6 H281.0" fill="none" stroke="#f47230" stroke-width="1.5"/>
+<text x="293.0" y="385.7" font-size="12" fill="#f47230" text-anchor="start" font-weight="600" >4 charge-transfer</text>
+<text x="293.0" y="401.7" font-size="12" fill="#f47230" text-anchor="start" font-weight="600" >states, 3.63–3.78 eV</text>
+<text x="200.0" y="566.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" >first charge-transfer state: 3.63 eV</text>
+<text x="200.0" y="584.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" >4 of 12 states move ≥ 10% of an electron</text>
+<text x="470.0" y="88.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600" >ωB97X-D</text>
+<text x="470.0" y="104.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" >range-separated hybrid</text>
+<rect x="389.0" y="110.0" width="162.0" height="49.6" fill="#f9f9f9"/>
+<text x="470.0" y="140.8" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="normal" >not computed</text>
+<g><title>3.77 eV, f = 0.000, 0.00 electron moved from the siloxane</title><line x1="395.0" y1="376.6" x2="545.0" y2="376.6" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>5.75 eV, f = 0.000, 0.00 electron moved from the siloxane</title><line x1="395.0" y1="163.6" x2="545.0" y2="163.6" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>3.41 eV, f = 0.000, 0.00 electron moved from the siloxane</title><line x1="395.0" y1="415.7" x2="545.0" y2="415.7" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>5.12 eV, f = 0.000, 0.00 electron moved from the siloxane</title><line x1="395.0" y1="231.3" x2="545.0" y2="231.3" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>5.15 eV, f = 0.000, 0.00 electron moved from the siloxane</title><line x1="395.0" y1="228.3" x2="545.0" y2="228.3" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>5.12 eV, f = 0.000, 0.00 electron moved from the siloxane</title><line x1="395.0" y1="231.4" x2="545.0" y2="231.4" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>4.62 eV, f = 0.000, 0.00 electron moved to the siloxane</title><line x1="395.0" y1="285.1" x2="545.0" y2="285.1" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>4.59 eV, f = 0.000, 0.00 electron moved to the siloxane</title><line x1="395.0" y1="288.1" x2="545.0" y2="288.1" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>4.59 eV, f = 0.000, 0.00 electron moved to the siloxane</title><line x1="395.0" y1="288.0" x2="545.0" y2="288.0" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>4.99 eV, f = 0.000, 0.00 electron moved to the siloxane</title><line x1="395.0" y1="245.8" x2="545.0" y2="245.8" stroke="#257de0" stroke-width="2" stroke-linecap="round" /></g>
+<g><title>4.84 eV, f = 1.298, 0.00 electron moved from the siloxane</title><line x1="395.0" y1="261.1" x2="545.0" y2="261.1" stroke="#257de0" stroke-width="4" stroke-linecap="round" /></g>
+<g><title>4.84 eV, f = 1.307, 0.00 electron moved from the siloxane</title><line x1="395.0" y1="261.4" x2="545.0" y2="261.4" stroke="#257de0" stroke-width="4" stroke-linecap="round" /></g>
+<text x="470.0" y="566.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" >first charge-transfer state: none below 5.75 eV</text>
+<text x="470.0" y="584.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" >0 of 12 states move ≥ 10% of an electron</text>
+<line x1="281.0" y1="369.8" x2="389.0" y2="261.4" stroke="#666666" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 4"/>
+<text x="285.0" y="361.8" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" >brightest, f = 0.53</text>
+<text x="385.0" y="253.4" font-size="11.5" fill="#666666" text-anchor="end" font-weight="normal" >brightest, f = 1.31</text>
+<text x="335.0" y="333.6" font-size="12" fill="#191919" text-anchor="middle" font-weight="600" >+1.01 eV</text>
+<line x1="680.0" y1="130.0" x2="702.0" y2="130.0" stroke="#257de0" stroke-width="3" stroke-linecap="round" />
+<text x="710.0" y="134.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" >stays on the coronene</text>
+<line x1="680.0" y1="156.0" x2="702.0" y2="156.0" stroke="#f47230" stroke-width="3" stroke-linecap="round" />
+<text x="710.0" y="160.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" >moves charge between</text>
+<text x="710.0" y="176.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" >the two molecules</text>
+<line x1="680.0" y1="202.0" x2="702.0" y2="202.0" stroke="#666666" stroke-width="4" stroke-linecap="round" />
+<text x="710.0" y="206.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="normal" >thick: bright (f ≥ 0.05)</text>
+<text x="680.0" y="250.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal" xml:space="preserve">HOMO–LUMO gap</text>
+<text x="680.0" y="268.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal" xml:space="preserve">  PBE: 2.76 eV</text>
+<text x="680.0" y="286.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal" xml:space="preserve">  ωB97X-D: 7.03 eV</text>
+</svg>

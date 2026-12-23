@@ -1,0 +1,3 @@
+# Secondary check selected after the normal poses had run
+
+Keep the normal test as the primary one. Before computing lateral labels, choose both shorter contacts (benzene and naphthalene, 2.4 Å minimum height) for a harder diagnostic. At the same 30 degree tilt and lateral displacement, translate along x by ±0.025 Å or rotate about the y axis through the unweighted siloxane centroid by ±0.5 degrees. Do not reset the minimum gap after rotation. Use rigid fragments, the same energy protocol and the negative central difference. Report the two directions separately, torque in kJ/mol/rad. Compare signs and errors for each contact without refitting or pooling units. These four components sample only one translation and rotation axis.

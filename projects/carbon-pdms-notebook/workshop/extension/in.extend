@@ -1,0 +1,48 @@
+# Heat current and moving spatial sink. Periodic along all axes.
+units real
+read_restart start.restart
+pair_style hybrid lj/class2/coul/long 10.0 tersoff lj/cut 10.0
+pair_modify mix sixthpower
+variable scale index 1.0
+include pairs.in
+kspace_style pppm 1e-4
+timestep 0.25
+compute ts sheet temp/com
+compute tp polymer temp/com
+compute cross sheet force/tally polymer
+compute ka all ke/atom
+compute pa all pe/atom
+variable ee atom c_ka+c_pa
+compute es sheet reduce sum v_ee
+compute ep polymer reduce sum v_ee
+variable work atom vx*c_cross[1]+vy*c_cross[2]+vz*c_cross[3]
+compute sc sheet reduce sum v_work
+compute pc polymer reduce sum v_work
+variable P equal 500.0*(c_pc-c_sc)
+variable et equal etotal
+variable center equal xcm(sheet,z)
+variable diff atom (z-v_center)/lz
+variable dist atom abs(v_diff-round(v_diff))*lz
+variable zone atom "(v_dist >= v_low) && (v_dist <= v_high)"
+fix free all nve
+group bath dynamic polymer var zone every 8
+fix hot sheet langevin 350 350 100 ${hotseed} tally yes
+fix sink bath langevin 300 300 100 ${coldseed} tally yes
+variable Qin equal -f_hot
+variable Qout equal f_sink
+variable member atom gmask(bath)
+variable nb equal count(bath)
+variable lateral equal 0.5*(pxx+pyy)
+variable vertical equal pzz
+thermo 4000
+thermo_style custom step temp c_ts c_tp etotal c_es c_ep v_Qin v_Qout v_P press lx ly lz v_center v_nb
+thermo_modify flush yes format float %.12g
+fix flux all ave/time 8 50 400 c_ts c_tp v_P v_nb file flux.dat format " %.14g"
+fix ledger all ave/time 400 1 400 c_es c_ep v_et v_Qin v_Qout v_lateral v_vertical v_center file energy.dat format " %.14g"
+dump profile all custom 400 contact.dump id type z c_ka v_member mass vx vy vz
+dump_modify profile sort id format float %.15g
+dump snap all custom 80000 forces.dump id type x y z vx vy vz c_cross[1] c_cross[2] c_cross[3]
+dump_modify snap sort id format float %.15g
+restart 80000 checkpoint.*
+run ${steps}
+write_restart end.restart

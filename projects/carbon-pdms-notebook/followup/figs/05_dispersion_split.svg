@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260" role="img" aria-label="Dispersion correction split into within-fragment and between-fragment parts" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<title>Dispersion correction split into within-fragment and between-fragment parts</title>
+<rect x="0.5" y="0.5" width="919" height="259" rx="12" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
+<text x="40.0" y="40.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" >Where the dispersion correction comes from</text>
+<text x="40.0" y="60.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal" >Total D3 correction = -0.0981 hartree (-61.5 kcal/mol), split by which atoms are attracting each other</text>
+<rect x="40.0" y="84" width="519.2" height="28" rx="4" fill="#257de0"><title>inside the coronene flake: -0.0609 Eh (-38.2 kcal/mol, 62%)</title></rect>
+<text x="48.0" y="103.0" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600" >62%</text>
+<rect x="561.2" y="84" width="225.2" height="28" rx="4" fill="#f47230"><title>inside the siloxane: -0.0264 Eh (-16.6 kcal/mol, 27%)</title></rect>
+<text x="569.2" y="103.0" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600" >27%</text>
+<rect x="788.3" y="84" width="91.7" height="28" rx="4" fill="#00b894"><title>between the two molecules: -0.0108 Eh (-6.7 kcal/mol, 11%)</title></rect>
+<text x="796.3" y="103.0" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600" >11%</text>
+<rect x="40" y="137" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="59.0" y="148.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" >inside the coronene flake</text>
+<text x="59.0" y="166.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal" font-variant-numeric="tabular-nums">-0.0609 Eh  ·  -38.2 kcal/mol</text>
+<rect x="330" y="137" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="349.0" y="148.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" >inside the siloxane</text>
+<text x="349.0" y="166.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal" font-variant-numeric="tabular-nums">-0.0264 Eh  ·  -16.6 kcal/mol</text>
+<rect x="620" y="137" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="639.0" y="148.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" >between the two molecules</text>
+<text x="639.0" y="166.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal" font-variant-numeric="tabular-nums">-0.0108 Eh  ·  -6.7 kcal/mol</text>
+<text x="40.0" y="206.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal" >Only the aqua slice describes carbon–siloxane attraction. Even that is not a binding energy: the DFT part also changes</text>
+<text x="40.0" y="224.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="normal" >when the molecules approach (repulsion, electrostatics), and that needs separate fragment calculations.</text>
+</svg>

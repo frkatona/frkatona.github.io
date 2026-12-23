@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbon black in PDMS | Experiment and evidence audit</title><style>@@styles@@</style></head>
+<body id="top"><header><div>
+<div class="tag">Computational chemistry · 18 December 2026 · Studies 01–16</div>
+<h1>How much heat reaches the polymer?</h1>
+<p>Changing the simulated heat source changes the apparent conductance. Connecting that result to a laser experiment starts with absorbed power, film geometry and the chemistry being measured.</p></div></header>
+<nav aria-label="Contents"><div><a href="#priorities">Priorities</a><a href="#experiment">Cold bath test</a><a href="#scale">808 nm scale check</a><a href="#sensitivity">Sensitivity tests</a><a href="#evidence">16 study records</a><a href="#scope">Reproduction</a></div></nav>
+<main>
+<section id="priorities"><div class="tag">Decision summary</div><h2>Where the next measurements matter most</h2>
+<div class="intro">@@brief@@</div>
+<p class="intro">The best supported structural result is that stronger attraction puts more PDMS atoms near the sheet. The heat-transfer effect of that change remains unresolved. The recommendations below prioritize a credible prediction of carbon-black heating and cure, then the controls needed to interpret the molecular simulations.</p>
+<ol class="ranked">
+<li><div><b>Measure the heat source and predict one new film.</b>
+<p>At 808 nm, measure beam profile, total reflectance and total transmittance for the substrate, neat PDMS and at least two thicknesses and loadings. Separate absorption by the substrate. Use the time history of irradiance, motion and heat loss to predict heating and cooling of a film on its actual support.</p>
+<p class="note">Reserve one thickness or loading before fitting. Compare its temperature history and spatial profile with measurement uncertainty. If the predicted peak or cooling time fails, revise absorption depth and boundary losses before fitting a microscopic conductance. <a href="#scale">See the scale check</a>.</p></div></li>
+<li><div><b>Choose the chemical endpoint before fitting rates.</b>
+<p>For curing, compare conversion of Si–H groups, the residual heat of reaction by calorimetry and the gel point by rheology under matched temperature histories. Include filled and unfilled controls and a thermally matched oven treatment. For degradation, identify volatile oligomers alongside mass loss. A simulated ring closure answers a different chemical question.</p>
+<p class="note">Hold back a time–temperature program. Test whether the model predicts conversion and gel time there. Keep the volatile-yield test separate. <a href="#s08">Study 8</a> · <a href="#s15">Study 15</a></p></div></li>
+<li><div><b>Complete the thermostat comparison, then move the sink away.</b>
+<p>The next low-cost LAMMPS run is 500 fs on both sides of all 12 original starts. It provides the missing interaction term. Keep the signed heat, gap, stored energy and cell-level comparisons. Budget about one hour at the demonstrated job layout. A thicker cell with a distant spatial sink tests whether the same effect survives a different geometry.</p>
+<p class="note">Before calling a value steady, require stationary temperatures, negligible storage relative to current, agreement of both energy balances and stable estimates on successive windows. Prespecify tolerances based on the effect of interest. <a href="#experiment">See the comparison</a>.</p></div></li>
+<li><div><b>Fix density and stress before adding more velocity seeds.</b>
+<p>Compare independent polymer packings and a second force field. Measure density, chain dimensions, lateral stress, sheet corrugation and contact distributions. Vary polymer thickness and sheet area separately. Then compare flat carbon with a finite or curved, disordered patch and a network representative of the cure state.</p>
+<p class="note">Move forward when the initial packing no longer predicts density and the effect of interest survives the size change. Preserve pairing across treatments. <a href="#s03">Study 3</a> · <a href="#s04">Study 4</a> · <a href="#s05">Study 5</a></p></div></li>
+<li><div><b>Validate forces at the actual contacts.</b>
+<p>Hold out entire poses and patch sizes for testing. Compare repulsive forces, normal and lateral gradients, torques and the effect of changing the distance mixing rule. Repeat the strongest candidates after independent equilibration. A small energy error can hide the wrong slope.</p>
+<p class="note">Require a model to outperform simple baselines on unseen force data and reproduce the contact distribution without unstable trajectories. <a href="#s06">Study 6</a> · <a href="#s11">Study 11</a></p></div></li>
+<li><div><b>Use the actual pulse shape and temperature-dependent heat storage.</b>
+<p>Pass a measured absorbed power trace into an enthalpy-based solver. Report a family of temperature histories across conductance, particle shape, loading and thermal properties. Measure several pulse durations at fixed absorbed energy before interpreting a calculated rate.</p>
+<p class="note">Compare peak temperature and integrated exposure at a fixed location. A numerical grid adjustment should leave both stable. <a href="#sensitivity">See the pulse comparison</a>.</p></div></li>
+</ol></section>
+<section id="experiment"><div class="tag">Study 16 · New experiment</div>
+<h2>What changed when the polymer bath weakened?</h2>
+<p>Each 80 ps trajectory began at one of four original checkpoints in each of three prepared cells. The carbon target stayed at 350 K with 100 fs damping. The 300 K polymer bath acted on the same atom IDs with its damping time increased from 100 to 500 fs. This reduces friction fivefold. Positions, velocities, interactions, seeds, six MPI ranks and 0.25 fs timestep matched the original branches. We reused the free releases and earlier hot-bath test.</p>
+@@panel@@
+<p class="note">G is in MW m⁻² K⁻¹. Whole uses the mean sheet minus whole-polymer temperature. Near uses the polymer within 5 Å of the mean sheet plane with instantaneous kinetic temperatures. ΔE sums PDMS energy changes over the 12 separate windows in attojoules. The reference is common to both tests. Four starts within a given cell share their prior history.</p>
+<div class="panel focus"><b>The measured flux changed by @@flux@@ and the mean gap by @@gap@@.</b> Dividing their ratios gives the @@g@@ change in apparent whole-phase conductance. We summed the signed interfacial work over starts and divided by the area of both sheet faces and the summed temperature-gap integrals. This avoids averaging unstable ratios when a gap approaches zero.</div>
+<figure><img src="data:image/png;base64,@@image@@" alt="Paired conductance for twelve hot-carbon and cold-polymer trajectories, plus cumulative estimates with time."><figcaption>The left panel compares each cold-bath switch with its original drive. The right panel integrates from the start up to each time shown. The release removes both baths.</figcaption></figure>
+<p><b>The direction depends on when we measure.</b> The cold switch lowered flux in each preparation. For G the 80 ps changes were +0.4%, −4.1% and +7.1%. The pooled change was −10.4% in the first 40 ps and +13.6% in the second. Excluding one preparation at a time gave −2.1% to +3.8%. One pair had a cooled atom enter the 5 Å zone in six frames. Removing that pair gave −0.9%. These findings leave open effects that a short average could obscure.</p>
+<p><b>Independent checks.</b> Both phase energy estimates agreed with direct work to within about @@error@@% at each new endpoint. A separate calculation in SI units re-integrated all 48 raw flux traces. All 12 starts placed @@neighbors@@ sink atoms within the 10 Å cross-interaction cutoff, even though the conventional contact zone ends at 5 Å. They accounted for less than 0.0005% of the sum of squared cross forces on the polymer at the starts. This snapshot measure cannot establish their integrated contribution to heat flow.</p>
+<p><b>Why a fourth setting?</b> If the individual changes added on the G scale, the joint value would be @@add@@. If their fractional effects multiplied, it would be @@multiply@@. These are comparison values in MW m⁻² K⁻¹. The joint value is unmeasured. Estimate the difference of differences separately in each preparation, report all three, and use new packings to assess generality.</p>
+</section>
+<section id="scale"><div class="tag">From one particle to a coating</div>
+<h2>The isolated sphere gives a millikelvin scale</h2>
+<p>[Katona and Lear|10.1021/acs.jpcc.5c02971] used 60 s of 808 nm continuous illumination at 3.5 W cm⁻². Their composite measurements provide an experimental target. The isolated-particle model assumes the surrounding material remains at ambient temperature far away. Under this assumption, the rise of the matrix at radius R is I Q<sub>abs</sub> R/(4κ) and the temperature jump to carbon is I Q<sub>abs</sub>/(4G). These follow from a sphere absorbing I Q<sub>abs</sub> πR² and losing heat over 4πR².</p>
+<div class="panel">
+<h3>Single particle under continuous illumination</h3>
+<div class="controls"><label>Irradiance <select id="power"><option value="3.5">3.5 W/cm²</option><option value="18">18 W/cm²</option></select></label>
+<label>Radius <select id="radius"><option value="5">5 nm</option><option value="30" selected>30 nm</option><option value="200">200 nm</option></select></label>
+<label>Absorption efficiency <select id="abs"><option value="0.1">0.1</option><option value="1" selected>1</option><option value="2">2</option></select></label></div>
+<p aria-live="polite" id="answer"><b>1.64 mK</b> in PDMS at the surface and <b>1.76–2.12 mK</b> in carbon above the far field.</p>
+<p class="note">κ = 0.16 W m⁻¹ K⁻¹. The range uses the paired release and original drive (18.08 and 71.72 MW m⁻² K⁻¹). Q<sub>abs</sub> is the absorption cross section divided by the geometric cross section. Its values are scale factors here, without a measured value or upper-bound interpretation. The calculation assumes an isolated, isothermal particle and an infinite matrix.</p></div>
+<p>Heating of the surrounding matrix by other absorbers raises the local background. A film can have a large bulk temperature rise while maintaining a small additional particle-scale jump. Incident fluence at the published setting is 210 J cm⁻². The absorbed fraction, depth profile, diffusion into the substrate and surface heat losses determine how much energy remains. For example, √(κt/C) with C = 1.42 MJ m⁻³ K⁻¹ is about 34 nm at 10 ns and 2.6 mm at 60 s. The two exposures probe very different distances.</p>
+<p>Use 1 − R<sub>total</sub> − T<sub>total</sub> for the stack’s absorbed fraction after accounting for measurement losses. Fit substrate and film contributions with blank controls. Direct attenuation alone can include scattering. [Prahl et al.|10.1364/AO.32.000559] describe a radiative-transfer inversion using multiple optical measurements. For an opaque film, test thinner sections and report which parameters the data can actually resolve.</p>
+</section>
+<section id="sensitivity"><div class="tag">Checks that change interpretation</div>
+<h2>Where the conclusions depend on the model</h2>
+<h3>Contact increases more reliably than conductance</h3>
+<p>For Study 5, the eight matched preparations can be resampled eight at a time with replacement in 16,777,216 ordered ways. We enumerated the 6,435 distinct count combinations with their exact multiplicities. Each draw refits the mean cooling curves and recomputes capacities. This removes random variation from the resampling calculation. The original eight packings still limit inference.</p>
+<div class="scroller"><table><thead><tr><th>1.2× versus 0.8× attraction</th><th>Estimate</th><th>Central 95% of resamples</th><th>No change</th></tr></thead><tbody>
+<tr><td>Contact difference · atoms nm⁻²</td><td>+2.70</td><td>+1.94 to +3.55</td><td>0</td></tr>
+<tr><td>Conductance ratio</td><td>1.14</td><td>0.67 to 2.14</td><td>1</td></tr></tbody></table></div>
+<p><b>Mixing rule.</b> We changed the geometric mean of the two distance parameters to the arithmetic mean, keeping the geometric well depth and all 12 Study 16 starts fixed. The C–H distance parameter rose by 1.04%. The norm of the change in all interfacial force vectors divided by their original norm was @@mix@@%. The original forces reproduce within 3 × 10⁻¹³ relative error. This is a frozen-geometry sensitivity. Quantifying its effect on transport requires new equilibrated dynamics.</p>
+<p><b>Capacity convention.</b> At nominal strength the 43.24 ps fit gives 15.76 MW m⁻² K⁻¹ with the simulation’s classical heat capacities. Using the [published comparison’s|10.3390/nano11051252] 0.71 and 1.46 J g⁻¹ K⁻¹ for carbon and PDMS at the same fitted time gives 5.29. This substitutes only one input in G = (C<sub>C</sub>C<sub>P</sub>)/(C<sub>C</sub> + C<sub>P</sub>)/(2Aτ), with capacities for the complete phases. Keep classical capacities for the simulated energy budget. Substituting measured capacities cannot by itself correct classical dynamics.</p>
+<h3>What changes when the same energy arrives over 10 ns?</h3>
+<p>Each pair supplies the same energy to a 30 nm sphere in a 300 K matrix. An energy label of 1000 or 1600 K means the temperature the isolated particle would reach at fixed heat capacity. One case deposits that energy instantly, the other uniformly over 10 ns. The table gives peak polymer temperature 0.30 nm beyond the surface and the modeled probability P of one surrogate reaction per end over 10 µs.</p>
+<p><b>Pulse duration controls how much the choice of G matters.</b> For the 1000 K energy label, switching from the release value of G to the original driven value moves the peak at the polymer probe from 527.7 to 651.3 K for instantaneous deposition. Over 10 ns, those peaks are 397.2 and 399.7 K, just 2.5 K apart. In this model, for that duration, specifying the source correctly matters more than choosing among the four G estimates.</p>
+@@pulses@@
+<p class="note">The independent radial calculation uses 960 shells and a 500-radius outer boundary. The step from 480 to 960 shells with finer time sampling changes the probe peaks by at most about @@sensor@@ K. Inverting the infinite-medium Laplace transform at the sampled impulse peak and end of the rectangular input agrees within about @@inverse@@ K. Peak values are sampled in time. Both methods assume constant volumetric capacities of 1.40 and 1.42 MJ m⁻³ K⁻¹ for carbon and PDMS, respectively.</p>
+<div class="panel warn"><b>Interpret the pulse calculation as a sensitivity test.</b> P = 1 − exp(−∫ k(T) dt) uses the original Study 8 gas-phase rate interpolated in log rate versus inverse temperature. The table includes the ambient background. It neglects site depletion across pulses, changing properties, transport of products and other chemistry. The energy labels describe hypothetical inputs. No absolute pulse-damage threshold or conversion of a real film follows.</div></section>
+<section id="evidence"><div class="tag">Evidence by study</div><h2>Premises, literature, methods and findings</h2>
+<p>Each record identifies the question its sources can support, what survived the checks, the most useful change and the files that carry the evidence. Follow the links for primary sources or methodological guidance.</p>
+<div class="controls"><button id="open" type="button">Expand all</button><button id="close" type="button">Collapse all</button><button id="print" type="button">Print full review</button></div>
+@@studies@@</section>
+<section id="scope"><div class="tag">Scope and provenance</div><h2>What was verified</h2>
+<p>The 12 cold-bath branches are new LAMMPS trajectories. The other work is a targeted review of the project’s input assumptions, archived results and relevant literature. We refit cooling traces, compared final electronic energies with archived logs, checked structures, rates and spectra from the saved data, integrated all matched heat records and ran new numerical sensitivity calculations. The audit did not repeat every electronic calculation or generate new experimental measurements. Several papers were accessible through abstracts or selected methods. Their use here is limited to the information checked.</p>
+<p>The notebook contains the pre-run plan and launch instructions under <code>workshop/cold/</code>. Under <code>workshop/review/</code>, the README lists scripts and the origin of each result. <code>results/review/</code> contains the new evidence. Analysis of stored tables checks internal consistency. Independent observations are still needed to assess external accuracy. The proposed priorities and decision rules are recommendations for future work.</p></section>
+</main><footer><div><a href="#top">Back to top ↑</a> · Carbon black in PDMS · December 2026</div></footer>
+<script>
+const el=id=>document.getElementById(id);
+function showAll(open){document.querySelectorAll("details").forEach(d=>d.open=open)}
+el("open").onclick=()=>showAll(true);
+el("close").onclick=()=>showAll(false);
+el("print").onclick=()=>{showAll(true);window.print()};
+window.addEventListener("beforeprint",()=>showAll(true));
+function jump(){let t=el(location.hash.slice(1));if(t&&t.tagName==="DETAILS"){t.open=true;t.scrollIntoView()}}
+window.addEventListener("hashchange",jump);jump();
+function calculate(){
+ let s=Number(el("power").value)*Number(el("abs").value)*1e4;
+ let a=1000*s*Number(el("radius").value)*1e-9/(4*.16);
+ let v=g=>(a+1000*s/(4*g*1e6)).toFixed(2);
+ el("answer").innerHTML="<b>"+a.toFixed(2)+" mK</b> in PDMS at the surface and <b>"+v(71.7227337933)+"–"+v(18.08270358)+" mK</b> in carbon above the far field.";
+}
+document.querySelectorAll("select").forEach(s=>s.onchange=calculate);
+calculate();
+</script></body></html>

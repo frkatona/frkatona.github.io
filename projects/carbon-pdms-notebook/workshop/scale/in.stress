@@ -1,0 +1,16 @@
+units real
+read_restart ${state}.restart
+pair_style hybrid lj/class2/coul/long 10.0 tersoff lj/cut 10.0
+pair_modify mix sixthpower
+include pairs.in
+kspace_style pppm 1e-4
+compute atomstress all stress/atom NULL
+compute S sheet reduce sum c_atomstress[1] c_atomstress[2] c_atomstress[3]
+compute P polymer reduce sum c_atomstress[1] c_atomstress[2] c_atomstress[3]
+variable sxy equal -(c_S[1]+c_S[2])/(2*vol)
+variable pxy equal -(c_P[1]+c_P[2])/(2*vol)
+variable sz equal -c_S[3]/vol
+variable pz equal -c_P[3]/vol
+thermo_style custom step pxx pyy pzz v_sxy v_pxy v_sz v_pz lz
+thermo_modify format float %.14g
+run 0
