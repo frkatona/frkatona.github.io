@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Game dev roulette</title>
+<meta name="description" content="A random game idea generator drawn as a roulette table. Roll a genre, an art style and a story from 36 options each, all together or by single card, row or column, and add extra cards to any category. A three-ring wheel in red and black sits above white result cards, with details in tooltips and the full option list folded at the bottom. Also: game jam idea generator, game concept randomizer, prompt dice.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/assets/images/icons/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--felt:#0f5560;--deep:#0a3b43;--line:#ffffff70;--white:#fff;--ink:#15171a;--red:#c4182b;--black:#17191c;--soft:#e4eaea;--cond:"Sofia Sans Condensed","Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--deep)}
+body{margin:0;background:var(--felt);color:var(--white);font:17px/1.5 "Sofia Sans",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.ic{width:26px;height:26px;display:block;flex:none;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+button:hover .ic.die{transform:rotate(18deg)}
+button:active .ic.die{transform:rotate(180deg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* top: title, wheel, tools */
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);gap:0 28px;align-items:end;padding-top:20px}
+h1{font:800 clamp(36px,4.4vw,52px)/1.02 var(--cond);margin:0 0 10px;text-wrap:balance}
+header p{margin:0 0 26px;max-width:34ch;text-wrap:pretty}
+#wheel{position:relative}
+#wheel svg{display:block;width:100%;height:auto}
+.ring{transform-box:view-box;transform-origin:320px 326px}
+.go .ring{transition:transform var(--t,1s) cubic-bezier(.12,.72,.2,1)}
+#wheel text{font:700 21px var(--cond);fill:#fff;text-anchor:middle}
+#wheel .lab{font-size:18px;font-weight:600}
+#all{position:absolute;left:50%;bottom:calc(100% * 30 / 356);width:calc(100% * 252 / 640);aspect-ratio:2/1;transform:translateX(-50%);background:var(--white);color:var(--ink);--pip:#fff;border-radius:999px 999px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding-bottom:4%;font:800 clamp(20px,3.4vw,30px)/1.1 var(--cond)}
+#all .ic{width:clamp(26px,5vw,44px);height:clamp(26px,5vw,44px)}
+#all:hover{background:var(--soft)}
+#all:focus-visible{outline-color:var(--ink);outline-offset:-8px}
+.acts{display:flex;gap:10px;justify-content:flex-end;padding-bottom:30px}
+.acts button{min-height:44px;padding:0 18px;border:2px solid var(--line);border-radius:8px;font-weight:600;white-space:nowrap}
+.acts button:hover:not(:disabled){background:#ffffff1f;border-color:#fff}
+.acts button:disabled{opacity:.45;cursor:default}
+
+/* the table */
+#table{padding-block:8px 48px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:60px repeat(3,minmax(0,1fr));gap:12px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid #fff;padding-bottom:6px;font:800 clamp(22px,2.6vw,30px)/1.1 var(--cond)}
+.felt{--pip:var(--felt);width:44px;height:44px;display:grid;place-items:center;border-radius:8px;flex:none}
+.felt:hover{background:#ffffff1f}
+.rh button{--pip:var(--felt);width:100%;height:100%;min-height:72px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:600 15px/1 "Sofia Sans",Arial,sans-serif}
+.rh button:hover{background:#ffffff1f}
+.card{background:var(--white);color:var(--ink);--pip:#fff;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 3px 0 #00000040}
+.top{display:flex;align-items:center;gap:4px}
+.no{display:grid;place-items:center;width:40px;height:34px;border-radius:5px;color:#fff;background:var(--black);font:700 21px/1 var(--cond);font-variant-numeric:tabular-nums;flex:none;margin-right:auto}
+.no.red{background:var(--red)}
+.card .top button{width:44px;height:44px;display:grid;place-items:center;border-radius:8px}
+.card .top button:hover{background:var(--soft)}
+.card button:focus-visible{outline-color:var(--ink);outline-offset:-2px}
+.card .top .rm{width:32px;color:#5b6266}
+.rm .ic{width:16px;height:16px}
+.name{flex:1;text-align:left;font:800 clamp(20px,2.3vw,27px)/1.12 var(--cond);min-height:2.6em;display:flex;align-items:flex-start;border-radius:6px;cursor:help}
+.name span{text-decoration:underline dotted 2px #8b9498;text-underline-offset:5px}
+.name:hover span{text-decoration-color:var(--ink)}
+.spin .name span{text-decoration-color:transparent;opacity:.55}
+.add{width:100%;height:100%;min-height:52px;border:2px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+.add .ic{width:18px;height:18px}
+.add:hover{background:#ffffff1f;border-color:#fff}
+
+/* the bank */
+#bank{background:var(--deep)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding-block:22px;font:800 clamp(22px,2.6vw,30px)/1.1 var(--cond)}
+summary::-webkit-details-marker{display:none}
+summary small{font:400 16px/1.3 "Sofia Sans",Arial,sans-serif;margin-left:auto;text-align:right}
+summary .ic{width:20px;height:20px;transition:transform .2s}
+details[open] summary .ic{transform:rotate(180deg)}
+.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-bottom:56px}
+.lists h2{font:800 24px/1.1 var(--cond);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid #fff}
+.lists ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.opt{width:100%;min-height:40px;display:flex;align-items:center;gap:10px;text-align:left;padding:4px 8px 4px 4px;border-radius:6px;line-height:1.2;cursor:help}
+.opt .no{width:32px;height:28px;font-size:17px;margin:0;box-shadow:0 0 0 1px #ffffff40}
+.opt:hover{background:#ffffff1f}
+.opt.on{background:var(--white);color:var(--ink);font-weight:700}
+
+/* tooltip */
+#tip{position:fixed;z-index:9;left:0;top:0;width:340px;max-width:calc(100vw - 24px);background:var(--ink);color:#fff;border:2px solid #fff;border-radius:10px;padding:14px 16px 16px;box-shadow:0 10px 30px #0007;font-size:16px;line-height:1.42}
+#tip[hidden]{display:none}
+#tip header{all:unset;display:flex;align-items:center;gap:10px;font:800 22px/1.1 var(--cond);margin-bottom:8px}
+#tip .no{width:34px;height:28px;font-size:18px;margin:0;box-shadow:0 0 0 1px #ffffff80}
+#tip p{margin:0}
+#tip dl{margin:12px 0 0;padding-top:10px;border-top:1px solid #ffffff45;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+#tip dt{color:#b9c4c6}
+#tip dd{margin:0}
+.size{display:flex;align-items:center;gap:4px}
+.size i{width:18px;height:8px;border-radius:2px;background:#ffffff38}
+.size i.f{background:#fff}
+.size b{font-weight:400;margin-left:6px}
+
+@media(min-width:1001px){.name{min-height:1.5em}}
+@media(max-width:1000px){
+ header{grid-template-columns:minmax(0,1fr) auto;gap:0 20px}
+ #wheel{grid-column:1/-1;grid-row:2;width:min(100%,560px);margin:auto}
+ header p{margin-bottom:18px;max-width:46ch}
+ .acts{padding-bottom:18px}
+}
+@media(max-width:600px){
+ header{grid-template-columns:minmax(0,1fr)}
+ .acts{grid-row:3;justify-content:center;padding-block:4px 14px}
+ #wheel .lab{display:none}
+ #table{gap:8px}
+ .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .corner,.rh:empty{display:none}
+ .rh{grid-column:1/-1}
+ .rh button{min-height:44px;height:auto;width:auto;flex-direction:row;padding-inline:4px 10px}
+ .card{padding:6px}
+ .top{gap:0}
+ .card .no{width:28px;height:28px;font-size:17px}
+ .card .top button{width:38px}
+ .card .top .rm{width:26px}
+ .name{font-size:18px;min-height:3.4em}
+ .add{gap:5px;font-size:15px;line-height:1.15}
+ .add .ic{width:14px;height:14px}
+ summary{flex-wrap:wrap}
+ summary small{margin:0;width:100%;order:3;text-align:left}
+ .lists{grid-template-columns:minmax(0,1fr)}
+ .lists ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .opt{min-height:44px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="die" viewBox="0 0 26 26"><g transform="rotate(-10 13 13)"><rect x="3" y="3" width="20" height="20" rx="4.5" fill="currentColor"/><g fill="var(--pip)"><circle cx="8.3" cy="8.3" r="2"/><circle cx="17.7" cy="8.3" r="2"/><circle cx="13" cy="13" r="2"/><circle cx="8.3" cy="17.7" r="2"/><circle cx="17.7" cy="17.7" r="2"/></g></g></symbol>
+ <symbol id="plus" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol id="x" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="chev" viewBox="0 0 20 20"><path d="M3 7l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="in">
+ <div><h1>Game dev roulette</h1><p>Roll a genre, an art style and a story. Hover or tap any result to read what it means.</p></div>
+ <div id="wheel"><svg viewBox="0 0 640 356" aria-hidden="true"></svg>
+  <button id="all" type="button"><svg class="ic die" aria-hidden="true"><use href="#die"/></svg>Roll all</button></div>
+ <div class="acts"><button id="undo" type="button">Undo</button><button id="copy" type="button">Copy idea</button></div>
+</header>
+
+<main class="in"><div id="table" role="table" aria-label="Rolled game idea"></div></main>
+<div id="say" class="sr" role="status"></div>
+
+<section id="bank"><details class="in"><summary><svg class="ic" aria-hidden="true"><use href="#chev"/></svg>Every option<small>36 genres, 36 styles, 36 stories</small></summary><div class="lists"></div></details></section>
+
+<div id="tip" role="tooltip" hidden></div>
+
+<script>
+{
+// Each option's place in its list is its number on the wheel, and saved rolls store that number:
+// edit an entry in place, and don't reorder the lists.
+// Genre: name | what it is | core loop | games to play first | build size 1-3
+const GENRES = [
+"Metroidvania|One large connected map where each new ability opens an old dead end.|Explore, hit a wall, find the ability, double back|Super Metroid, Hollow Knight, Axiom Verge|3",
+"Roguelike deckbuilder|Turn-based runs where the deck you assemble is your character.|Fight, draft a card, trim the deck|Slay the Spire, Monster Train, Balatro|2",
+"Farming sim|Plant, tend and sell through the seasons at your own pace.|Water, harvest, upgrade, befriend|Stardew Valley, Story of Seasons|3",
+"Immersive sim|Dense levels built from systems, with several honest ways through each.|Scout, improvise, live with the result|Deus Ex, Dishonored, Prey|3",
+"Rhythm action|Every move lands on the beat, or it doesn't land.|Listen, time it, build the streak|Crypt of the NecroDancer, Thumper, Hi-Fi Rush|2",
+"Bullet hell|Thread a tiny hitbox through patterns that fill the screen.|Read, dodge, squeeze in damage|Ikaruga, Touhou Project, Enter the Gungeon|2",
+"Survivors-like|You only steer; the weapons fire themselves at an endless crowd.|Kite, collect, pick an upgrade|Vampire Survivors, Brotato|1",
+"City builder|Lay out a settlement and keep its people fed, moving and calm.|Zone, balance, fix the bottleneck|Cities: Skylines, Frostpunk, Against the Storm|3",
+"Tower defense|Enemies walk a path, and you decide what the path does to them.|Place, upgrade, survive the wave|Kingdom Rush, Bloons TD 6, Defense Grid|2",
+"Point-and-click adventure|Talk to everyone, pocket everything and solve the scene.|Look, collect, combine|The Secret of Monkey Island, Machinarium, Broken Age|2",
+"Walking sim|The place tells the story, and your job is to move through it and notice.|Wander, inspect, piece it together|Firewatch, Gone Home, What Remains of Edith Finch|2",
+"Soulslike|Slow, weighty combat where every death teaches one thing.|Learn the pattern, die, return for your souls|Dark Souls, Lies of P, Nioh 2|3",
+"Precision platformer|Short, brutal rooms with instant restarts and exact controls.|Jump, die, retry within a second|Celeste, Super Meat Boy, N++|1",
+"Grand strategy|Run a whole country across decades of slow, tangled consequences.|Scheme, wait, react|Crusader Kings III, Europa Universalis IV|3",
+"Turn-based tactics|A small squad on a grid, where position matters more than numbers.|Move, take cover, commit|XCOM 2, Into the Breach, Fire Emblem: Three Houses|2",
+"Factory automation|Build machines that build machines, then untangle the belts.|Extract, connect, scale up|Factorio, Satisfactory, shapez|3",
+"Social deduction|Someone at the table is lying, and the group has to vote.|Do tasks, accuse, defend|Among Us, Town of Salem|2",
+"Physics puzzler|Solve rooms with momentum, weight and wobbly structures.|Predict, build, watch it fall|Portal 2, World of Goo, The Incredible Machine|1",
+"Survival crafting|Start with nothing in a place that wants you dead.|Gather, craft, get home before dark|Valheim, Don't Starve, Subnautica|3",
+"Stealth|Win by not being there when they turn around.|Watch the route, slip past, hide the evidence|Thief, Mark of the Ninja, Hitman|2",
+"Kart racer|Loose, bouncy racing where the items matter as much as the line.|Drift, boost, sabotage|Mario Kart 8 Deluxe, Crash Team Racing|2",
+"Fishing game|Quiet waiting broken up by short, tense fights.|Cast, reel, sell, go deeper|Dredge, Dave the Diver, Sega Bass Fishing|1",
+"Shop management|Buy low, haggle and keep the shelves full.|Stock, sell, reinvest|Recettear, Moonlighter, Potionomics|2",
+"Boss rush|No filler: every fight is the big one.|Study, adapt, win by a sliver|Furi, Cuphead, Shadow of the Colossus|2",
+"Visual novel|Characters and choices carry everything, mostly through dialogue.|Read, choose, regret|Phoenix Wright: Ace Attorney, VA-11 Hall-A|1",
+"Co-op chaos|Friends share one job that is slightly too big for them.|Split the work, shout, recover|Overcooked! 2, PlateUp!, Lethal Company|2",
+"Idle clicker|Numbers go up, with or without you.|Click, automate, reset for a bonus|Cookie Clicker, A Dark Room, Melvor Idle|1",
+"Deduction mystery|The game never tells you the answer; you have to state it.|Observe, theorize, commit|Return of the Obra Dinn, The Case of the Golden Idol, Her Story|2",
+"Extraction shooter|Go in, grab what you can and get out alive with it.|Loot, listen, decide when to leave|Escape from Tarkov, Hunt: Showdown|3",
+"Block-pushing puzzler|Small grids and simple rules with a surprising amount inside.|Push, get stuck, undo, understand|Baba Is You, Stephen's Sausage Roll, A Monster's Expedition|1",
+"Creature collector|Catch them, raise them and build a team that covers its weak spots.|Find, catch, train, trade|Pokémon, Cassette Beasts, Temtem|3",
+"Fighting game|Two players, one screen and a deep set of moves.|Space, bait, punish|Street Fighter 6, Guilty Gear Strive, Skullgirls|3",
+"Sandbox toy|No goals and no fail state, only something lovely to poke at.|Place, watch, rearrange|Townscaper, Tiny Glade, Garry's Mod|1",
+"Programming game|Write tiny programs for tiny machines, then make them shorter.|Code, run, optimize|Human Resource Machine, Opus Magnum, TIS-100|2",
+"Minigolf|One simple swing and a course that refuses to behave.|Aim, putt, groan|Golf It!, Golf With Your Friends, What the Golf?|1",
+"Typing game|The keyboard is the weapon, and spelling is accuracy.|Read, type, don't panic|The Typing of the Dead, Epistory, Cryptmaster|1"];
+// Style: name | what it looks like | how to build it | what to look at | what to watch for
+const STYLES = [
+"1-bit|Two colors and nothing in between.|Palette-limited sprites, or a dithering shader over 3D|Return of the Obra Dinn, Minit|Dither shimmers when the camera moves",
+"Claymation|Thumbprints, wobble and a slightly low frame rate.|Photograph real clay, or animate on twos with fingerprint normal maps|The Neverhood, Aardman films|Reshoots are slow, so lock the design early",
+"PS1 low-poly|Jittering vertices, warped textures and thick fog.|Vertex snapping, tiny textures and a low render resolution|Crow Country, Paratopic|Keep text at full resolution",
+"Watercolor|Soft washes, bleeding edges and visible paper.|Paper overlay, edge-darkening masks and hand-painted backdrops|Gris, Dordogne|Low contrast can hide the platforms",
+"Papercraft|Folded card, torn edges and scissor lines.|Flat planes with thickness, plus strong contact shadows|Tearaway, Paper Mario: The Origami King, Lumino City|Characters vanish when seen edge-on",
+"Rubber hose cartoon|1930s ink lines, bouncy limbs and pie-cut eyes.|Hand-drawn frames on twos, film grain and a jazz score|Cuphead, early Fleischer cartoons|The frame count grows very quickly",
+"Vaporwave|Pink sunsets, marble busts and dead shopping malls.|Gradient skies, chrome text and slowed-down samples|Paradise Killer, Broken Reality|It needs a point beyond the references",
+"Ink wash|Black brushstrokes on pale paper, with room to breathe.|Stroke-textured outlines with a little noise in line width|Okami, sumi-e scrolls|Empty space must still guide the player",
+"Voxel|A world of little cubes, cheap to build and easy to break.|MagicaVoxel models with soft lighting|Teardown, Crossy Road, Cloudpunk|Default palettes look like everyone else's",
+"Isometric pixel art|Tidy tiles seen from a corner, like a tiny model kit.|2:1 tiles, a fixed camera and careful depth sorting|SimCity 2000, Into the Breach|Sorting bugs around tall objects",
+"HD-2D diorama|Pixel characters inside a lit, blurred 3D stage.|Billboard sprites, depth of field and bloom|Octopath Traveler, Triangle Strategy|Too much blur hides the play area",
+"Blueprint|White lines on blue, with dimensions and notes in the margins.|Edge-detection shader, one line weight and drafting type|Cyanotypes, patent drawings|Lines alone make depth hard to read",
+"Stained glass|Jewel colors held in thick black lead.|Flat color cells, heavy outlines and light from behind|Cathedral windows, Tiffany lamps|Busy cells compete with small characters",
+"ASCII terminal|Letters and symbols stand in for everything.|A character grid with color doing the heavy lifting|Dwarf Fortress, NetHack, Stone Story RPG|Newcomers need a legend they can reach",
+"Found-footage VHS|Tape noise, bad autofocus and a timestamp in the corner.|Chroma bleed, scanlines and a handheld camera|The Blair Witch Project, Outlast|Offer a setting to turn the effects down",
+"Felt and yarn|Everything is stitched, stuffed and slightly fuzzy.|Shell or card fur, stitch normal maps and squashy animation|Yoshi's Woolly World, Kirby's Epic Yarn, Unravel|Fuzz is expensive on weak hardware",
+"Risograph print|Two or three spot inks, printed slightly out of line.|Halftone shader, limited inks and offset color layers|Riso zines, screen-printed gig posters|Three inks is few for team or item colors",
+"Bauhaus shapes|Circles, bars and primaries doing the acting.|Flat vector shapes with expressive motion|Bauhaus posters, Thomas Was Alone|Personality has to come from movement and words",
+"Cel-shaded cartoon|Hard-edged shadows and bold outlines on 3D models.|Stepped lighting ramp and an inverted-hull outline|The Wind Waker, Jet Set Radio|Faces need custom shadow control",
+"Oil painting|Thick strokes, muddy shadows and lit faces.|Painted textures or a stroke filter, with few light sources|Disco Elysium, Loving Vincent|Filters crawl when things move",
+"Crayon drawing|A child's picture book that moves.|Waxy brush textures and outlines redrawn every few frames|Crayon Physics Deluxe, real kids' drawings|Wobble everywhere becomes tiring",
+"Vector arcade|Glowing lines on a black tube screen.|Line rendering with bloom and phosphor trails|Asteroids, Tempest, Geometry Wars|Glow piles up, so limit it to what matters",
+"Tilt-shift miniature|A real place made to look like a model on a table.|High camera, narrow focus band and glossy materials|Link's Awakening (2019), model railways|Focus must follow the player",
+"Live-action video|Real actors, real sets and a play button.|A weekend shoot, one location and tight branching|Her Story, Immortality, Night Trap|Changes after filming cost the most",
+"Photo collage|Cut-out photographs and old engravings, badly glued.|Public-domain scans, rough masks and hinged joints|Terry Gilliam's animations, The Procession to Calvary|Check the license on every image",
+"Silhouette|Black shapes against a glowing background.|Unlit foreground, layered fog and strong poses|Limbo, Badland, Lotte Reiniger's films|Hazards need their own shape language",
+"Illuminated manuscript|Gold leaf, cramped lettering and rude rabbits in the margins.|Flat figures on vellum, ink outlines and ornate borders|Pentiment, Inkulinati, the Book of Kells|Period lettering needs a readable option",
+"Thermal camera|You see heat, not light.|Give each object a temperature and map it to a gradient|Predator, infrared wildlife footage|Offer a color-blind-safe gradient",
+"Ballpoint doodle|The back page of a school notebook.|Scanned pen lines on ruled paper|Doodle Jump, your own old notebooks|Blue on white needs a second color for danger",
+"Comic panels|The page layout is the level.|Framed cameras, halftone shading and lettered sound effects|Framed, Comix Zone, XIII|Plan the reading order before the art",
+"Toy plastic|Shiny molded parts, visible seams and a play mat.|Smooth bevels, clear coat and slight subsurface light|Astro Bot, LEGO Builder's Journey|Avoid real brands' shapes and logos",
+"Brutalist concrete|Huge raw slabs, hard light and very small people.|Modular blocks, one good concrete material and baked light|Control, NaissanceE|Sameness makes players lose their way",
+"Frutiger Aero|Glossy bubbles, clean skies and hopeful technology from 2007.|Glass highlights, lens flares and bright green grass|Windows Vista, Wii Sports Resort|Gloss on text hurts reading",
+"Four-shade handheld|Four shades of pea green on a 160 by 144 screen.|GB Studio, or its limits in your own engine|Pokémon Red and Blue, Kirby's Dream Land|Tiny screens leave little room for text",
+"Fake desktop|The whole game happens inside someone's computer.|Windows, folders and chat boxes built as interface|Hypnospace Outlaw, Emily Is Away|Small windows are awkward on a controller",
+"Sound only|No picture at all: the player steers by ear.|Positional audio, strong voice work and headphones|The Vale: Shadow of the Crown, Papa Sangre|Test early with blind players"];
+// Story: name | premise | what's at stake | possible twist
+const STORIES = [
+"The last lighthouse|You keep the lamp lit at a harbor no ship has entered in years.|Every night burns fuel you can't replace.|Something offshore uses the light to know where not to go.",
+"Heist at your own funeral|You faked your death, and the only key to the vault is in the coffin.|Everyone who ever knew you is in the room.|Someone else is already in the coffin.",
+"The town that forgot you|You come home after a year and nobody remembers you existed.|Prove you were here before the last trace is cleaned away.|You asked them to forget.",
+"Haunted family business|You inherit a failing shop whose best staff are dead.|Pay the debts without telling customers who served them.|The ghosts have been hiding the profits from the living.",
+"The villain's intern|You have a one-year placement with a dark lord, and you need the reference.|Do the job well enough to pass and badly enough to sleep.|The hero was last year's intern.",
+"Ten minutes to the flood|The same ten minutes repeat until the dam breaks.|Each loop you can save one more person, never everyone.|Someone else remembers the loops, and is breaking the dam.",
+"Courier between enemies|You carry letters across a front line that both sides pretend not to see.|You are not supposed to read them.|The two generals are writing love letters.",
+"Raised by the dungeon|Adventurers keep invading the cave you call home.|Protect your family from people who think they're heroes.|One raider is searching for a lost child: you.",
+"War robot, retired|A war machine takes a job tending a village garden.|Old orders still run in the background.|The village is the target it was built to find.",
+"The map is lying|An expedition follows a map that changes every night.|Food is short, and the crew has started to pick sides.|You are redrawing it in your sleep.",
+"Joint custody of a god|You share weekends with a small, all-powerful child.|Every tantrum is a natural disaster.|The other parent is the apocalypse.",
+"Last train out|One night train leaves the city, and everyone aboard lied to get a seat.|Someone has to get off at every stop.|The city was never in danger.",
+"The murder rehearsal|A theater troupe keeps performing a murder that hasn't happened yet.|Find the victim before opening night.|The understudy wrote the play.",
+"Kingdom of one|You are the king, army and only citizen of a very small country.|The neighbors have noticed your borders.|A second citizen applies, with better ideas.",
+"The dog's long walk|A dog crosses an empty country to find its person.|It understands smells, not what happened here.|The person has been following the dog all along.",
+"Monsters on strike|The creatures under the bed walk out over working conditions.|Without nightmares, the children start having worse ideas.|Someone has been selling the fear.",
+"The abandoned build|You wake inside a game its developer gave up on.|Reach the edge of the finished part before the files are deleted.|Leaving it unfinished was the only way to keep you alive.",
+"Wedding of rivals|Two feuding crews share one ship for a wedding.|Nobody may draw a weapon until the cake is cut.|The couple met an hour ago and is robbing everyone.",
+"The drowned tower|The water rises one floor a year, and you live on the ninth.|Decide who moves up and what gets left behind.|The people on the lower floors never left.",
+"The dictator's ghostwriter|You write the memoirs of a tyrant who reads every draft.|Slip the truth past them without being caught.|They noticed on page one, and they want it published.",
+"The polite invasion|The aliens arrived quietly and are better neighbors than you.|Learn what they want before the whole street adores them.|They are refugees from whatever comes next.",
+"A debt to the forest|Your grandparents borrowed a winter from the woods, and it's due.|Pay it back, or give the woods someone instead.|The forest would have settled for an apology.",
+"Night shift at the archive|Something rewrites the town records after closing time.|Each changed page changes the town by morning.|The corrections are in your handwriting.",
+"Two chefs, one stove|Sworn enemies inherit the same restaurant.|The critic comes on Friday.|The critic is the owner who left it to them.",
+"The prophecy had a typo|You trained your whole life for someone else's destiny.|The real chosen one is busy and not interested.|The typo was deliberate.",
+"Signal from the moon|A radio operator hears a distress call from a base that was never built.|Answering it puts you on a list.|The voice is yours, twenty years older.",
+"Moving day for a witch|You have one day to pack a house that doesn't want to go.|Every object has a memory and a grudge.|The house is moving out, and leaving you behind.",
+"Small gods of the office|Every appliance in the building has a minor god, and an upgrade is coming.|Keep them worshipped through the layoffs.|You are the god of the break room.",
+"The second-best detective|The famous detective is missing, so the case comes to you.|Everyone compares the two of you out loud.|The great detective ran because the last case was wrong.",
+"Keeper of the seed vault|You guard the last seeds through a winter that may outlive you.|Plant now and risk them all, or wait and never see spring.|The jars are empty: the last keeper planted them.",
+"Customs at the edge of sleep|You inspect what people try to carry out of their dreams.|Some of it is contraband, and some of it is grief.|You haven't woken up in weeks.",
+"The dragon's accountant|The hoard doesn't add up, and the audit is tomorrow.|Find the missing gold before the dragon notices.|The dragon spent it, and is too proud to say so.",
+"Siblings in a mech|Three siblings pilot one giant machine and aren't speaking.|Every limb answers to somebody angry.|The empty fourth seat has been steering.",
+"The island votes|Castaways hold an election every morning.|The winner decides who eats.|A ship passed on day two, and someone kept quiet.",
+"Return to sender|A ghost must deliver its own unsent mail.|Each letter opens a door the living had closed.|The last one is a reply.",
+"Nobody's birthday|A village celebrates someone no one can name.|Every clue makes the party stranger.|The songs are what keep the guest of honor asleep."];
+
+const cut = l => l.map(x => x.split("|"));
+const C = {
+ g: {name: "Genre", one: "genre", many: "genres", list: cut(GENRES), f: ["Core loop", "Play first", "Build size"]},
+ s: {name: "Style", one: "style", many: "styles", list: cut(STYLES), f: ["Build it with", "Look at", "Watch for"]},
+ t: {name: "Story", one: "story", many: "stories", list: cut(STORIES), f: ["At stake", "Possible twist"]}
+};
+const K = ["g", "s", "t"], N = 36, KEY = "game-dev-roulette";
+// Pocket order of a real European wheel without its zero; colors alternate around it.
+const ORDER = [32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+const pocket = n => ORDER.indexOf(n), red = n => pocket(n) % 2 === 0;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, m => "&#" + m.charCodeAt(0) + ";");
+const icon = n => `<svg class="ic ${n}" aria-hidden="true"><use href="#${n}"/></svg>`;
+const chip = (n, id) => `<b class="no${red(n) ? " red" : ""}"${id ? ` id="${id}"` : ""}>${n}</b>`;
+const nameOf = (c, n) => C[c].list[n - 1][0];
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+let S = null, past = [];
+const valid = o => !!o && K.every(c => Array.isArray(o[c]) && o[c].length && o[c].every(n => Number.isInteger(n) && n >= 1 && n <= N));
+
+/* ---------- wheel ---------- */
+const R = {g: [298, 247], s: [243, 192], t: [188, 137]}, rot = {g: 0, s: 0, t: 0}, turn = {g: 1, s: -1, t: 1};
+const CX = 320, CY = 326;
+function wedge(a, b) {
+ const p = (r, d) => { const q = d * Math.PI / 180; return (CX + r * Math.sin(q)).toFixed(2) + " " + (CY - r * Math.cos(q)).toFixed(2); };
+ return `M${p(a, -5)}A${a} ${a} 0 0 1 ${p(a, 5)}L${p(b, 5)}A${b} ${b} 0 0 0 ${p(b, -5)}Z`;
+}
+function drawWheel() {
+ const ring = c => {
+  const [a, b] = R[c], d = wedge(a, b), y = CY - (a + b) / 2 + 11;
+  return `<g class="ring" id="ring-${c}">` + ORDER.map((n, i) => `<g transform="rotate(${i * 10} ${CX} ${CY})"><path d="${d}" fill="${i % 2 ? "var(--black)" : "var(--red)"}" stroke="#fff" stroke-opacity=".55"/><text x="${CX}" y="${y}">${n}</text></g>`).join("") + `<g id="balls-${c}"></g></g>`;
+ };
+ document.querySelector("#wheel svg").innerHTML =
+  `<defs><linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9643f"/><stop offset="1" stop-color="#5b2a1d"/></linearGradient><clipPath id="dome"><rect width="640" height="${CY}"/></clipPath></defs>
+  <g clip-path="url(#dome)"><circle cx="${CX}" cy="${CY}" r="317" fill="url(#wood)"/><circle cx="${CX}" cy="${CY}" r="302" fill="#fff"/>${K.map(ring).join("")}
+  <circle cx="${CX}" cy="${CY}" r="133" fill="var(--deep)"/>
+  <path d="${wedge(300, 135)}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M306 2h28l-14 24z" fill="#fff" stroke="var(--deep)" stroke-width="2"/></g>` +
+  K.map(c => `<text class="lab" x="${CX - (R[c][0] + R[c][1]) / 2}" y="348">${C[c].name}</text>`).join("");
+}
+function aim(c, n, spin) {
+ const want = -pocket(n) * 10, dir = turn[c];
+ let to = want + 360 * Math.round((rot[c] - want) / 360);
+ if (spin) while ((to - rot[c]) * dir < 300) to += 360 * dir;
+ rot[c] = to;
+ $("ring-" + c).style.transform = `rotate(${to}deg)`;
+}
+function balls() {
+ for (const c of K) $("balls-" + c).innerHTML = S[c].map(n => `<circle cx="${CX}" cy="${CY - R[c][0] + 9}" r="6" fill="#fff" stroke="#15171a" stroke-width="1.5" transform="rotate(${pocket(n) * 10} ${CX} ${CY})"/>`).join("");
+}
+
+/* ---------- table ---------- */
+function render() {
+ const had = document.activeElement?.id;
+ closeTip();
+ const rows = Math.max(...K.map(c => S[c].length));
+ let h = `<div class="row" role="row"><div class="corner" role="cell"></div>` + K.map(c => `<div class="ch" role="columnheader"><span>${C[c].name}</span><button class="felt" type="button" id="col-${c}" data-do="col" data-c="${c}" aria-label="Roll the ${C[c].one} column">${icon("die")}</button></div>`).join("") + `</div>`;
+ for (let r = 0; r <= rows; r++) {
+  h += `<div class="row" role="row"><div class="rh" role="rowheader">${r < rows ? `<button type="button" id="row-${r}" data-do="row" data-r="${r}" aria-label="Roll row ${r + 1}">${icon("die")}<span>Row ${r + 1}</span></button>` : ""}</div>`;
+  for (const c of K) {
+   const len = S[c].length, n = S[c][r], k = c + "-" + r;
+   if (r < len) h += `<div class="card${spins.has(k) ? " spin" : ""}" role="cell" id="card-${k}"><div class="top">${chip(n, "no-" + k)}${len > 1 ? `<button class="rm" type="button" id="rm-${k}" data-do="rm" data-c="${c}" data-r="${r}" aria-label="Remove ${esc(nameOf(c, n))}">${icon("x")}</button>` : ""}<button type="button" id="die-${k}" data-do="one" data-c="${c}" data-r="${r}" aria-label="Roll this ${C[c].one}">${icon("die")}</button></div><button class="name" type="button" id="name-${k}" data-tip="${c}-${n}"><span>${esc(nameOf(c, n))}</span></button></div>`;
+   else if (r === len && len < N) h += `<div role="cell"><button class="add" type="button" id="add-${c}" data-do="add" data-c="${c}">${icon("plus")}<span>Add ${C[c].one}</span></button></div>`;
+   else h += `<div role="cell"></div>`;
+  }
+  h += `</div>`;
+ }
+ $("table").innerHTML = h;
+ $("undo").disabled = !past.length;
+ balls();
+ for (const o of document.querySelectorAll(".opt")) { const [c, n] = o.dataset.tip.split("-"); o.classList.toggle("on", S[c].includes(+n)); }
+ if (had && document.activeElement?.id !== had) $(had)?.focus({preventScroll: true});
+ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+}
+
+/* ---------- rolling ---------- */
+const spins = new Map(); let ticker = 0;
+function tick() {
+ const now = performance.now();
+ for (const [k, end] of spins) {
+  const [c, r] = k.split("-"), n0 = S[c][r], no = $("no-" + k), el = $("name-" + k);
+  const done = now >= end || !el, n = done ? n0 : 1 + Math.floor(Math.random() * N);
+  if (el) { el.firstElementChild.textContent = nameOf(c, n); no.textContent = n; no.classList.toggle("red", red(n)); $("card-" + k).classList.toggle("spin", !done); }
+  if (done) spins.delete(k);
+ }
+ if (!spins.size) { clearInterval(ticker); ticker = 0; }
+}
+function save() { past.push(JSON.stringify(S)); if (past.length > 60) past.shift(); }
+function roll(cells) {
+ for (const c of K) {
+  const mine = cells.filter(x => x[0] === c).map(x => x[1]);
+  if (!mine.length) continue;
+  const taken = new Set(S[c].filter((_, i) => !mine.includes(i)));
+  for (const i of mine) {
+   const all = Array.from({length: N}, (_, j) => j + 1).filter(n => !taken.has(n)), fresh = all.filter(n => n !== S[c][i]);
+   const pool = fresh.length ? fresh : all;
+   S[c][i] = pool[Math.floor(Math.random() * pool.length)];
+   taken.add(S[c][i]);
+  }
+ }
+ const cols = K.filter(c => cells.some(x => x[0] === c));
+ if (!calm.matches) cells.forEach(([c, i]) => spins.set(c + "-" + i, performance.now() + 550 + cols.indexOf(c) * 180 + i * 60));
+ render();
+ cols.forEach((c, i) => { $("ring-" + c).style.setProperty("--t", 0.8 + i * 0.18 + "s"); aim(c, S[c][cells.find(x => x[0] === c)[1]], true); });
+ if (spins.size && !ticker) ticker = setInterval(tick, 65);
+ $("say").textContent = cells.map(([c, i]) => C[c].name + ": " + nameOf(c, S[c][i])).join(". ");
+}
+const cellsOf = f => K.flatMap(c => S[c].map((_, r) => [c, r])).filter(f);
+function act(b) {
+ const {do: d, c} = b.dataset, r = +b.dataset.r;
+ save();
+ if (d === "col") roll(cellsOf(x => x[0] === c));
+ else if (d === "row") roll(cellsOf(x => x[1] === r));
+ else if (d === "one") roll([[c, r]]);
+ else if (d === "add") { S[c].push(0); roll([[c, S[c].length - 1]]); }
+ else if (d === "rm") {
+  const gone = nameOf(c, S[c][r]);
+  spins.clear(); S[c].splice(r, 1); render(); aim(c, S[c][0], false);
+  $("die-" + c + "-" + Math.min(r, S[c].length - 1)).focus({preventScroll: true});
+  $("say").textContent = "Removed " + gone;
+ }
+}
+$("table").addEventListener("click", e => { const b = e.target.closest("[data-do]"); if (b) act(b); });
+$("all").addEventListener("click", () => { save(); roll(cellsOf(() => true)); });
+$("undo").addEventListener("click", () => {
+ if (!past.length) return;
+ S = JSON.parse(past.pop()); spins.clear(); render(); K.forEach(c => aim(c, S[c][0], false));
+ $("say").textContent = "Undone";
+});
+$("copy").addEventListener("click", async e => {
+ const text = K.map(c => S[c].map(n => `${C[c].name}: ${nameOf(c, n)}. ${C[c].list[n - 1][1]}`).join("\n")).join("\n"), b = e.currentTarget;
+ let ok = true;
+ try { await navigator.clipboard.writeText(text); }
+ catch {
+  const a = document.createElement("textarea"); a.value = text; a.style.cssText = "position:fixed;opacity:0"; document.body.append(a); a.select();
+  try { ok = document.execCommand("copy"); } catch { ok = false; }
+  a.remove(); b.focus({preventScroll: true});
+ }
+ b.textContent = ok ? "Copied" : "Copy blocked"; $("say").textContent = b.textContent;
+ setTimeout(() => b.textContent = "Copy idea", 1600);
+});
+
+/* ---------- tooltip ---------- */
+const tip = $("tip"); let cur = null, wait = 0, ptr = "mouse";
+function tipHTML(c, n) {
+ const [name, about, ...rest] = C[c].list[n - 1];
+ const val = (v, i) => c === "g" && i === 2 ? `<span class="size">${[1, 2, 3].map(j => `<i${j <= v ? ' class="f"' : ""}></i>`).join("")}<b>${["Small", "Medium", "Large"][v - 1]}</b></span>` : esc(v);
+ return `<header>${chip(n)}<span>${esc(name)}</span></header><p>${esc(about)}</p><dl>${rest.map((v, i) => `<dt>${C[c].f[i]}</dt><dd>${val(v, i)}</dd>`).join("")}</dl>`;
+}
+function place() {
+ if (!cur) return;
+ const a = cur.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, W = document.documentElement.clientWidth, H = innerHeight;
+ if (a.bottom < 0 || a.top > H) return closeTip();
+ const below = a.bottom + 8 + h <= H - 8 || a.top < H - a.bottom;
+ tip.style.left = Math.max(12, Math.min(a.left - 10, W - w - 12)) + "px";
+ tip.style.top = Math.max(8, Math.min(below ? a.bottom + 8 : a.top - h - 8, H - h - 8)) + "px";
+}
+function openTip(el) {
+ clearTimeout(wait);
+ if (!el.isConnected || spins.has(el.id.replace("name-", ""))) return;
+ cur?.removeAttribute("aria-describedby");
+ const [c, n] = el.dataset.tip.split("-");
+ tip.innerHTML = tipHTML(c, +n); tip.hidden = false; cur = el; el.setAttribute("aria-describedby", "tip"); place();
+}
+function closeTip() { clearTimeout(wait); cur?.removeAttribute("aria-describedby"); cur = null; tip.hidden = true; }
+document.addEventListener("pointerover", e => {
+ if (e.pointerType === "touch") return;
+ const el = e.target.closest("[data-tip]");
+ clearTimeout(wait);
+ if (el) { if (el !== cur) wait = setTimeout(openTip, cur ? 40 : 130, el); }
+ else if (cur && !e.target.closest("#tip")) wait = setTimeout(closeTip, 160);
+});
+document.documentElement.addEventListener("pointerleave", closeTip);
+document.addEventListener("pointerdown", e => { ptr = e.pointerType; if (cur && !e.target.closest("[data-tip],#tip")) closeTip(); });
+document.addEventListener("click", e => { const el = e.target.closest("[data-tip]"); if (el) { if (el === cur && ptr === "touch") closeTip(); else openTip(el); } });
+document.addEventListener("focusin", e => { const el = e.target.closest("[data-tip]"); if (el?.matches(":focus-visible")) openTip(el); });
+document.addEventListener("focusout", e => { if (e.target === cur) closeTip(); });
+document.addEventListener("keydown", e => { ptr = "key"; if (e.key === "Escape") closeTip(); });
+addEventListener("scroll", place, {passive: true}); addEventListener("resize", place);
+
+/* ---------- start ---------- */
+document.querySelector(".lists").innerHTML = K.map(c => `<div><h2>${C[c].name}</h2><ol>${C[c].list.map((o, i) => `<li><button class="opt" type="button" id="opt-${c}-${i + 1}" data-tip="${c}-${i + 1}">${chip(i + 1)}<span>${esc(o[0])}</span></button></li>`).join("")}</ol></div>`).join("");
+drawWheel();
+const start = d => {
+ let kept = null;
+ try { kept = JSON.parse(localStorage.getItem(KEY)); } catch {}
+ const any = () => [1 + Math.floor(Math.random() * N)];
+ S = valid(d?.S) ? d.S : valid(kept) ? {g: kept.g, s: kept.s, t: kept.t} : {g: any(), s: any(), t: any()};
+ past = Array.isArray(d?.past) ? d.past : [];
+ if (d?.open) document.querySelector("details").open = true;
+ render(); K.forEach(c => aim(c, S[c][0], false));
+ requestAnimationFrame(() => requestAnimationFrame(() => $("wheel").classList.add("go")));
+};
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({S, past, open: document.querySelector("details").open}));
+if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
