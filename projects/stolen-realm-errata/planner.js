@@ -1,7 +1,7 @@
 /* Build planner: odds engine and interface. Data comes from planner-data.js. */
 (function(root){
 const P=root.PLAN,SK=P.skills,FO=P.fortunes,EV=P.events,N=SK.length,MAX=P.maxLevel;
-const T=1,TIER=2,KIND=4,CD=5,DESC=6,DEP=7,DIS=8,REP=9,NOTE=10;
+const T=1,TIER=2,KIND=4,CD=5,DESC=6,DEP=7,DIS=8,REP=9,NOTE=10,BARD=P.trees.indexOf('Bard');
 const AREA_LV=[[2,5],[6,10],[11,15],[16,20]],START=[1,5,10,15],READY=[4,9,14,19];
 
 /* ---- odds engine ---- */
@@ -15,7 +15,7 @@ SK.forEach((s,i)=>{if(s[DEP]>=0)kids[s[DEP]].push(i);for(const r of s[REP])lower
 function simSkills(want,o,runs){
  const W=[...want],w=new Uint8Array(N);W.forEach(i=>w[i]=1);
  const seen=W.map(()=>new Uint32Array(MAX+1)),own=new Uint32Array(MAX+1),all=new Uint32Array(MAX+1),at=new Int32Array(N);
- const base=[[],[],[],[],[],[]];SK.forEach((s,i)=>{if(o.trees[s[T]]&&s[DEP]<0)base[s[TIER]].push(i)});
+ const base=[[],[],[],[],[],[]];SK.forEach((s,i)=>{if(o.trees[s[T]]&&(o.old||s[DEP]<0))base[s[TIER]].push(i)});
  const wi=new Int32Array(N).fill(-1);W.forEach((i,k)=>wi[i]=k);
  for(let r=0;r<runs;r++){
   const L=base.map(a=>a.slice()),pos=new Int16Array(N).fill(-1),got=new Uint8Array(N),no=new Uint8Array(N),first=new Uint8Array(W.length);
@@ -76,12 +76,13 @@ function simFortunes(want,o,runs){
   for(let k=0;k<W.length;k++)if(met[k])run[k]++}
  return{ids:W,area:area.map(a=>a.map(x=>x/runs)),run:Array.from(run,x=>x/runs),own:Array.from(own,x=>x/runs),all:Array.from(all,x=>x/runs),events:evs/runs}}
 
+// o.old: before the 26 November 2026 patch, upgrades could be offered without their base skill
 // chance that a skill is offered at least once between two levels, if it's in the pool from the first
-function poolSize(o){const n=[0,0,0,0,0,0],s=new Set(o.start);SK.forEach((k,i)=>{if(o.trees[k[T]]&&!s.has(i)&&(k[DEP]<0||s.has(k[DEP])))n[k[TIER]]++});return n}
+function poolSize(o){const n=[0,0,0,0,0,0],s=new Set(o.start);SK.forEach((k,i)=>{if(o.trees[k[T]]&&!s.has(i)&&(o.old||k[DEP]<0||s.has(k[DEP])))n[k[TIER]]++});return n}
 function offerChance(id,o,from,to,n=poolSize(o)){let miss=1;const t=SK[id][TIER];for(let l=from;l<=to;l++)miss*=1-Math.min(1,o.options*TP[l][t]/Math.max(1,n[t]));return 1-miss}
-const need=id=>{const r=[];for(let d=SK[id][DEP];d>=0;d=SK[d][DEP])r.unshift(d);return r};
+const need=(id,o)=>{const r=[];if(!o.old)for(let d=SK[id][DEP];d>=0;d=SK[d][DEP])r.unshift(d);return r};
 function earliest(skills,forts,o){
- const list=[...skills].filter(i=>!o.start.includes(i)).sort((a,b)=>minLevel[SK[a][TIER]]-minLevel[SK[b][TIER]]||need(a).length-need(b).length),at=new Map();let l=1,why='';
+ const list=[...skills].filter(i=>!o.start.includes(i)).sort((a,b)=>minLevel[SK[a][TIER]]-minLevel[SK[b][TIER]]||need(a,o).length-need(b,o).length),at=new Map();let l=1,why='';
  for(const i of list){let x=Math.max(l+1,minLevel[SK[i][TIER]]);at.set(i,x);l=x}
  if(list.length){const top=Math.max(...list.map(i=>SK[i][TIER]));why=l===minLevel[top]&&l>list.length+1?'Tier '+top+' skills aren’t offered before level '+minLevel[top]+'.':list.length+(list.length>1?' skills take '+list.length+' level-ups.':' skill takes 1 level-up.')}
  let f=0,fw='';
@@ -93,8 +94,8 @@ if(typeof document==='undefined')return;
 
 /* ---- interface ---- */
 const $=s=>document.querySelector(s),el=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p)k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...c);return e};
-const st={skills:new Set(),forts:new Set(),trees:P.trees.map(()=>true),options:P.options,cls:0,terrain:[-1,-1,-1,-1],view:'skills'};
-const opts=()=>({trees:st.trees,options:st.options,terrain:st.terrain,start:P.classes[st.cls][2]});
+const st={skills:new Set(),forts:new Set(),trees:P.trees.map(()=>true),options:P.options,cls:0,terrain:[-1,-1,-1,-1],view:'skills',old:false,bard:[]};
+const opts=()=>({old:st.old,trees:st.old?st.trees.map((v,t)=>v&&t!==BARD):st.trees,options:st.options,terrain:st.terrain,start:P.classes[st.cls][2]});
 const isF=k=>k[0]==='f',num=k=>+k.slice(1),name=k=>(isF(k)?FO:SK)[num(k)][0],inBuild=k=>(isF(k)?st.forts:st.skills).has(num(k));
 const areaOf=l=>l<=5?1:l<=10?2:l<=15?3:4,pc=x=>x<=0?'0%':x<.001?'<0.1%':x<.1?(x*100).toFixed(1)+'%':Math.round(x*100)+'%';
 const icon=(k,size=42)=>{const p=(isF(k)?FO:SK)[num(k)][isF(k)?2:3],i=el('i',{className:'ic'});i.style.cssText=`--s:${size}px;--x:${p%21};--y:${p/21|0}`;return i};
@@ -104,13 +105,23 @@ let say='';
 function add(k){
  say='';const i=num(k);if(inBuild(k))return;
  if(isF(k)){if(st.forts.size>=4){say='You can only equip 4 Fortunes. Remove one first.';return draw()}st.forts.add(i);return change()}
- const chain=[...need(i),i],cur=[...st.skills],hit=cur.find(c=>chain.some(x=>SK[x][DIS].includes(c)||SK[c][DIS].includes(x)));
+ const o=opts();if(st.old&&SK[i][T]===BARD){say='The Bard arrived with the November patch.';return draw()}
+ const over=st.old&&SK[i][REP].find(x=>st.skills.has(x));if(over!==undefined&&over!==false){say=`${SK[over][0]} already replaces ${SK[i][0]}.`;return draw()}
+ const chain=[...need(i,o),i],cur=[...st.skills],hit=cur.find(c=>chain.some(x=>SK[x][DIS].includes(c)||SK[c][DIS].includes(x)));
  if(hit!==undefined){say=`${SK[i][0]} can’t be combined with ${SK[hit][0]}.`;return draw()}
- const more=chain.filter(x=>x!==i&&!st.skills.has(x));chain.forEach(x=>st.skills.add(x));
- if(more.length)say=`Also added ${more.map(x=>SK[x][0]).join(' and ')}, which has to come first.`;
+ const more=chain.filter(x=>x!==i&&!st.skills.has(x)&&!o.start.includes(x));chain.forEach(x=>st.skills.add(x));
+ if(more.length)say=`Also added ${list(more)}, which has to come first.`;
+ if(st.old)prune();
  if(!st.trees[SK[i][T]]){st.trees[SK[i][T]]=true;say=`Put the ${P.trees[SK[i][T]]} tree back in the pool.`}
  change()}
-function del(k){say='';const i=num(k);if(isF(k))st.forts.delete(i);else{const out=[i];for(let j=0;j<out.length;j++)kids[out[j]].forEach(c=>{if(st.skills.has(c))out.push(c)});out.forEach(x=>st.skills.delete(x));if(out.length>1)say=`Also removed ${out.slice(1).map(x=>SK[x][0]).join(' and ')}.`}change()}
+const list=a=>a.map(x=>SK[x][0]).join(', ').replace(/, ([^,]*)$/,' and $1');
+function prune(){const out=[];for(const i of[...st.skills]){const by=SK[i][REP].find(x=>st.skills.has(x));if(by!==undefined){st.skills.delete(i);out.push(`${SK[by][0]} replaces ${SK[i][0]}, so that came out.`)}}say=[say,...out].filter(Boolean).join(' ')}
+function rules(old){
+ st.old=old;say='';
+ if(old){st.bard=[...st.skills].filter(i=>SK[i][T]===BARD);st.bard.forEach(i=>st.skills.delete(i));if(st.bard.length)say='Took out '+list(st.bard)+'. The Bard arrived with the November patch.';prune()}
+ else{const had=new Set([...st.skills,...st.bard]),o=opts();st.bard.forEach(i=>st.skills.add(i));st.bard=[];const more=new Set();[...st.skills].forEach(i=>need(i,o).forEach(d=>{if(!had.has(d)&&!o.start.includes(d))more.add(d);st.skills.add(d)}));if(more.size)say='Also added '+list([...more])+', which the current rules ask for first.'}
+ change()}
+function del(k){say='';const i=num(k);if(isF(k))st.forts.delete(i);else{const out=[i];if(!st.old)for(let j=0;j<out.length;j++)kids[out[j]].forEach(c=>{if(st.skills.has(c))out.push(c)});out.forEach(x=>st.skills.delete(x));if(out.length>1)say=`Also removed ${list(out.slice(1))}.`}change()}
 const toggle=k=>inBuild(k)?del(k):add(k);
 
 /* palette */
@@ -119,17 +130,19 @@ function palette(){
  if(st.view==='skills'){
   box.append(el('div',{className:'h corner'}),...[1,2,3,4,5].map(t=>el('div',{className:'h'},el('b',{textContent:'Tier '+t}),el('span',{textContent:'from level '+minLevel[t]}))));
   P.trees.forEach((n,t)=>{
-   const c=el('input',{type:'checkbox',checked:st.trees[t]});c.addEventListener('change',()=>{const left=st.trees.filter(Boolean).length;if(!c.checked&&left<=4){c.checked=true;say='The game always keeps at least 4 trees.';return draw()}if(!c.checked&&[...st.skills].some(i=>SK[i][T]===t)){c.checked=true;say=`Your build uses the ${n} tree.`;return draw()}st.trees[t]=c.checked;say='';change()});
+   const c=el('input',{type:'checkbox',checked:st.trees[t]});c.addEventListener('change',()=>{const left=opts().trees.filter(Boolean).length;if(!c.checked&&left<=4){c.checked=true;say='The game always keeps at least 4 trees.';return draw()}if(!c.checked&&[...st.skills].some(i=>SK[i][T]===t)){c.checked=true;say=`Your build uses the ${n} tree.`;return draw()}st.trees[t]=c.checked;say='';change()});
    box.append(el('label',{className:'tree'},c,el('span',{textContent:n})));
    for(let k=1;k<6;k++){const d=el('div',{className:'cell'});d.dataset.t='Tier '+k;SK.forEach((s,i)=>{if(s[T]===t&&s[TIER]===k)d.append(btn('s'+i))});box.append(d)}})
  }else P.rarity.forEach((n,r)=>{const f=FO.map((x,i)=>i).filter(i=>FO[i][1]===r);if(f.length)box.append(el('div',{className:'tree'},el('span',{textContent:n})),el('div',{className:'cell'},...f.map(i=>btn('f'+i))))});
  mark()}
 const plain=s=>s.toLowerCase().replace(/[’']/g,'');
 function mark(){
- const q=plain($('#pq').value.trim()),kind=$('#pkind').value;$('#pkind').hidden=st.view!=='skills';
+ const q=plain($('#pq').value.trim()),kind=$('#pkind').value,o=opts();$('#pkind').hidden=st.view!=='skills';
  document.querySelectorAll('#pgrid .sk').forEach(b=>{const k=b.dataset.k,s=(isF(k)?FO:SK)[num(k)];b.setAttribute('aria-pressed',inBuild(k));
-  const hit=(!q||plain(s[0]).includes(q)||plain(s[isF(k)?3:DESC]).includes(q))&&(isF(k)||!kind||(kind==='p')===!s[KIND]);b.classList.toggle('dim',!hit||(!isF(k)&&!st.trees[s[T]]))});
- document.querySelectorAll('#pgrid .tree input').forEach((c,t)=>{c.checked=st.trees[t];c.parentNode.classList.toggle('off',!st.trees[t])})}
+  const hit=(!q||plain(s[0]).includes(q)||plain(s[isF(k)?3:DESC]).includes(q))&&(isF(k)||!kind||(kind==='p')===!s[KIND]);b.classList.toggle('dim',!hit||(!isF(k)&&!o.trees[s[T]]));
+  const miss=!isF(k)&&!inBuild(k)&&need(num(k),o).filter(d=>!st.skills.has(d)&&!o.start.includes(d));b.classList.toggle('need',!!miss&&miss.length>0);b.setAttribute('aria-label',name(k)+(miss&&miss.length?', needs '+list(miss)+' first':''))});
+ document.querySelectorAll('#pgrid .tree input').forEach((c,t)=>{c.checked=o.trees[t];c.disabled=st.old&&t===BARD;c.parentNode.classList.toggle('off',!o.trees[t])});
+ $('#pold').checked=st.old;$('#pnew').hidden=st.old;$('#pwas').hidden=!st.old}
 
 /* tooltip */
 const tip=$('#ptip');let tipKey=null;
@@ -140,8 +153,8 @@ function info(k){
   f.push(el('ul',{},...where(i).map(([a,b])=>el('li',{},el('b',{textContent:a}),': '+b+'.'))))}
  else{const s=SK[i],o=opts();f.push(el('p',{className:'sm',textContent:`${P.trees[s[T]]}, tier ${s[TIER]}. ${['Passive','Action','Free action'][s[KIND]]}${s[CD]>1?', cooldown '+s[CD]+' turns':''}`}),el('p',{textContent:s[DESC]}));
   s[NOTE].forEach(n=>f.push(el('p',{className:'note',textContent:n})));
-  if(s[DEP]>=0)f.push(el('p',{className:'sm',textContent:'Needs '+SK[s[DEP]][0]+' first.'}));if(s[DIS].length)f.push(el('p',{className:'sm',textContent:'Rules out '+s[DIS].map(x=>SK[x][0]).join(' and ')+'.'}));
-  if(st.trees[s[T]]){const n=poolSize(o);if(s[DEP]>=0&&!o.start.includes(s[DEP]))n[s[TIER]]++;f.push(el('dl',{},...AREA_LV.map(([a,b],j)=>el('div',{},el('dt',{textContent:'Area '+(j+1)}),el('dd',{textContent:pc(offerChance(i,o,a,b,n))})))),el('p',{className:'sm',textContent:'Chance to be offered in each area'+(s[DEP]>=0?', once you have '+SK[s[DEP]][0]:'')+'.'}))}}
+  const dep=!o.old&&s[DEP]>=0&&!o.start.includes(s[DEP]);if(dep)f.push(el('p',{className:'sm',textContent:'Needs '+SK[s[DEP]][0]+' first.'+(inBuild(k)||st.skills.has(s[DEP])?'':' Adding this adds both.')}));if(o.old&&lower[i].length)f.push(el('p',{className:'sm',textContent:'Once you have it, '+list(lower[i])+' is no longer offered.'}));if(s[DIS].length)f.push(el('p',{className:'sm',textContent:'Rules out '+s[DIS].map(x=>SK[x][0]).join(' and ')+'.'}));
+  if(o.trees[s[T]]){const n=poolSize(o);if(dep)n[s[TIER]]++;f.push(el('dl',{},...AREA_LV.map(([a,b],j)=>el('div',{},el('dt',{textContent:'Area '+(j+1)}),el('dd',{textContent:pc(offerChance(i,o,a,b,n))})))),el('p',{className:'sm',textContent:'Chance to be offered in each area'+(dep?', once you have '+SK[s[DEP]][0]:'')+'.'}))}}
  return f}
 function showTip(k,at,sheet){
  tipKey=k;tip.textContent='';tip.append(...info(k));tip.classList.toggle('sheet',!!sheet);
@@ -190,14 +203,15 @@ function odds(){
  b.ids.forEach((i,j)=>row('f'+i,b.area[j].map(pc),pc(b.run[j])))}
 
 /* save, share, controls */
-function code(){return[[...st.skills].map(i=>i.toString(36)).join('.'),[...st.forts].map(i=>i.toString(36)).join('.'),st.trees.map(t=>+t).join(''),st.options,st.cls,st.terrain.join('.')].join('~')}
-function load(c){try{const[s,f,t,o,k,r]=c.split('~');const ids=(x,n)=>x?x.split('.').map(v=>parseInt(v,36)).filter(v=>v>=0&&v<n):[];st.skills=new Set(ids(s,N));[...st.skills].forEach(i=>need(i).forEach(d=>st.skills.add(d)));st.forts=new Set(ids(f,FO.length).slice(0,4));if(/^[01]{12}$/.test(t))st.trees=[...t].map(v=>v==='1');st.options=Math.min(6,Math.max(4,+o||4));st.cls=P.classes[+k]?+k:0;const q=(r||'').split('.').map(Number);if(q.length===4)st.terrain=q.map((v,a)=>P.areas[a].includes(v)?v:-1);return true}catch{return false}}
+function code(){return[[...st.skills].map(i=>i.toString(36)).join('.'),[...st.forts].map(i=>i.toString(36)).join('.'),st.trees.map(t=>+t).join(''),st.options,st.cls,st.terrain.join('.'),...(st.old?[1]:[])].join('~')}
+function load(c){try{const[s,f,t,o,k,r,w]=c.split('~');st.old=w==='1';const ids=(x,n)=>x?x.split('.').map(v=>parseInt(v,36)).filter(v=>v>=0&&v<n):[];st.skills=new Set(ids(s,N).filter(i=>!st.old||SK[i][T]!==BARD));[...st.skills].forEach(i=>need(i,st).forEach(d=>st.skills.add(d)));st.forts=new Set(ids(f,FO.length).slice(0,4));if(/^[01]{12}$/.test(t))st.trees=[...t].map(v=>v==='1');st.options=Math.min(6,Math.max(4,+o||4));st.cls=P.classes[+k]?+k:0;const q=(r||'').split('.').map(Number);if(q.length===4)st.terrain=q.map((v,a)=>P.areas[a].includes(v)?v:-1);return true}catch{return false}}
 const save=()=>{try{localStorage.setItem('sr-build',code())}catch{}};
 function controls(){
  const c=$('#pclass');P.classes.forEach((x,i)=>c.append(el('option',{value:i,textContent:x[0]})));c.value=st.cls;c.onchange=()=>{st.cls=+c.value;change()};
  const o=$('#popts');o.value=st.options;o.onchange=()=>{st.options=+o.value;change()};
  const t=$('#pterr');P.areas.forEach((a,i)=>{const s=el('select',{'aria-label':'Area '+(i+1)},el('option',{value:-1,textContent:'Any'}),...a.map(x=>el('option',{value:x,textContent:P.terrains[x]})));s.value=st.terrain[i];s.onchange=()=>{st.terrain[i]=+s.value;change()};t.append(el('label',{},'Area '+(i+1),s))});
  document.querySelectorAll('#pview button').forEach(b=>b.onclick=()=>{st.view=b.value;document.querySelectorAll('#pview button').forEach(x=>x.setAttribute('aria-pressed',x===b));palette()});
+ $('#pold').onchange=e=>rules(e.target.checked);
  $('#pq').oninput=mark;$('#pkind').onchange=mark;$('#pclear').onclick=()=>{st.skills.clear();st.forts.clear();say='';change()};
  $('#plink').onclick=async()=>{const u=location.href.split('#')[0]+'#build='+code();history.replaceState(null,'',u);try{await navigator.clipboard.writeText(u);say='Link copied.'}catch{say='The link is in the address bar.'}draw()}}
 const h=location.hash.match(/^#build=(.+)/);let kept=null;try{kept=localStorage.getItem('sr-build')}catch{}if(!(h&&load(decodeURIComponent(h[1])))&&kept)load(kept);

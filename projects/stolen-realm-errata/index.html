@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Stolen Realm errata</title>
-<meta name="description" content="What Stolen Realm's roguelike skills really do: wrong tooltips corrected, summon rules, turn timing, a lookup for all 407 skills and a build planner with odds. Unofficial, read from the game's files.">
+<meta name="description" content="What Stolen Realm's roguelike skills really do: wrong tooltips corrected, summon rules, turn timing, a lookup for all 407 skills, a build planner with odds and a tour of the odder code. Unofficial, read from the game's files.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/assets/images/icons/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,9 +72,10 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underli
 .tabs button:hover{background:var(--us-tint)}
 .tabs button[aria-selected=true]{background:var(--btn);color:#fff}
 [hidden]{display:none!important}
-.plan header .in{grid-template-columns:minmax(0,1fr);gap:0;padding-block:26px 24px;max-width:1500px}
-.plan h1{font-size:clamp(38px,4.4vw,58px);line-height:.95}
-.plan .dek{margin-top:10px;font-size:18px;max-width:70ch}
+.slim header .in{grid-template-columns:minmax(0,1fr);gap:0;padding-block:26px 24px}
+.plan header .in{max-width:1500px}
+.slim h1{font-size:clamp(38px,4.4vw,58px);line-height:.95}
+.slim .dek{margin-top:10px;font-size:18px;max-width:70ch}
 .plan .bar .in{max-width:1500px}
 
 /* planner */
@@ -107,7 +108,12 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underli
 .sk.round:hover,.sk.round:focus-visible{border-radius:50%}
 #pgrid .sk[aria-pressed=true]{outline:3px solid var(--us);outline-offset:2px}
 #pgrid .sk[aria-pressed=true]::after{content:"";position:absolute;right:-6px;bottom:-6px;width:19px;height:19px;border-radius:50%;background:var(--us-fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M5 10l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E");box-shadow:0 0 0 2px var(--paper)}
+.sk.need{opacity:.42;filter:saturate(.55)}
+.sk.need:hover,.sk.need:focus-visible{opacity:1;filter:none}
 .sk.dim{opacity:.16;filter:grayscale(1)}
+.rule{margin:0 0 18px;font-size:15px;color:var(--soft);max-width:76ch}
+.rule label{display:flex;gap:9px;align-items:flex-start;color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;padding-block:4px}
+.rule input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--us-fill);flex:none}
 .keys{color:var(--soft);font-size:15px;margin-top:16px;max-width:76ch}
 .ghost{position:fixed;left:0;top:0;z-index:30;pointer-events:none;line-height:0}
 .ghost .ic{display:block;width:var(--s);height:var(--s);border-radius:5px;box-shadow:0 10px 24px #0008;background:url(icons.webp) calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1)/calc(var(--s)*21) auto}
@@ -178,8 +184,8 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underli
 /* sections */
 section{padding-block:clamp(48px,6vw,80px);border-top:1px solid var(--line)}
 section:first-of-type{border-top:0}
-#errata [id]{scroll-margin-top:92px}
-#errata section[id]{scroll-margin-top:64px}
+#errata [id],#bugs [id]{scroll-margin-top:92px}
+#errata section[id],#bugs section[id]{scroll-margin-top:64px}
 section>.in{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:26px clamp(28px,5vw,72px)}
 .lead h2{font:700 clamp(36px,4vw,46px)/.95 var(--head)}
 .lead p{margin-top:14px;color:var(--soft)}
@@ -252,6 +258,13 @@ th{font-weight:600}
 .rules p{max-width:66ch}
 .rules p+p{margin-top:12px}
 .rules .strip{max-width:620px}
+#bugs article{max-width:74ch}
+#bugs pre{margin-top:14px;padding:12px 16px;background:var(--sheet);border:1px solid var(--line);border-radius:4px;overflow-x:auto;font:14px/1.55 ui-monospace,Consolas,Menlo,monospace}
+#bugs p code{font:.9em ui-monospace,Consolas,Menlo,monospace}
+#bugs .eff{margin-top:14px;color:var(--soft)}
+#bugs .eff b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.dice{max-width:620px}.dice th[scope=row]{font-weight:400}.dice td,.dice th[scope=col]:not(:first-child){text-align:right;width:74px}.dice .off{color:var(--them);font-weight:600}
+#bugs .scroll+pre,#bugs .scroll+.eff{margin-top:18px}
 
 .dur div{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:4px 26px;padding-block:14px;border-top:1px solid var(--line)}
 .dur div:first-child{border-top:0;padding-top:0}
@@ -279,8 +292,8 @@ footer p+p{margin-top:10px}
  .card{max-width:520px}
 }
 @media(max-width:640px){
- .bar{top:-56px}.plan .bar{position:static}#errata [id]{scroll-margin-top:84px}
- .bar .in{flex-wrap:wrap;gap:8px}.tabs{width:100%}.tabs button{flex:1}
+ .bar{top:-56px}.slim .bar{position:static}#errata [id]{scroll-margin-top:84px}#bugs [id],#bugs section[id]{scroll-margin-top:12px}
+ .bar .in{flex-wrap:wrap;gap:8px}.tabs{width:100%}.tabs button{flex:auto;padding-inline:8px}
  #pgrid.skills{grid-template-columns:minmax(0,1fr)}#pgrid.skills .h{display:none}
  #pgrid.skills .cell{border:0;padding:4px 0 4px 62px;position:relative;min-height:52px}
  #pgrid.skills .cell::before{content:attr(data-t);position:absolute;left:0;top:14px;color:var(--soft);font-size:15px}
@@ -305,6 +318,7 @@ footer p+p{margin-top:10px}
   <h1><span>Stolen Realm</span> <span id="h1b">errata</span></h1>
   <p class="dek" id="dek">What the roguelike’s 407 skills really do, checked against the game’s own files.</p>
   <p class="meta forE">Unofficial. Based on build 27153428, December 2026. This comes from reading the code, not from testing in live battles.</p>
+  <p class="meta forC" hidden>From build 27153428, December 2026. The code is decompiled and shortened here, so it isn’t word for word what the developers wrote.</p>
  </div>
  <div class="card forE">
   <h2>Unyielding Contender</h2>
@@ -314,9 +328,10 @@ footer p+p{margin-top:10px}
 </div></header>
 
 <div class="bar"><div class="in">
- <div class="tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="tabE" aria-controls="errata" aria-selected="true">Errata</button><button type="button" role="tab" id="tabP" aria-controls="plan" aria-selected="false" tabindex="-1">Build planner</button></div>
+ <div class="tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="tabE" aria-controls="errata" aria-selected="true">Errata</button><button type="button" role="tab" id="tabP" aria-controls="plan" aria-selected="false" tabindex="-1">Build planner</button><button type="button" role="tab" id="tabC" aria-controls="bugs" aria-selected="false" tabindex="-1">Code</button></div>
  <div class="find forE" role="search"><input id="q" type="search" placeholder="Look up a skill" aria-label="Look up a skill" aria-controls="hits" autocomplete="off" spellcheck="false"></div>
  <nav class="forE" aria-label="Sections"><a href="#wrong">Wrong text</a><a href="#one-turn">One turn</a><a href="#summons">Summons</a><a href="#rules">Hidden rules</a><a href="#durations">Durations</a></nav>
+ <nav class="forC" aria-label="Sections" hidden><a href="#k-reach">Reaches players</a><a href="#k-luck">Works by luck</a><a href="#k-dead">Does nothing</a><a href="#k-tests">Tests</a><a href="#k-clumsy">Clumsy</a></nav>
  <div id="hits" role="region" aria-label="Lookup results" aria-live="polite" hidden></div>
 </div></div>
 
@@ -389,6 +404,8 @@ footer p+p{margin-top:10px}
    <tr><th scope="row">Vitality</th><td class="none">Nothing</td></tr></table></div>
   <p style="margin-top:20px">Your weapon damage sets the base for everything they deal, and Summon Damage and Summon Health apply in full. Your general damage bonuses, critical chance, resistances and life steal don’t carry over. The Ice, Iron, Molten and Thunder Golems also use your bonuses to their own element.</p>
   <p>Beast Master and Necromancer each boost all of your summons, animal or undead. Lich Lord covers Nature summons too.</p>
+  <h3 class="sub" id="summon-levels">Bonus summon levels: ten or nothing</h3>
+  <p>Summons fight at your level plus any bonus summon levels from gear. Extra levels raise their health, but add no damage until a summon reaches level 30. Then its damage doubles. At level 20 that takes +10, and the four Dead One’s pieces give you +12.</p>
   <h3 class="sub">They move first</h3>
   <p>Summons act on their own at the very start of your turn. Anything you cast on them after that waits for their next action. A 1-turn buff is gone by then, a 2-turn buff covers one action and a 3-turn buff covers two. A creature you’ve just summoned acts straight away.</p>
   <h3 class="sub" id="summon-buffs">Which buffs are worth casting on a summon</h3>
@@ -434,6 +451,7 @@ footer p+p{margin-top:10px}
   <div class="tools"><div id="pview" role="group" aria-label="Show"><button type="button" value="skills" aria-pressed="true">Skills</button><button type="button" value="forts" aria-pressed="false">Fortunes</button></div>
    <input id="pq" type="search" placeholder="Filter by name or effect" aria-label="Filter by name or effect" autocomplete="off">
    <select id="pkind" aria-label="Type"><option value="">All types</option><option value="a">Skills you use</option><option value="p">Passives</option></select></div>
+  <div class="rule"><label><input type="checkbox" id="pold">Use the rules from before the 26 November 2026 patch</label><p id="pnew">Faded skills need another skill first, and adding one adds both. Until that patch, the roguelike could offer them without it.</p><p id="pwas" hidden>Upgrades can turn up without their base skill, and some replace it for good. This uses today’s skills and tier odds, minus the Bard, who arrived with the patch.</p></div>
   <div id="pgrid"></div>
   <p class="keys">Square icons are skills you use and round ones are passive. Percentages in descriptions are shares of your weapon damage before any bonuses. Fortune ranges run from level 1 to 30, and a Fortune stays at the level you found it.</p>
   <p class="keys">Untick a tree if you don’t own it or you’ve taken it out with the Skill Tree Removal upgrade. Fewer trees means better odds for the rest. Chaos and Bard are DLC.</p>
@@ -461,6 +479,67 @@ footer p+p{margin-top:10px}
   <p class="foot">Odds come from 6,000 simulated runs. They assume you win every battle, take a skill from your build whenever one is offered, visit every event you’re offered and get no bonus on dice. Rerolling a skill at a bonfire isn’t counted.</p>
  </aside>
 </div></div>
+<main id="bugs" role="tabpanel" aria-labelledby="tabC" hidden>
+<section id="k-reach"><div class="in">
+ <div class="lead"><h2>Reaches players</h2><p>Mistakes that change what happens in your game.</p></div>
+ <div class="rules">
+<article id="c-marked-prey"><h3>Marked Prey’s hidden bonus never switches on</h3><p>The damage code is meant to give your basic attacks another 20% per stack of Marked Prey. It checks for a skill tag called “Basic”. There are 12 skill tags and that isn’t one of them, so the check always fails. A line further down asks the same question the right way.</p><pre><code>if (properties.HasActionTag("Basic"))   // never true
+if (properties.IsActionType("Basic"))   // works</code></pre><p class="eff"><b>What it does to you</b> Marked Prey still raises the damage a target takes by 10% per stack, as described. The extra 20% is missing, and the game’s own test for the skill doesn’t look for it.</p></article>
+<article id="c-summon-scaling"><h3>Summon damage is meant to grow, but it’s stuck</h3><p>A summon’s power is multiplied by 2 to the power of (level − 1) ÷ 29, which looks like a smooth doubling from level 1 to 30. Both numbers are whole, so the division rounds down. The answer is 0 at every level up to 29, then jumps to 1.</p><pre><code>Mathf.Pow(2f, (Level - 1) / 29)     // as written
+Mathf.Pow(2f, (Level - 1) / 29f)    // one letter fixes it</code></pre><p class="eff"><b>What it does to you</b> Your own level stops at 20 in the roguelike, where a smooth curve would have given summons about 57% more damage. They get nothing instead, unless gear with bonus summon levels takes them to 30. Then <a href="#summon-levels">their damage doubles all at once</a>.</p></article>
+<article id="c-dice"><h3>Seven ways to roll a percentage</h3><p>There’s a shared dice function, but much of the code rolls its own. Some count from 0 and some from 1, and some use “less than” where others use “less than or equal”.</p><div class="scroll"><table class="dice"><caption>What you really get when the game means 1%, 50% or 100%</caption><tr><th scope="col">Roll</th><th scope="col">1%</th><th scope="col">50%</th><th scope="col">100%</th></tr><tr><th scope="row">Critical hits, dodge, block, miss</th><td>1%</td><td>50%</td><td>100%</td></tr><tr><th scope="row">Skill effects that trigger by chance</th><td>1%</td><td>50%</td><td>100%</td></tr><tr><th scope="row">Resisting stuns, slows and knockback</th><td>1%</td><td>50%</td><td>100%</td></tr><tr><th scope="row">Resisting any other status</th><td class="off">0%</td><td class="off">49%</td><td class="off">99%</td></tr><tr><th scope="row">Room types on the map</th><td class="off">0%</td><td class="off">49.5%</td><td>100%</td></tr><tr><th scope="row">Tier of a roguelike skill choice</th><td class="off">0%</td><td class="off">49.5%</td><td>100%</td></tr><tr><th scope="row">Item rewards from events</th><td class="off">2%</td><td class="off">51%</td><td>100%</td></tr></table></div><p class="eff"><b>What it does to you</b> A point here or there, so you’d never feel it in one roll. The same number still means different things in different places. The planner’s odds copy the roguelike skill roll exactly as it is.</p></article>
+<article id="c-event-deck"><h3>Some events start with a handicap</h3><p>Events are drawn from a deck that avoids repeats. It sorts by how recently each was drawn, then lowers the odds of the first third. It never checks that those events were drawn at all. In a fresh deck nothing has been, so whichever events sit at the front are marked down for no reason.</p><p class="eff"><b>What it does to you</b> With 30 events available, the unluckiest one starts with a tenth of its normal chance. It evens out as you see more events. The planner’s Fortune odds don’t include this.</p></article>
+<article id="c-reroll"><h3>Rerolling can hand back the skill you gave up</h3><p>The bonfire reroll removes your old skill first, then draws new choices of the same tier. The old skill is back in the pool by then, and nothing filters it out.</p><p class="eff"><b>What it does to you</b> It shows up again in roughly 1 of 20 rerolls if all your trees are in, and more often with fewer trees. You can also reroll away a base skill and keep its upgrade, because nothing looks for that.</p></article>
+<article id="c-pack-hunter"><h3>Pack Hunter II calls itself Pack Hunter I</h3><p>The second rank’s name was never changed after it was copied from the first. Only the description tells them apart: 12% instead of 8%.</p><p class="eff"><b>What it does to you</b> If you seem to be offered a skill you already have, it’s the second rank. They add together.</p></article>
+<article id="c-double-count"><h3>Every fight is counted twice</h3><p>The function that counts your battles adds up normal fights and hard fights, then does it again. The four lines are pasted twice.</p><pre><code>num += chosen["NormalFight"];
+num += chosen["HardFight"];
+num += chosen["NormalFight"];
+num += chosen["HardFight"];</code></pre><p class="eff"><b>What it does to you</b> Campaign only. Near the end of a map the game is meant to offer only fights if you’ve had fewer than two. One fight already counts as two, so the rule only kicks in if you’ve had none.</p></article>
+ </div>
+</div></section>
+<section id="k-luck"><div class="in">
+ <div class="lead"><h2>Works by luck</h2><p>Fine today, and easy to break without noticing.</p></div>
+ <div class="rules">
+<article id="c-boss-digits"><h3>Boss phases are read by collecting digits</h3><p>A boss changes phase on a condition such as “health ratio ≤ .75”. To place the mark on the health bar, the code goes through that sentence, keeps every digit it finds and puts a decimal point in front.</p><pre><code>string text = ".";
+foreach (char c in condition)
+    if (char.IsDigit(c)) text += c;</code></pre><p class="eff"><b>What it does to you</b> Nothing today, because every condition happens to be written “.75”. Write “0.75” and the mark lands at 7.5%. The same loop is pasted into a second file.</p></article>
+<article id="c-formula-text"><h3>Damage formulas are edited as text</h3><p>Formulas are stored as sentences of code. Before running one from an item, the game does a find and replace on it, swapping the words “Source.SpellPower” for “Item.ItemPower”. It then decides whether a skill hurts its target or its caster by searching the formula for the word “SourceStored”.</p><pre><code>text2 = text2.Replace("Source.SpellPower", "Item.ItemPower");
+target = text2.Contains("SourceStored") ? source : target;</code></pre><p class="eff"><b>What it does to you</b> Nothing while every formula is spelled exactly right. A formula that hurt both would be sorted by whichever word was found.</p></article>
+<article id="c-wrong-index"><h3>Trigger chances look up the wrong list</h3><p>A trigger can hold several actions, each with its own chance. The code picks the chance by the number of the target instead of the number of the action. A second target would skip the roll and always succeed.</p><p class="eff"><b>What it does to you</b> Nothing yet. All 19 triggers that use a chance have exactly one target and one action.</p></article>
+<article id="c-names"><h3>Skills recognised by their file name</h3><p>The central damage function has special cases for single skills, and finds Marked Prey by comparing file names as text. Status effects whose file name starts with “GL-” get their skill type overwritten as they’re applied, and that changes the shared original rather than the copy.</p><pre><code>if (actionStatusInfo.name.StartsWith("GL-"))
+    actionStatusInfo.SkillType = SkillType.Basic;</code></pre><p class="eff"><b>What it does to you</b> Nothing until someone renames a file. The special case would then stop working, with no error.</p></article>
+<article id="c-boss-levels"><h3>Boss levels are typed in by hand</h3><p>There’s a setting for the number of battles before a boss, and it says 4. The check that opens each boss ignores it and uses 4, 9, 14 and 19 written straight into the code. It also reads the level of the first party member only.</p><p class="eff"><b>What it does to you</b> Nothing. But changing that setting wouldn’t move the bosses.</p></article>
+ </div>
+</div></section>
+<section id="k-dead"><div class="in">
+ <div class="lead"><h2>Does nothing</h2><p>Code that runs for no result, or never runs.</p></div>
+ <div class="rules">
+<article id="c-unused-sort"><h3>Sorting a list, then throwing it away</h3><p>In C#, <code>OrderBy</code> hands back a new sorted list and leaves the old one alone. The game ignores what it hands back in six places. When a map is put together, it collects every room for the terrain, sorts the used ones to the back and never looks at the result.</p><pre><code>source.OrderBy(x =&gt; alreadyUsed(x)).ToList();   // result dropped</code></pre><p class="eff"><b>What it does to you</b> A little wasted work on each load. If the sort was meant to stop rooms repeating, it doesn’t.</p></article>
+<article id="c-null-checks"><h3>Safety checks in the wrong order</h3><p>Two checks guard against something missing by using it first. One reads “if there’s no action and the action has targets”. The other asks whether a character is dead before asking whether there is one.</p><pre><code>if (actionInfo == null &amp;&amp; actionInfo.Targets != null)
+if (character2.IsDead || character2 == null)</code></pre><p class="eff"><b>What it does to you</b> Nothing as long as neither is ever missing. If one were, the check itself would raise the error it was meant to prevent.</p></article>
+<article id="c-no-caller"><h3>A cleanup nobody calls</h3><p>There’s a function that goes through a character and removes any skill whose base skill is missing. Nothing in the game runs it.</p><p class="eff"><b>What it does to you</b> Characters from before the November patch keep upgrades they could no longer be offered.</p></article>
+<article id="c-same-twice"><h3>Asking the same question twice</h3><p>The Steam start-up code asks whether it’s running in the editor, then does the same thing either way. The main menu checks for the Continue screen twice in a row. The ground effect code tests whether you’re standing in it, then tests it again.</p><pre><code>if (Application.isEditor) SteamClient.Init(1330000u);
+else                      SteamClient.Init(1330000u);</code></pre><p class="eff"><b>What it does to you</b> Nothing. They’re leftovers.</p></article>
+ </div>
+</div></section>
+<section id="k-tests"><div class="in">
+ <div class="lead"><h2>Tests</h2><p>The game tests itself. Some of the tests miss the point.</p></div>
+ <div class="rules">
+<article id="c-show-stopper-test"><h3>The Show Stopper test has the wrong odds</h3><p>It hits the Bard 25 times and fails if nothing gets stunned, adding that at 25% this is about 0.1% likely. The skill’s real chance is 15%. That makes it 1.7%, so a working build fails about 1 time in 58.</p><p class="eff"><b>What it does to you</b> The test only asks whether the stun lands. It never checks that the enemy loses a turn, and most of the time <a href="#one-turn">it doesn’t</a>.</p></article>
+<article id="c-contender-test"><h3>The Unyielding Contender test skips the promise</h3><p>The skill says it’s usable while stunned. The test checks the armor, the health and the Enrage, but never stuns the caster. The setting that would allow it is off.</p><p class="eff"><b>What it does to you</b> <a href="#e-unyielding-contender">The skill can’t be used while stunned</a>, and the test passes anyway.</p></article>
+<article id="c-shipped-tests"><h3>The tests come with the game</h3><p>About 100 test files are built into the copy you play, about 50,000 lines and one in eight of the lines in the main code file. So are leftovers from the developers’ own tools, such as a file named FbxBuildTestAssets.</p><p class="eff"><b>What it does to you</b> A slightly bigger download.</p></article>
+ </div>
+</div></section>
+<section id="k-clumsy"><div class="in">
+ <div class="lead"><h2>Clumsy</h2><p>It works, but it’s the hard way round.</p></div>
+ <div class="rules">
+<article id="c-text-tags"><h3>Tags compared as words</h3><p>Skill tags are a fixed list the computer can compare as numbers. One function turns each into a word and compares the spelling. That’s slower, and a tag that doesn’t exist raises no error.</p><pre><code>if (tag.ToString() == tagName) return true;</code></pre><p class="eff"><b>What it does to you</b> This is how the Marked Prey bonus went missing without anyone being warned.</p></article>
+<article id="c-self-assign"><h3>Setting things to themselves</h3><p>Giving an inventory slot an item also redraws it, so the code redraws a slot by giving it the item it already has. It works, but it reads like a mistake and is easy to “clean up” by accident.</p><pre><code>ItemSlot.Item = ItemSlot.Item;</code></pre><p class="eff"><b>What it does to you</b> Nothing.</p></article>
+<article id="c-one-file"><h3>One file does nearly everything for a character</h3><p>Character.cs is 15,272 lines long. It covers movement, damage, dodging, triggers, saving, equipment and what happens when you die.</p><p class="eff"><b>What it does to you</b> Nothing directly, but bugs like these are hard to spot in there.</p></article>
+<article id="c-spelling"><h3>Misspelled for good</h3><p>GetMultipler, mutlipler, GauranteeOneAction and CheckSkillDependancies are all real names in the code. The first appears 59 times. Some are also saved in data files, so correcting the spelling would break them.</p><p class="eff"><b>What it does to you</b> Nothing.</p></article>
+ </div>
+</div></section>
+</main>
 <button type="button" id="pmini" hidden><span></span><b>See odds</b></button>
 <div id="ptip" role="tooltip" hidden></div>
 
@@ -494,14 +573,14 @@ hits.addEventListener('click',e=>{if(e.target.closest('a'))hits.hidden=true});
 document.addEventListener('click',e=>{if(!e.target.closest('.bar'))hits.hidden=true});
 
 /* tabs: the planner's files load the first time it opens */
-const tabs=[tabE,tabP],DEK=[dek.textContent,'Drag skills and Fortunes into a build, then see how likely it is and how far into a run you’d have to get.'];let loaded=false;
+const tabs=[tabE,tabP,tabC],panels=[errata,plan,bugs],NAME=['errata','build planner','code'],HASH=['','#build','#code'],DEK=[dek.textContent,'For the roguelike. Drag skills and Fortunes into a build, then see how likely it is and how far into a run you’d have to get.','Bugs and odd choices in the game’s code, found while checking its skills. Every game has some.'];let loaded=false;
 function tab(i,push){
- tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1});errata.hidden=!!i;plan.hidden=!i;document.body.classList.toggle('plan',!!i);
- document.querySelectorAll('.forE').forEach(e=>e.hidden=!!i);h1b.textContent=i?'build planner':'errata';if(!i)pmini.hidden=true;dek.textContent=DEK[i];document.title='Stolen Realm '+h1b.textContent;
- if(push){history.replaceState(null,'',i?'#build':location.pathname+location.search);scrollTo(0,0)}
- if(i&&!loaded){loaded=true;const add=s=>new Promise((y,n)=>document.body.append(el('script',{src:s,onload:y,onerror:n})));add('planner-data.js').then(()=>add('planner.js')).catch(()=>{pempty.textContent='The planner’s data didn’t load. Reload the page to try again.'})}}
-tabs.forEach((t,i)=>{t.onclick=()=>tab(i,true);t.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){tab(1-i,true);tabs[1-i].focus()}}});
-const route=()=>{const h=location.hash;if(/^#build/.test(h))tab(1);else if(h.length>1){tab(0);document.getElementById(h.slice(1))?.scrollIntoView()}};
+ tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1});panels.forEach((p,j)=>p.hidden=i!==j);document.body.classList.toggle('plan',i===1);document.body.classList.toggle('slim',i>0);
+ document.querySelectorAll('.forE').forEach(e=>e.hidden=i!==0);document.querySelectorAll('.forC').forEach(e=>e.hidden=i!==2);h1b.textContent=NAME[i];if(i!==1)pmini.hidden=true;dek.textContent=DEK[i];document.title='Stolen Realm '+h1b.textContent;
+ if(push){history.replaceState(null,'',HASH[i]||location.pathname+location.search);scrollTo(0,0)}
+ if(i===1&&!loaded){loaded=true;const add=s=>new Promise((y,n)=>document.body.append(el('script',{src:s,onload:y,onerror:n})));add('planner-data.js').then(()=>add('planner.js')).catch(()=>{pempty.textContent='The planner’s data didn’t load. Reload the page to try again.'})}}
+tabs.forEach((t,i)=>{t.onclick=()=>tab(i,true);t.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const n=(i+(e.key==='ArrowRight'?1:2))%3;tab(n,true);tabs[n].focus()}}});
+const route=()=>{const h=location.hash;if(/^#build/.test(h))tab(1);else if(h==='#code')tab(2);else if(h.length>1){const t=document.getElementById(h.slice(1));tab(t&&bugs.contains(t)?2:0);t?.scrollIntoView()}};
 addEventListener('hashchange',route);route();
 </script>
 </body>
