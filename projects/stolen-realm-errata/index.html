@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Stolen Realm errata</title>
-<meta name="description" content="What Stolen Realm's roguelike skills really do: wrong tooltips corrected, summon rules, turn timing and a lookup for all 407 skills. Unofficial, read from the game's files.">
+<meta name="description" content="What Stolen Realm's roguelike skills really do: wrong tooltips corrected, summon rules, turn timing, a lookup for all 407 skills and a build planner with odds. Unofficial, read from the game's files.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/assets/images/icons/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,12 +12,12 @@
 <style>
 :root{color-scheme:light dark;
  --paper:#f1f4f5;--sheet:#fff;--ink:#17212b;--soft:#51606c;--line:#c6cfd5;
- --us:#1c5a9c;--us-fill:#1c5a9c;--us-tint:#d5e3f2;--them:#bf3018;--them-tint:#f8ddd6;
+ --us:#1c5a9c;--us-fill:#1c5a9c;--btn:#1c5a9c;--us-tint:#d5e3f2;--them:#bf3018;--them-tint:#f8ddd6;
  --cover:#15395f;--cover-ink:#fff;--cover-soft:#c5d6e8;
  --head:"Grenze","Iowan Old Style",Georgia,serif;--body:"Fira Sans","Segoe UI",Arial,sans-serif}
 @media(prefers-color-scheme:dark){:root{
  --paper:#121a22;--sheet:#1b2630;--ink:#e6ecf0;--soft:#a3b1bc;--line:#36444f;
- --us:#8abcf0;--us-fill:#4a8fd6;--us-tint:#1f3a56;--them:#ff9179;--them-tint:#4d2820;
+ --us:#8abcf0;--us-fill:#4a8fd6;--btn:#2c6cb0;--us-tint:#1f3a56;--them:#ff9179;--them-tint:#4d2820;
  --cover:#173f69}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -66,11 +66,120 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underli
 #hits li a:hover{text-decoration:underline}
 #hits p{color:var(--soft)}
 
+/* tabs */
+.tabs{display:flex;gap:4px;flex:none}
+.tabs button{font:600 17px var(--body);color:var(--ink);background:none;border:0;padding:10px 14px;border-radius:4px;cursor:pointer;white-space:nowrap;min-height:44px}
+.tabs button:hover{background:var(--us-tint)}
+.tabs button[aria-selected=true]{background:var(--btn);color:#fff}
+[hidden]{display:none!important}
+.plan header .in{grid-template-columns:minmax(0,1fr);gap:0;padding-block:26px 24px;max-width:1500px}
+.plan h1{font-size:clamp(38px,4.4vw,58px);line-height:.95}
+.plan .dek{margin-top:10px;font-size:18px;max-width:70ch}
+.plan .bar .in{max-width:1500px}
+
+/* planner */
+#plan .in{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:32px clamp(24px,3vw,44px);align-items:start;padding-block:24px 64px}
+#plan select,#plan input[type=search]{height:44px;font:400 16px var(--body);color:var(--ink);background:var(--sheet);border:1.5px solid var(--soft);border-radius:4px;padding:0 10px;max-width:100%}
+#plan h2{font:700 30px/1 var(--head)}
+#plan h3{font:600 17px/1.3 var(--body)}
+.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:16px}
+#pview{display:flex}
+#pview button,.acts button,#pbuild .link{font:600 16px var(--body);min-height:44px;padding:0 16px;background:var(--sheet);color:var(--ink);border:1.5px solid var(--soft);cursor:pointer}
+#pview button:first-child{border-radius:4px 0 0 4px}#pview button:last-child{border-radius:0 4px 4px 0;border-left:0}
+#pview button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#pq{flex:1 1 200px}
+#pgrid{display:grid}
+#pgrid.skills{grid-template-columns:118px repeat(5,minmax(0,1fr))}
+#pgrid.forts{grid-template-columns:118px minmax(0,1fr)}
+#pgrid .h{padding:0 0 10px 4px}
+#pgrid .h b{font:700 24px/1 var(--head);display:block}
+#pgrid .h span{color:var(--soft);font-size:14px}
+.tree,.cell{border-top:1px solid var(--line);padding-block:12px}
+.tree{display:flex;align-items:flex-start;gap:9px;font-weight:600;padding-top:21px;cursor:pointer}
+#pgrid.forts .tree{cursor:default}
+.tree input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--us-fill);flex:none}
+.tree.off{color:var(--soft);font-weight:400}
+.cell{display:flex;flex-wrap:wrap;gap:7px 6px;padding-left:4px;align-content:flex-start}
+.sk{padding:0;border:0;background:#14181e;border-radius:5px;cursor:grab;position:relative;touch-action:manipulation;line-height:0;user-select:none;flex:none}
+.sk .ic{display:block;width:var(--s);height:var(--s);border-radius:5px;background:url(icons.webp) calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1)/calc(var(--s)*21) auto}
+.sk.round,.sk.round .ic{border-radius:50%}
+.sk:hover,.sk:focus-visible{outline:3px solid var(--ink);outline-offset:1px;z-index:1;border-radius:5px}
+.sk.round:hover,.sk.round:focus-visible{border-radius:50%}
+#pgrid .sk[aria-pressed=true]{outline:3px solid var(--us);outline-offset:2px}
+#pgrid .sk[aria-pressed=true]::after{content:"";position:absolute;right:-6px;bottom:-6px;width:19px;height:19px;border-radius:50%;background:var(--us-fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19'%3E%3Cpath d='M5 10l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E");box-shadow:0 0 0 2px var(--paper)}
+.sk.dim{opacity:.16;filter:grayscale(1)}
+.keys{color:var(--soft);font-size:15px;margin-top:16px;max-width:76ch}
+.ghost{position:fixed;left:0;top:0;z-index:30;pointer-events:none;line-height:0}
+.ghost .ic{display:block;width:var(--s);height:var(--s);border-radius:5px;box-shadow:0 10px 24px #0008;background:url(icons.webp) calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1)/calc(var(--s)*21) auto}
+.dragging,.dragging *{cursor:grabbing!important}
+
+#pbuild{background:var(--sheet);border:2px solid var(--ink);border-radius:4px;padding:18px 20px 20px;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+.dragging #pbuild{border-color:var(--us);border-style:dashed}
+#pbuild.over{background:var(--us-tint)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#pcount{color:var(--soft);font-size:15px}
+#pskills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#pempty{color:var(--soft);margin-top:12px;min-height:44px}
+#pforts{display:flex;gap:8px;margin-top:8px}
+#pbuild .lab{font-weight:600;font-size:15px;margin-top:16px}
+.slot{width:44px;height:44px;border:1.5px dashed var(--soft);border-radius:5px;display:grid;place-items:center;color:var(--soft);font-size:13px;white-space:nowrap}
+#psay{color:var(--us);font-weight:500;font-size:16px;margin-top:10px}#psay:empty{display:none}
+#pout{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;transition:opacity .15s}
+#pout.busy{opacity:.45}
+.far dt{color:var(--soft);font-size:15px}
+.far .big{font:700 32px/1.1 var(--head)}
+.far .why{color:var(--soft);font-size:15px;margin-top:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.two dd{font:700 24px/1.15 var(--head)}
+.ch{margin-top:18px;border-top:1px solid var(--line);position:relative}
+#ptop{position:absolute;left:0;top:3px;font-size:14px;color:var(--soft)}
+#pchart{display:flex;gap:2px;height:92px;border-bottom:1.5px solid var(--soft)}
+.col{flex:1;display:flex;align-items:flex-end;position:relative;background:linear-gradient(var(--line),var(--line)) 50% 100%/1px 0 no-repeat}
+.col i{display:block;width:100%;background:var(--us-fill);border-radius:4px 4px 0 0;min-height:1px}
+.col:hover{background:var(--us-tint)}
+.ax{display:grid;grid-template-columns:4fr 5fr 5fr 5fr;font-size:14px;color:var(--soft);margin-top:6px}
+.ax span{border-left:1.5px solid var(--line);padding-left:6px}.ax span:first-child{border:0;padding:0}
+#pread{font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}
+.odds{font-size:15px;margin-top:20px}
+.odds th,.odds td{padding:7px 0;vertical-align:middle}
+.odds td{text-align:right;width:44px;white-space:nowrap}
+.odds thead th{border-top:0;color:var(--soft);font-weight:500;text-align:right;padding-block:0 4px}
+.odds thead th:first-child{text-align:left}
+.odds tbody th{font-weight:400;line-height:1.25}
+.odds tbody th .sk{vertical-align:middle;margin-right:9px}
+.odds tbody th span{display:inline-block;vertical-align:middle;max-width:calc(100% - 42px)}
+.odds .run{font-weight:600}
+#pbuild .foot{color:var(--soft);font-size:14px;line-height:1.45;margin-top:14px}
+.set{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.set label{display:grid;gap:4px;font-size:15px;color:var(--soft)}
+#plan .set select{width:100%}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#pterr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#pbuild .rowb{display:flex;gap:10px;margin-top:18px}
+#pbuild .link{border-radius:4px;min-height:40px}
+
+#pmini{display:none;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink);color:var(--paper);border:0;font:500 16px var(--body);padding:0 max(18px,3.4vw);min-height:54px;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;text-align:left}
+#pmini b{font-weight:600;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#ptip{position:fixed;z-index:20;width:330px;max-width:calc(100vw - 20px);background:var(--sheet);color:var(--ink);border:2px solid var(--ink);border-radius:4px;box-shadow:0 16px 40px #0007;padding:15px 18px 17px;font-size:16px;line-height:1.45;pointer-events:none}
+#ptip h3{font:700 25px/1.05 var(--head)}
+#ptip p{margin-top:8px}
+#ptip .sm{color:var(--soft);font-size:15px;margin-top:4px}
+#ptip .note{border-left:3px solid var(--them);padding-left:10px}
+#ptip ul{list-style:none;margin-top:10px;display:grid;gap:6px;font-size:15px}
+#ptip b{font-weight:600}
+#ptip dl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+#ptip dt{color:var(--soft);font-size:14px}
+#ptip dd{font:700 21px/1.1 var(--head)}
+#ptip.sheet{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-width:none;pointer-events:auto;border-width:2px 0 0;border-radius:0;max-height:75vh;overflow:auto;padding-bottom:22px}
+.acts{display:flex;gap:10px;margin-top:16px}
+.acts button{border-radius:4px;flex:1}
+.acts .go{background:var(--btn);color:#fff;border-color:var(--btn)}
+
 /* sections */
 section{padding-block:clamp(48px,6vw,80px);border-top:1px solid var(--line)}
 section:first-of-type{border-top:0}
-main [id]{scroll-margin-top:92px}
-main section[id]{scroll-margin-top:64px}
+#errata [id]{scroll-margin-top:92px}
+#errata section[id]{scroll-margin-top:64px}
 section>.in{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:26px clamp(28px,5vw,72px)}
 .lead h2{font:700 clamp(36px,4vw,46px)/.95 var(--head)}
 .lead p{margin-top:14px;color:var(--soft)}
@@ -112,7 +221,7 @@ figcaption span{color:var(--soft);font-size:15px;margin-top:2px;max-width:24ch;m
 .turns h3+p{color:var(--soft);font-size:16px}
 .lane{margin-top:8px;position:relative;height:42px}
 .lane::before{content:"";position:absolute;inset:0 0 0 25%;--v:linear-gradient(var(--line),var(--line));background:var(--v) 0 0/1px 100% no-repeat,var(--v) 33.33% 0/1px 100% no-repeat,var(--v) 66.67% 0/1px 100% no-repeat}
-.lane i{position:relative;grid-row:1;height:42px;background:var(--us-fill);border-radius:3px;display:flex;align-items:center;padding-inline:12px;color:#fff;font:600 15px var(--body);white-space:nowrap}
+.lane i{position:relative;grid-row:1;height:42px;background:var(--btn);border-radius:3px;display:flex;align-items:center;padding-inline:12px;color:#fff;font:600 15px var(--body);white-space:nowrap}
 .lane b{grid-row:1;grid-column:4;height:42px;display:flex;align-items:center;padding-inline:10px;color:var(--them);font:600 15px/1.2 var(--body)}
 .list{list-style:none;margin-top:14px;display:grid;gap:10px;max-width:66ch}
 .list li{padding-left:22px;position:relative}
@@ -156,7 +265,13 @@ footer p+p{margin-top:10px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){:target{animation:none}}
 
-@media(max-width:1060px){nav{display:none}.find{flex:1}}
+@media(max-width:1240px){nav{display:none}.find{flex:1}}
+@media(max-width:1180px){#plan .in{grid-template-columns:minmax(0,1fr) 380px}#pgrid.skills{grid-template-columns:104px repeat(5,minmax(0,1fr))}}
+@media(max-width:980px){
+ #plan .in{grid-template-columns:minmax(0,1fr)}
+ #pbuild{position:static;max-height:none;scroll-margin-top:84px}
+ #pmini{display:flex}#plan .in{padding-bottom:110px}
+}
 @media(max-width:900px){
  section>.in{grid-template-columns:minmax(0,1fr)}
  .lead p{max-width:60ch}
@@ -164,6 +279,14 @@ footer p+p{margin-top:10px}
  .card{max-width:520px}
 }
 @media(max-width:640px){
+ .bar{top:-56px}.plan .bar{position:static}#errata [id]{scroll-margin-top:84px}
+ .bar .in{flex-wrap:wrap;gap:8px}.tabs{width:100%}.tabs button{flex:1}
+ #pgrid.skills{grid-template-columns:minmax(0,1fr)}#pgrid.skills .h{display:none}
+ #pgrid.skills .cell{border:0;padding:4px 0 4px 62px;position:relative;min-height:52px}
+ #pgrid.skills .cell::before{content:attr(data-t);position:absolute;left:0;top:14px;color:var(--soft);font-size:15px}
+ #pgrid.skills .tree{padding-block:18px 6px}
+ #pgrid.forts{grid-template-columns:minmax(0,1fr)}#pgrid.forts .cell{border:0;padding:0 0 12px}
+ #pbuild{padding-inline:16px}
  .errata li{grid-template-columns:minmax(0,1fr)}
  .who{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:4px}
  .who p{text-align:right;flex:none;max-width:45%}
@@ -179,11 +302,11 @@ footer p+p{margin-top:10px}
 <body>
 <header><div class="in">
  <div>
-  <h1><span>Stolen Realm</span> errata</h1>
-  <p class="dek">What the roguelike’s 407 skills really do, checked against the game’s own files.</p>
-  <p class="meta">Unofficial. Based on build 27153428, December 2026. This comes from reading the code, not from testing in live battles.</p>
+  <h1><span>Stolen Realm</span> <span id="h1b">errata</span></h1>
+  <p class="dek" id="dek">What the roguelike’s 407 skills really do, checked against the game’s own files.</p>
+  <p class="meta forE">Unofficial. Based on build 27153428, December 2026. This comes from reading the code, not from testing in live battles.</p>
  </div>
- <div class="card">
+ <div class="card forE">
   <h2>Unyielding Contender</h2>
   <p>Grants 50% increased Armor, Magic Armor, and Max Health for 2 turns. Grants Enrage. <del>Usable while stunned.</del></p>
   <p class="fix"><ins>Not usable while stunned.</ins></p>
@@ -191,12 +314,13 @@ footer p+p{margin-top:10px}
 </div></header>
 
 <div class="bar"><div class="in">
- <div class="find" role="search"><input id="q" type="search" placeholder="Look up a skill" aria-label="Look up a skill" aria-controls="hits" autocomplete="off" spellcheck="false"></div>
- <nav aria-label="Sections"><a href="#wrong">Wrong text</a><a href="#one-turn">One turn</a><a href="#summons">Summons</a><a href="#rules">Hidden rules</a><a href="#durations">Durations</a></nav>
+ <div class="tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="tabE" aria-controls="errata" aria-selected="true">Errata</button><button type="button" role="tab" id="tabP" aria-controls="plan" aria-selected="false" tabindex="-1">Build planner</button></div>
+ <div class="find forE" role="search"><input id="q" type="search" placeholder="Look up a skill" aria-label="Look up a skill" aria-controls="hits" autocomplete="off" spellcheck="false"></div>
+ <nav class="forE" aria-label="Sections"><a href="#wrong">Wrong text</a><a href="#one-turn">One turn</a><a href="#summons">Summons</a><a href="#rules">Hidden rules</a><a href="#durations">Durations</a></nav>
  <div id="hits" role="region" aria-label="Lookup results" aria-live="polite" hidden></div>
 </div></div>
 
-<main>
+<main id="errata" role="tabpanel" aria-labelledby="tabE">
 <section id="wrong"><div class="in">
  <div class="lead"><h2>Wrong text</h2><p>Where the description and the data disagree, the data wins.</p></div>
  <div>
@@ -305,9 +429,44 @@ footer p+p{margin-top:10px}
 </div></section>
 </main>
 
+<div id="plan" role="tabpanel" aria-labelledby="tabP" hidden><div class="in">
+ <div>
+  <div class="tools"><div id="pview" role="group" aria-label="Show"><button type="button" value="skills" aria-pressed="true">Skills</button><button type="button" value="forts" aria-pressed="false">Fortunes</button></div>
+   <input id="pq" type="search" placeholder="Filter by name or effect" aria-label="Filter by name or effect" autocomplete="off">
+   <select id="pkind" aria-label="Type"><option value="">All types</option><option value="a">Skills you use</option><option value="p">Passives</option></select></div>
+  <div id="pgrid"></div>
+  <p class="keys">Square icons are skills you use and round ones are passive. Percentages in descriptions are shares of your weapon damage before any bonuses. Fortune ranges run from level 1 to 30, and a Fortune stays at the level you found it.</p>
+  <p class="keys">Untick a tree if you don’t own it or you’ve taken it out with the Skill Tree Removal upgrade. Fewer trees means better odds for the rest. Chaos and Bard are DLC.</p>
+ </div>
+ <aside id="pbuild" aria-label="Your build">
+  <div class="top"><h2>Your build</h2><span id="pcount"></span></div>
+  <div id="pskills"></div><p id="pempty">Drag skills here, or click them to add.</p>
+  <p class="lab">Fortunes</p><div id="pforts"></div>
+  <p id="psay" role="status"></p>
+  <div id="pout" hidden>
+   <dl class="far"><dt>Earliest you could have it all</dt><dd class="big" id="pearly"></dd><dd class="why" id="pwhy"></dd></dl>
+   <dl class="far two"><div><dt>Average by the end</dt><dd id="pmean"></dd></div><div><dt>Whole build</dt><dd id="pall"></dd></div></dl>
+   <p class="lab">Average share of the build you’d have</p>
+   <div class="ch"><span id="ptop" aria-hidden="true"></span><div id="pchart" role="img"></div></div>
+   <div class="ax" aria-hidden="true"><span>Area 1</span><span>Area 2</span><span>Area 3</span><span>Area 4</span></div>
+   <p id="pread"></p>
+   <table class="odds"><caption>Chance it’s first offered to you in each area, and over the whole run</caption><thead><tr><th scope="col">In your build</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">Run</th></tr></thead><tbody id="podds"></tbody></table>
+   <p class="foot">Skills are only offered when you level up, once after each battle you win. Fortunes only come from events. Merchants sell gear, so neither ever shows up in a shop.</p>
+  </div>
+  <div class="set">
+   <div class="duo"><label>Class<select id="pclass"></select></label><label>Skill Options upgrade<select id="popts"><option value="4">4 choices</option><option value="5">5 choices (+1)</option><option value="6">6 choices (+2)</option></select></label></div>
+   <div id="pterr"></div>
+  </div>
+  <div class="rowb"><button type="button" class="link" id="plink">Copy link</button><button type="button" class="link" id="pclear">Clear</button></div>
+  <p class="foot">Odds come from 6,000 simulated runs. They assume you win every battle, take a skill from your build whenever one is offered, visit every event you’re offered and get no bonus on dice. Rerolling a skill at a bonfire isn’t counted.</p>
+ </aside>
+</div></div>
+<button type="button" id="pmini" hidden><span></span><b>See odds</b></button>
+<div id="ptip" role="tooltip" hidden></div>
+
 <footer><div class="in">
  <p>Covers every skill the roguelike can offer with all skill trees owned. A game update can change any of this.</p>
- <p>A fan reference, not made or endorsed by the developers of Stolen Realm.</p>
+ <p>A fan reference, not made or endorsed by the developers of Stolen Realm. Skill text and icons belong to Burst2Flame Entertainment.</p>
 </div></footer>
 
 <script>
@@ -333,6 +492,17 @@ q.addEventListener('focus',()=>{if(q.value)show()});
 q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';show()}});
 hits.addEventListener('click',e=>{if(e.target.closest('a'))hits.hidden=true});
 document.addEventListener('click',e=>{if(!e.target.closest('.bar'))hits.hidden=true});
+
+/* tabs: the planner's files load the first time it opens */
+const tabs=[tabE,tabP],DEK=[dek.textContent,'Drag skills and Fortunes into a build, then see how likely it is and how far into a run you’d have to get.'];let loaded=false;
+function tab(i,push){
+ tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1});errata.hidden=!!i;plan.hidden=!i;document.body.classList.toggle('plan',!!i);
+ document.querySelectorAll('.forE').forEach(e=>e.hidden=!!i);h1b.textContent=i?'build planner':'errata';if(!i)pmini.hidden=true;dek.textContent=DEK[i];document.title='Stolen Realm '+h1b.textContent;
+ if(push){history.replaceState(null,'',i?'#build':location.pathname+location.search);scrollTo(0,0)}
+ if(i&&!loaded){loaded=true;const add=s=>new Promise((y,n)=>document.body.append(el('script',{src:s,onload:y,onerror:n})));add('planner-data.js').then(()=>add('planner.js')).catch(()=>{pempty.textContent='The planner’s data didn’t load. Reload the page to try again.'})}}
+tabs.forEach((t,i)=>{t.onclick=()=>tab(i,true);t.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){tab(1-i,true);tabs[1-i].focus()}}});
+const route=()=>{const h=location.hash;if(/^#build/.test(h))tab(1);else if(h.length>1){tab(0);document.getElementById(h.slice(1))?.scrollIntoView()}};
+addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>
