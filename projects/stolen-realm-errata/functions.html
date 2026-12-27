@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stolen Realm functions</title>
+<meta name="description" content="The real formulas, triggers and conditions behind all 407 Stolen Realm roguelike skills, with the engine code that reads them. Unofficial.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/assets/images/icons/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Grenze:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --paper:#f1f4f5;--sheet:#fff;--ink:#17212b;--soft:#51606c;--line:#c6cfd5;
+ --us:#1c5a9c;--us-fill:#1c5a9c;--btn:#1c5a9c;--us-tint:#d5e3f2;--them:#bf3018;--them-tint:#f8ddd6;
+ --cover:#15395f;--cover-ink:#fff;--cover-soft:#c5d6e8;
+ --head:"Grenze","Iowan Old Style",Georgia,serif;--body:"Fira Sans","Segoe UI",Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{
+ --paper:#121a22;--sheet:#1b2630;--ink:#e6ecf0;--soft:#a3b1bc;--line:#36444f;
+ --us:#8abcf0;--us-fill:#4a8fd6;--btn:#2c6cb0;--us-tint:#1f3a56;--them:#ff9179;--them-tint:#4d2820;
+ --cover:#173f69}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3,p,dl,dd,figure,ol,ul{margin:0;padding:0}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+strong{font-weight:600}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(18px,3.4vw)}
+:focus-visible{outline:3px solid var(--us);outline-offset:3px;border-radius:2px}
+del{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--them) 80%,transparent);text-decoration-thickness:1.5px;color:var(--soft)}
+ins{text-decoration:none;color:var(--us);font-weight:600}
+
+header{background:var(--cover);color:var(--cover-ink)}
+header .in{padding-block:26px 24px}
+header a{font-weight:500;text-underline-offset:4px}
+h1{font:700 clamp(38px,4.4vw,58px)/.95 var(--head);margin-top:10px}
+.dek{margin-top:10px;font-size:18px;max-width:70ch}
+.meta{margin-top:10px;color:var(--cover-soft);font-size:15px;max-width:76ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-block:12px}
+.bar input,.bar select{height:46px;font:400 17px var(--body);color:var(--ink);background:var(--sheet);border:2px solid var(--ink);border-radius:4px;padding:0 12px}
+.bar input{flex:1 1 240px;max-width:460px}.bar input::placeholder{color:var(--soft);opacity:1}
+#n{color:var(--soft);font-size:15px}
+main{padding-block:30px 70px}
+h2{font:700 34px/1 var(--head);margin:38px 0 10px;scroll-margin-top:84px}#how h2{margin-top:0}
+.how{max-width:74ch}.how p+p{margin-top:10px}.how code{font:.9em ui-monospace,Consolas,Menlo,monospace}
+details.sk{border-top:1px solid var(--line);scroll-margin-top:76px}
+.sk>summary{display:grid;grid-template-columns:34px minmax(0,230px) minmax(0,1fr);gap:4px 14px;align-items:center;padding:11px 0;cursor:pointer;list-style:none}
+.sk>summary::-webkit-details-marker{display:none}
+.sk>summary:hover b{text-decoration:underline;text-underline-offset:4px}
+.ic{width:34px;height:34px;border-radius:5px;background:url(icons.webp) calc(var(--x)*-34px) calc(var(--y)*-34px)/calc(34px*21) auto}
+.sk b{font-weight:600}.sk b small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.sk>summary p{color:var(--soft);font-size:16px}
+.body{padding:4px 0 26px 48px}
+.f{font:14.5px/1.6 ui-monospace,Consolas,Menlo,monospace;background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:12px 16px;overflow-x:auto}
+.f div{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:2ch;text-indent:-2ch}
+.f .n,.f .c{color:var(--soft);font-family:var(--body);font-size:15px}
+.f .h{font-weight:700;margin-top:8px}.f>.h:first-child{margin-top:0}
+.f q{quotes:none;color:var(--us)}
+.f .g{border-left:2px solid var(--line);margin:4px 0 8px 3px;padding-left:14px;text-indent:0;white-space:normal}
+.f .g>strong{font-family:var(--body);font-size:15px;display:block;text-indent:0}
+.f .g>strong span{font-weight:400;color:var(--soft)}
+.body h4{font:600 16px/1.3 var(--body);margin:18px 0 6px}
+.body h4 small{font-weight:400;color:var(--soft);font-size:14px}
+pre{margin:0;background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:12px 16px;overflow-x:auto;font:14px/1.55 ui-monospace,Consolas,Menlo,monospace}
+pre i{font-style:normal;color:var(--soft)}
+#shared h3{font:600 18px/1.3 var(--body);margin:26px 0 6px;scroll-margin-top:84px}#shared h3 small{font-weight:400;color:var(--soft);font-size:15px}
+footer{border-top:1px solid var(--line);padding-block:28px 50px;color:var(--soft);font-size:16px}
+@media(max-width:640px){
+ .sk>summary{grid-template-columns:34px minmax(0,1fr)}.sk>summary p{grid-column:2}
+ .body{padding-left:0}.f,pre{padding-inline:12px}.bar{position:static}h2,details.sk,#shared h3{scroll-margin-top:12px}
+}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="./">Back to the errata</a><h1>Stolen Realm functions</h1>
+<p class="dek">The real formulas, triggers and conditions behind the roguelike’s 407 skills.</p>
+<p class="meta">Unofficial. From build 27153428, December 2026. Formulas and conditions are copied from the game’s data files. Engine code is decompiled, trimmed and has its variables renamed, so it isn’t word for word what the developers wrote.</p></div></header>
+<div class="bar"><div class="in"><input id="q" type="search" placeholder="Search names, text or code" aria-label="Search names, text or code" autocomplete="off" spellcheck="false"><select id="t" aria-label="Skill tree"><option value="">All trees</option></select><span id="n" role="status"></span></div></div>
+<main class="in">
+<section class="how" id="how"><h2>How to read these</h2>
+<p><code>Source</code> is whoever uses the skill and <code>Target</code> is whoever it lands on. <code>TargetStored["FireDamage"] = …</code> sets the damage before bonuses. On a passive, <code>Source["DamageMod"] += 30</code> means it adds 30 to that stat.</p>
+<p>Lines in the plain font are settings I’ve put into words. Everything else is the game’s own expression. Where a skill relies on engine code, that code is shown under it. The code every hit goes through is in <a href="#shared">shared code</a>.</p></section>
+<div id="list"></div>
+<section id="shared"><h2>Shared code</h2></section>
+</main>
+<footer><div class="in"><p>A fan reference, not made or endorsed by the developers of Stolen Realm. The game’s code, text and icons belong to Burst2Flame Entertainment.</p></div></footer>
+<script src="functions-data.js"></script>
+<script>
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const slug=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const norm=s=>s.toLowerCase().replace(/’/g,"'");
+/* strings in blue */
+function mark(d,s){let i=0;for(const m of s.matchAll(/"(?:\\.|[^"\\])*"/g)){d.append(s.slice(i,m.index),el('q','',m[0]));i=m.index+m[0].length}d.append(s.slice(i));return d}
+function lines(box,ls,path,paid){for(const l of ls){
+  if(l[0]==='c'){if(paid)box.append(el('div','c',l[1]));continue}
+  if(l[0]!=='r'){box.append(l[0]==='e'?mark(el('div','e'),l[1]):el('div',l[0],l[1]));continue}
+  const[,lab,id,k]=l,[name,sub]=FX.refs[id],g=el('div','g'),h=el('strong');h.append(el('span','',lab+' '),name+(k>1?' × '+k:''));g.append(h);
+  if(path.includes(id))g.append(el('div','n','the same effect as above'));else lines(g,sub,[...path,id],lab==='casts'||lab==='uses');box.append(g)}return box}
+function pre(c){const p=el('pre');for(const line of c.split('\n')){const k=line.indexOf('//');if(k<0)p.append(line+'\n');else p.append(line.slice(0,k),el('i','',line.slice(k)),'\n')}return p}
+const CODE=Object.fromEntries(FX.code.map(c=>[c[0],c]));
+const text=(ls,seen)=>ls.map(l=>l[0]!=='r'?l[1]:l[1]+' '+(seen.has(l[2])?'':(seen.add(l[2]),FX.refs[l[2]][0]+' '+text(FX.refs[l[2]][1],seen)))).join(' ');
+const used={},items=[];let last=-1;
+FX.skills.forEach(([name,tree,tier,icon,desc,ls,code,need],i)=>{
+  if(tree!==last){const h=el('h2','',FX.trees[tree]);h.id='tree-'+slug(FX.trees[tree]);list.append(h);last=tree;items.push({h,tree,n:0});t.append(new Option(FX.trees[tree],tree))}
+  let id=slug(name);if(used[id])id+='-'+(++used[id]);else used[id]=1;
+  const d=el('details','sk');d.id=id;const s=el('summary'),ic=el('span','ic');ic.style.cssText=`--x:${icon%21};--y:${Math.floor(icon/21)}`;ic.setAttribute('aria-hidden','true');
+  const b=el('b','',name);b.append(el('small','','Tier '+tier));s.append(ic,b,el('p','',desc));d.append(s);list.append(d);
+  d.addEventListener('toggle',()=>{if(!d.open||d.children.length>1)return;const o=el('div','body');
+    if(need)o.append(el('p','','Needs '+need+' first.'));o.append(lines(el('div','f'),ls,[],false));
+    for(const c of code){const[,ti,wh,src]=CODE[c],h=el('h4','',ti+' ');h.append(el('small','',wh));o.append(h,pre(src))}d.append(o)});
+  items.push({d,tree,k:norm(name),x:norm(name+' '+desc+' '+text(ls,new Set())+' '+code.map(c=>CODE[c][1]+' '+CODE[c][3]).join(' '))})});
+for(const[id,ti,wh,src]of FX.code){const h=el('h3','',ti+' ');h.id='code-'+id;h.append(el('small','',wh));shared.append(h,pre(src))}
+function filter(){const s=norm(q.value.trim()),tr=t.value;let n=0,h=null,c=0;const end=()=>{if(h)h.h.hidden=!c};
+  for(const it of items){if(it.h){end();h=it;c=0;continue}const ok=(tr===''||it.tree==tr)&&(!s||it.x.includes(s));it.d.hidden=!ok;if(ok){n++;c++}}end();
+  document.getElementById('n').textContent=n+(n===1?' skill':' skills');how.hidden=!!(s||tr);shared.hidden=!!(s||tr)}
+q.addEventListener('input',filter);t.addEventListener('change',filter);filter();
+function go(){const e=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!e)return;if(e.hidden||e.closest('[hidden]')){q.value='';t.value='';filter()}if(e.matches('details'))e.open=true;e.scrollIntoView()}
+addEventListener('hashchange',go);go();
+/* late fonts move the page, so aim again until it settles or the reader takes over */
+if(location.hash){let stop=false;for(const e of['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>stop=true,{once:true,passive:true});const aim=()=>{const e=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!stop&&e&&!e.closest('[hidden]'))e.scrollIntoView({behavior:'instant'})};document.fonts.addEventListener('loadingdone',aim);addEventListener('load',aim);for(const t of[150,600,1500])setTimeout(aim,t)}
+</script>
+</body>
+</html>
