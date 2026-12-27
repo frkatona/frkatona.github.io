@@ -35,14 +35,14 @@ const sv=(p,t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e
 const ht=(p,t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;p.append(e);return e};
 
 function chart(box){
- const c=C[box.dataset.chart],{min,max}=c.x,H=270,T=12,B=30;let W=0,cur=c.at,L,R,sx,sy,cross,dots,on=false;
+ const c=C[box.dataset.chart],{min,max}=c.x,T=12,B=30;let H=270,W=0,cur=c.at,L,R,sx,sy,cross,dots,on=false;
  box.tabIndex=0;box.setAttribute('role','slider');box.setAttribute('aria-valuemin',min);box.setAttribute('aria-valuemax',max);
  if(c.legend){const l=ht(box,'div','lg');for(const s of c.s){const k=ht(l,'span');ht(k,'i',s[2]);k.append(s[1])}}
- const svg=sv(box,'svg',{height:H,'aria-hidden':'true'}),tip=ht(box,'div','tip');tip.hidden=true;
+ const svg=sv(box,'svg',{'aria-hidden':'true'}),tip=ht(box,'div','tip');tip.hidden=true;
  const head=ht(tip,'b','',''),rows=c.s.map(s=>{const r=ht(tip,'div');ht(r,'i',s[2]);const v=ht(r,'strong');ht(r,'span','',s[1]);return v});
  const say=()=>box.setAttribute('aria-valuetext',c.head(cur)+'. '+c.s.map((s,i)=>s[1]+' '+c.f(s[3](cur),cur,i)).join(', '));
  function draw(){
-  W=svg.clientWidth;if(!W)return;svg.textContent='';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  W=svg.clientWidth;if(!W)return;H=W>560?360:270;svg.style.height=H+'px';svg.textContent='';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   L=box.dataset.chart==='pools'?48:46;R=c.legend?14:72;const[y0,y1,dy]=c.y;
   sx=v=>L+(v-min)/(max-min)*(W-L-R);sy=v=>H-B-(v-y0)/(y1-y0)*(H-B-T);
   for(let y=y0;y<=y1;y+=dy){sv(svg,'line',{x1:L,x2:W-R,y1:sy(y),y2:sy(y),class:y===y0?'base':'grid'});sv(svg,'text',{x:L-8,y:sy(y)+4.5,'text-anchor':'end'},c.yf(y))}
