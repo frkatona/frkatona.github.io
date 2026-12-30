@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guide to Video Game Genres</title>
+<meta name="description" content="A zoomable family tree of 165 video game genres from 1951 to 2026, each with a short write-up and a tiny pixel-art demo. 44 of the demos can be played.">
+<meta name="claude:search" content="An interactive, opinionated family tree of 165 video game genres from 1951 to 2026, in the manner of Ishkur's Guide to Electronic Music. Zoom and drag a striped timeline map, pick a genre to read a short write-up, see key games and what it descended from, and watch a tiny pixel-art demo of it. More than forty of the demos can be played.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Dela+Gothic+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><a href="#" id="home">Guide to Video Game Genres</a></h1>
+  <div class="find">
+    <input id="search" type="search" placeholder="Find a genre or game" aria-label="Find a genre or game" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="results">
+    <ul id="results" role="listbox" hidden></ul>
+  </div>
+  <nav>
+    <button id="view" type="button">All genres</button>
+    <button id="random" type="button">Random</button>
+  </nav>
+</header>
+<main>
+  <section id="mapwrap" aria-label="Genre map">
+    <canvas id="map" tabindex="0" role="application" aria-label="Timeline map of genres. Arrow keys move between genres, plus and minus zoom. The All genres button gives the same content as a list."></canvas>
+    <div class="zoom">
+      <button id="zin" type="button" aria-label="Zoom in">+</button>
+      <button id="zout" type="button" aria-label="Zoom out">−</button>
+      <button id="fit" type="button">Fit</button>
+      <label class="size">Text size<input id="size" type="range" min="70" max="250" step="5" value="100"></label>
+    </div>
+    <p class="mark"><strong>Vibecoded with Claude</strong><br>“make an <a href="https://music.ishkur.com/" target="_blank" rel="noopener">Ishkur's Guide to Electronic Music</a>, but for video game genres”</p>
+  </section>
+  <section id="wall" aria-label="All genres" hidden></section>
+  <aside id="panel" aria-live="polite">
+    <div class="screen">
+      <canvas id="demo" width="160" height="120" aria-hidden="true"></canvas>
+    </div>
+    <div class="bar"><button id="play" type="button">Play</button><button id="sound" type="button" aria-pressed="false">Sound off</button><button id="close" type="button">Close</button></div>
+    <p id="hint"></p>
+    <div id="pad" hidden>
+      <div class="dirs"><button type="button" data-k="ArrowLeft" aria-label="Left">◀</button><button type="button" data-k="ArrowUp" aria-label="Up">▲</button><button type="button" data-k="ArrowDown" aria-label="Down">▼</button><button type="button" data-k="ArrowRight" aria-label="Right">▶</button></div>
+      <button type="button" data-k=" " class="fire">Space</button>
+    </div>
+    <div id="body"></div>
+  </aside>
+</main>
+<script src="data-1.js"></script>
+<script src="data-2.js"></script>
+<script src="sources.js"></script>
+<script src="lib.js"></script>
+<script src="demos-1.js"></script>
+<script src="demos-2.js"></script>
+<script src="demos-3.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
