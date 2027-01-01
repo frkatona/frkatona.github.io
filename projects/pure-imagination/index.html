@@ -492,14 +492,14 @@ function menu(i){
  let e=document.createElement('div'),title=pretty(c,s.bar,false),a=document.createElement('button'),p=document.createElement('button'),small=document.createElement('small');
  e.className='entry'+(same(c,s.c)?' selected':'');a.className='choose';a.textContent=title+'  ·  '+pretty(c,s.bar,true);small.textContent=reason;a.append(small);
  p.className='square';p.innerHTML=icon('vol');p.setAttribute('aria-label','Audition '+title);p.onclick=()=>preview(c);
- a.onclick=()=>{s.c=c;closeMenu();updateChoices();s.btn.focus({preventScroll:true});if(playing)restart();else preview(c)};
+ a.onclick=()=>{s.c=c;closeMenu();updateChoices(s);s.btn.focus({preventScroll:true});if(playing)restart();else preview(c)};
  e.append(a,p);m.append(e)
  }
  item(s.orig,'Original chord');if(!same(s.orig,s.c))item(s.c,'Current selection');cap('Three alternatives');for(let a of alternatives(i))item(a.c,a.reason);
  m.hidden=false;let r=s.btn.getBoundingClientRect();m.style.left=clamp(r.left+r.width/2-m.offsetWidth/2,6,innerWidth-m.offsetWidth-6)+'px';m.style.top=clamp(r.bottom+m.offsetHeight+12<innerHeight?r.bottom+6:r.top-m.offsetHeight-6,6,innerHeight-m.offsetHeight-6)+'px'
 }
-function refresh(){
- for(let s of slots){let e=s.btn;e.textContent=pretty(s.c,s.bar);e.insertAdjacentHTML('beforeend',icon('down'));e.classList.toggle('edited',!same(s.orig,s.c));e.setAttribute('aria-label','Bar '+(score.bars.indexOf(s.bar)+1)+', '+pretty(s.c,s.bar)+', choose chord');e.title=pretty(s.c,s.bar,false)+' · '+pretty(s.c,s.bar,true);e.style.fontSize='';if(e.offsetWidth>s.width-3)e.style.fontSize='13px';e.style.paddingInline='';if(e.offsetWidth>s.width-3)e.style.paddingInline='4px'}
+function refresh(changed){
+ for(let s of changed?[changed]:slots){let e=s.btn;e.textContent=pretty(s.c,s.bar);e.insertAdjacentHTML('beforeend',icon('down'));e.classList.toggle('edited',!same(s.orig,s.c));e.setAttribute('aria-label','Bar '+(score.bars.indexOf(s.bar)+1)+', '+pretty(s.c,s.bar)+', choose chord');e.title=pretty(s.c,s.bar,false)+' · '+pretty(s.c,s.bar,true);e.style.fontSize='';if(e.offsetWidth>s.width-3)e.style.fontSize='13px';e.style.paddingInline='';if(e.offsetWidth>s.width-3)e.style.paddingInline='4px'}
  $('reset').disabled=slots.every(s=>same(s.c,s.orig))
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,.chord,#color'))closeMenu()});
@@ -631,8 +631,16 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){clearPreview();if(g)g.blur()}
  if(g&&(e.key==='Enter'||e.code==='Space')){e.preventDefault();pinPreview(g)}
 });
-function updateChoices(){
- if($('intervals').checked)render();else refresh()
+// Leave the staff and its focused chord button mounted during edits.
+let intervalLayers=[];
+let holdFollowRow=null;
+function updateChoices(changed){
+ if(playing)holdFollowRow=activeRow;
+ clearPreview();
+ refresh(changed);
+ for(const {group,args} of intervalLayers){
+   if(!changed||args[0].harmony.includes(changed))group.innerHTML=intervalMarkup(...args)
+ }
 }
 $('intervals').onchange=()=>{
  const anchor=visibleMeasure();$('intervalKey').hidden=!$('intervals').checked;
@@ -641,7 +649,7 @@ $('intervals').onchange=()=>{
 
 function render(){
  clearPreview();closeMenu();let el=$('music');el.replaceChildren();let width=el.clientWidth-parseFloat(getComputedStyle(el).paddingLeft)*2,unit=width<600?.82:width<900?.88:1,W=width/unit;
- systems=[];let bars=score.bars,start=0;
+ systems=[];intervalLayers=[];let bars=score.bars,start=0;
  while(start<bars.length){
  let b=bars[start],head=56+13*Math.abs(b.f)+(start===0||bars[start-1].num!==b.num||bars[start-1].den!==b.den?34:0);
  let group=[],needs=[],limit=width>=830?4:width>=610?3:width>=310?2:1;
@@ -670,7 +678,7 @@ function render(){
  let x=head,h=label(11,y-18,start+1,13,'font-family="Segoe UI,sans-serif" fill="#858095"')+staffHead(b,0,y,head>65+13*Math.abs(b.f));
  for(let j=0;j<5;j++)h+=line(0,y+j*12,W,y+j*12,.95);
  if(score.song){h+=label(24,y+81,8,14,'font-weight="bold"');H+=34}
- let indexes=[];
+ let indexes=[],intervalArgs=[];
  group.forEach((m,j)=>{
  let len=(W-head)*needs[j]/sum;let X=x+len;
  let sig={};for(let a=0;a<Math.abs(m.f);a++)sig[(m.f>0?'FCGDAEB':'BEADGCF')[a]]=Math.sign(m.f);
@@ -690,13 +698,22 @@ function render(){
  if(acc)nx+=5;
  }
  nx=clamp(nx,x+(acc?25:14),X-15);h+=glyph(n,nx,y,acc);
- if(showIntervals)h+=intervalMarkup(n,nx,18,score.song?len*m.weights[m.notes.indexOf(n)]/m.weight:len*n.d/m.d,y,barAcc);
+ if(showIntervals&&n.m!=null&&n.harmony.length){
+   // Save the accidental state at this note, before later notes change it.
+   const args=[n,nx,18,score.song?len*m.weights[m.notes.indexOf(n)]/m.weight:len*n.d/m.d,y,{...barAcc}];
+   intervalArgs.push(args);
+   h+='<g class="intervalLayer">'+intervalMarkup(...args)+'</g>'
+ }
  if(score.song&&n.lyric)h+=label(nx,H-11,n.lyric,16,'font-family="Georgia,serif" fill="#433c54"')
  }
  h+=line(X-1,y,X-1,y+48,m===bars.at(-1)?4:1.25);if(m===bars.at(-1))h+=line(X-8,y,X-8,y+48);x=X
  });
  div.insertAdjacentHTML('beforeend','<svg class="staff" aria-label="Measures '+(start+1)+' through '+(start+group.length)+'" viewBox="0 0 '+W+' '+H+'" font-family="Georgia,serif" fill="currentColor" style="color:#211e30">'+h+'<rect class="playline" width="3" y="'+(y-14)+'" height="77" rx="1.5" fill="#8862de" visibility="hidden"/></svg>');
- let svg=div.lastChild;svg.onclick=e=>{const g=e.target.closest('.degreeTarget');if(g){e.preventDefault();pinPreview(g);return}let px=(e.clientX-svg.getBoundingClientRect().left)/svg.clientWidth*W,{m,x,X}=indexes.find(a=>a.X>=px)||indexes.at(-1);seek(m.t+Math.floor(clamp((px-x)/(X-x),0,.999)*m.d*2)/2)};
+ let svg=div.lastChild;
+ if(intervalArgs.length)svg.querySelectorAll('.intervalLayer').forEach((group,i)=>{
+   intervalLayers.push({group,args:intervalArgs[i]})
+ });
+ svg.onclick=e=>{const g=e.target.closest('.degreeTarget');if(g){e.preventDefault();pinPreview(g);return}let px=(e.clientX-svg.getBoundingClientRect().left)/svg.clientWidth*W,{m,x,X}=indexes.find(a=>a.X>=px)||indexes.at(-1);seek(m.t+Math.floor(clamp((px-x)/(X-x),0,.999)*m.d*2)/2)};
  systems.push({div,indexes,marker:svg.lastChild});start+=group.length
  }
  refresh();update()
@@ -751,10 +768,11 @@ function update(){
  let name=playing?'Pause':'Play';if($('play').getAttribute('aria-label')!==name){$('play').setAttribute('aria-label',name);$('play').innerHTML=icon(name.toLowerCase());$('play').title=name+' (Space)'}
  let btn=slots.find(s=>s.t<=t&&t<s.t+s.d)?.btn;if(activeBtn!==btn){activeBtn?.classList.remove('active');activeBtn=btn}btn?.classList.toggle('active',playing||t>0);
  let row=systems.find(a=>a.indexes.some(({m})=>t>=m.t&&t<m.t+m.d));
+ if(activeRow!==row||!playing)holdFollowRow=null;
  if(activeRow!==row){activeRow?.marker.setAttribute('visibility','hidden');activeRow=row}
  if(!row)return;
  let {x,X,m}=row.indexes.find(({m})=>t>=m.t&&t<m.t+m.d);row.marker.setAttribute('x',x+(X-x)*(t-m.t)/m.d);row.marker.setAttribute('visibility',playing||t>0?'visible':'hidden');
- if(playing&&focusSlot<0){let r=row.div.getBoundingClientRect();if(r.top<$('controls').getBoundingClientRect().bottom-4||r.bottom>innerHeight+5&&r.top>$('controls').getBoundingClientRect().bottom+26)row.div.scrollIntoView({block:'start'})}
+ if(playing&&focusSlot<0&&row!==holdFollowRow){let r=row.div.getBoundingClientRect();if(r.top<$('controls').getBoundingClientRect().bottom-4||r.bottom>innerHeight+5&&r.top>$('controls').getBoundingClientRect().bottom+26)row.div.scrollIntoView({block:'start'})}
 }
 $('play').onclick=()=>playing?stop(true):start();$('back').onclick=()=>{seek(0);window.scrollTo({top:0,behavior:'smooth'})};
 $('loop').onclick=()=>{$('loop').setAttribute('aria-pressed',$('loop').getAttribute('aria-pressed')!=='true')};
