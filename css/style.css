@@ -85,13 +85,13 @@ nav ul li a:hover {
   color: white;
 }
 
-.sidebar:hover,
-.sidebar:focus-within {
+.sidebar.is-open,
+.sidebar:focus-within:not(.is-dismissed) {
   left: 0;
 }
 
-.sidebar:hover .sidebar-tab span,
-.sidebar:focus-within .sidebar-tab span {
+.sidebar.is-open .sidebar-tab span,
+.sidebar:focus-within:not(.is-dismissed) .sidebar-tab span {
   transform: rotate(180deg);
 }
 
@@ -108,6 +108,46 @@ nav ul li a:hover {
 
 .sidebar button:hover {
   background-color: #555;
+}
+
+/* A stable tap target even when the portrait spins edge-on. */
+.sidebar .sidebar-tab {
+  padding: 0;
+  background: #333;
+  border-radius: 0 5px 5px 0;
+  font-size: 20px;
+  touch-action: manipulation;
+}
+
+.sidebar .portrait {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.portrait img {
+  display: block;
+  pointer-events: none;
+}
+
+.sidebar button:focus-visible {
+  outline: 3px solid #80dbff;
+  outline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .sidebar .sidebar-tab {
+    width: 46px;
+    height: 48px;
+    right: -43px;
+  }
 }
 
 .bio {

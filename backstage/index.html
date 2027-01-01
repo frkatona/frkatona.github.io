@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Backstage · Anthony Katona</title>
+  <link rel="icon" href="/assets/images/icons/favicon.ico">
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;--ink:#eef3ff;--muted:#aab5ce;--rule:#323b52;--accent:#84e3db}
+    body{margin:0;background:#141927;color:var(--ink);font:16px/1.45 "Fira Sans","Segoe UI",system-ui,sans-serif}
+    .wrap{width:min(1200px,91%);margin:auto;padding-bottom:64px}
+    header,.title,.search,h2,summary,.item{display:flex;align-items:center}
+    header,.title{justify-content:space-between;gap:18px}
+    header{padding:22px 0;border-bottom:1px solid var(--rule);font-size:14px}
+    header a{display:flex;align-items:center;gap:10px;font-weight:600}
+    header img{border-radius:50%}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    header a:hover,summary:hover{color:var(--accent)}
+    header span,#empty{color:var(--muted)}
+    .title{margin:36px 0 28px}
+    h1{font-size:clamp(2.6rem,6vw,4.3rem);letter-spacing:-.055em;line-height:1.08;margin:0;font-weight:680}
+    h1 span{color:var(--accent)}
+    .search{position:relative;width:min(40%,385px)}
+    .search svg{position:absolute;left:16px;color:var(--muted)}
+    input{color:inherit;background:#1d2437;border:1px solid #414d69;padding:13px 14px 13px 48px;border-radius:12px;font:inherit;width:100%}
+    input::placeholder{color:#abb7ce}
+    h2,summary{margin:0 0 14px;font-size:1.13rem;font-weight:600;gap:10px}
+    small{font-size:.84rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+    section{margin-bottom:34px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px 26px}
+    .item{font-size:1rem;line-height:1.4;border-bottom:1px solid var(--rule);min-height:52px;padding:12px 7px;gap:10px}
+    .item:before{content:"";flex:0 0 5px;height:5px;background:var(--accent);border-radius:50%;opacity:.66}
+    .item:hover{color:var(--accent);background:#1b2336}
+    .featured .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+    .tile{padding:0;display:block;border:1px solid #364059;border-radius:13px;background:#20273a;overflow:hidden;font-weight:600}
+    .tile:before{display:none}
+    .tile:hover{border-color:var(--accent)}
+    .tile img,.tile svg{display:block;width:100%;height:auto;aspect-ratio:1.58;object-fit:cover}
+    .tile span{display:block;padding:14px}
+    details{border-top:1px solid var(--rule)}
+    details[open]{padding-bottom:25px}
+    summary{cursor:pointer;list-style:none;padding:17px 0;margin:0}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";margin-left:auto;color:var(--accent);font-size:1.4rem}
+    details[open] summary:after{content:"−"}
+    [hidden]{display:none!important}
+    @media(max-width:940px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured .grid{grid-template-columns:repeat(6,minmax(0,1fr))}.tile{grid-column:span 2}.tile:nth-child(-n+2){grid-column:span 3}.tile svg,.tile img{aspect-ratio:2.1}}
+    @media(max-width:640px){.title{align-items:stretch;flex-direction:column;margin:26px 0}.search{width:100%}.grid{grid-template-columns:1fr}.featured .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile,.tile:nth-child(2){grid-column:span 1}.tile:first-child{grid-column:1/-1}.tile:first-child svg{aspect-ratio:2.5}.tile img{aspect-ratio:1.7}.tile span{padding:12px}.item{font-size:1rem}.wrap{width:92%}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="/"><img src="/assets/images/index/profile/thumbnail-face.webp" alt="" width="34" height="34">Anthony’s WIP</a>
+      <span id="count" aria-live="polite">80 links</span>
+    </header>
+    <main>
+    <div class="title">
+      <h1>Backstage<span>.</span></h1>
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input type="search" id="filter" autocomplete="off" aria-label="Search the index" placeholder="Search projects and studies">
+      </label>
+    </div>
+    <section class="group featured">
+      <h2>Featured <small>5</small></h2>
+      <div class="grid">
+        <a class="item tile" href="/projects/pure-imagination/" data-tags="music melody lyrics jazz chord substitutions transpose"><svg viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#242044"/><stop offset="1" stop-color="#b57da4"/></linearGradient></defs>
+<rect width="360" height="160" fill="url(#dusk)"/>
+<circle cx="248" cy="68" r="51" fill="#ebe6ff" opacity=".12"/><circle cx="248" cy="68" r="35" fill="#fff4df"/>
+<path fill="#685d9f" d="M0 105L49 61 116 103 191 69 242 99 310 62 360 92V160H0Z"/>
+<path fill="#413966" d="M0 115L50 93 104 121 147 105 221 129 308 83 360 102V160H0Z"/>
+<path fill="#252447" d="M0 125L39 112 178 144 235 137 360 105V160H0Z"/>
+<path stroke="#fcf5ff" stroke-linecap="round" stroke-width="8" d="M58 73v16m16-40v59m16-74v58m16-46v34m16-26v11"/>
+<circle cx="14" cy="14" r="1.25" fill="#faf1ff"/><circle cx="157" cy="45" r="0.8" fill="#faf1ff"/><circle cx="300" cy="3" r="0.8" fill="#faf1ff"/><circle cx="87" cy="34" r="1.25" fill="#faf1ff"/><circle cx="230" cy="65" r="0.8" fill="#faf1ff"/><circle cx="17" cy="23" r="0.8" fill="#faf1ff"/><circle cx="160" cy="54" r="1.25" fill="#faf1ff"/><circle cx="303" cy="12" r="0.8" fill="#faf1ff"/><circle cx="90" cy="43" r="0.8" fill="#faf1ff"/><circle cx="233" cy="1" r="1.25" fill="#faf1ff"/><circle cx="20" cy="32" r="0.8" fill="#faf1ff"/><circle cx="163" cy="63" r="0.8" fill="#faf1ff"/><circle cx="306" cy="21" r="1.25" fill="#faf1ff"/><circle cx="93" cy="52" r="0.8" fill="#faf1ff"/><circle cx="236" cy="10" r="0.8" fill="#faf1ff"/><circle cx="23" cy="41" r="1.25" fill="#faf1ff"/><circle cx="166" cy="72" r="0.8" fill="#faf1ff"/><circle cx="309" cy="30" r="0.8" fill="#faf1ff"/><circle cx="96" cy="61" r="1.25" fill="#faf1ff"/><circle cx="239" cy="19" r="0.8" fill="#faf1ff"/><circle cx="26" cy="50" r="0.8" fill="#faf1ff"/><circle cx="169" cy="8" r="1.25" fill="#faf1ff"/><circle cx="312" cy="39" r="0.8" fill="#faf1ff"/><circle cx="99" cy="70" r="0.8" fill="#faf1ff"/></svg><span>Pure Imagination</span></a>
+        <a class="item tile" href="/projects/greeble-texture-generator/" data-tags="procedural art graphics"><img src="/assets/images/index/cards/greeble-texture.webp" alt="" width="300" height="160" decoding="async"><span>Greeble Texture Generator</span></a>
+        <a class="item tile" href="/projects/video-game-genres/" data-tags="history timeline games"><img src="/assets/images/index/cards/video-game-genres.webp" alt="" width="300" height="160" decoding="async"><span>Guide to Video Game Genres</span></a>
+        <a class="item tile" href="/Product-Manager-Report/" data-tags="project manager pre-k flashcards CEO report"><img src="/assets/images/index/cards/product-manager-report.webp" alt="" width="300" height="160" decoding="async"><span>Product Manager Report</span></a>
+        <a class="item tile" href="/projects/SophiaCircle/wheel.html" data-tags="circle of fifths music modes"><img src="/assets/images/index/cards/sophia-wheel.webp" alt="" width="300" height="160" decoding="async"><span>Sophia Wheel</span></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Music &amp; audio <small>11</small></h2>
+      <div class="grid">
+        <a class="item" href="/projects/FunctionalHarmony/testbench.html"><span>Chord Progressions 101</span></a>
+        <a class="item" href="/projects/0_unlisted/FRKChordChord/test.html"><span>Drag-and-drop chords</span></a>
+        <a class="item" href="/projects/0_unlisted/MIDI_FileGen/MIDIGen.html"><span>MIDI progression generator</span></a>
+        <a class="item" href="/projects/0_unlisted/MIDI_Player/MIDI.html"><span>MIDI controller monitor</span></a>
+        <a class="item" href="/projects/MasterAB/masterab.html"><span>Waveform &amp; LUFS meter</span></a>
+        <a class="item" href="/projects/3d-models/sound-effects.html"><span>Sound effects archive</span></a>
+        <a class="item" href="/projects/0_unlisted/UG_clone/testbench.html"><span>Lyrics with chords</span></a>
+        <a class="item" href="/projects/ChelseaTye/songs.html"><span>Chelsea lyrics library</span></a>
+        <a class="item" href="/projects/0_unlisted/UG_clone/songs.html"><span>Lyrics library prototype</span></a>
+        <a class="item" href="/projects/ChelseaTye/LandingPage.html"><span>Chelsea Tye landing page</span></a>
+        <a class="item" href="/OMN-signup/"><span>Open mic signup</span></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Games &amp; graphics <small>14</small></h2>
+      <div class="grid">
+        <a class="item" href="/projects/game-dev-roulette/"><span>Game dev roulette</span></a>
+        <a class="item" href="/projects/AranaGrande/"><span>AranaGrande</span></a>
+        <a class="item" href="/projects/Gems/"><span>Gemstones</span></a>
+        <a class="item" href="/projects/planet/planet.html"><span>Planet in 3D</span></a>
+        <a class="item" href="/projects/terrain/terrain.html"><span>Height map generator</span></a>
+        <a class="item" href="/projects/terrain/terrain_testbench.html"><span>Perlin noise generator</span></a>
+        <a class="item" href="/projects/gameshow/"><span>Party gameshow · Host</span></a>
+        <a class="item" href="/projects/gameshow/bank-a.html"><span>Party gameshow · Bank A</span></a>
+        <a class="item" href="/projects/gameshow/bank-b.html"><span>Party gameshow · Bank B</span></a>
+        <a class="item" href="/projects/DeadlockFieldClock/counterbuy.html"><span>Deadlock · Counterbuy guide</span></a>
+        <a class="item" href="/projects/DeadlockFieldClock/movement.html"><span>Deadlock · Movement lab</span></a>
+        <a class="item" href="/projects/DeadlockFieldClock/plots.html"><span>Deadlock · Soul lab</span></a>
+        <a class="item" href="/projects/stolen-realm-errata/"><span>Stolen Realm errata</span></a>
+        <a class="item" href="/projects/stolen-realm-errata/functions.html"><span>Stolen Realm functions</span></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Science &amp; data <small>7</small></h2>
+      <div class="grid">
+        <a class="item" href="/projects/heatFlow_sim/heatequation.html"><span>2D heat flow</span></a>
+        <a class="item" href="/projects/0_unlisted/NMR-Game/"><span>NMR spectrum game</span></a>
+        <a class="item" href="/projects/0_unlisted/SFG_Fitter/sfg_fitter.html"><span>SFG fitter</span></a>
+        <a class="item" href="/projects/0_unlisted/droplet_workup/droplet.html"><span>Droplet image measurements</span></a>
+        <a class="item" href="/projects/0_unlisted/graphmaker/graphmaker.html"><span>CSV scatterplot</span></a>
+        <a class="item" href="/projects/sorting/"><span>Sorting algorithm visualizer</span></a>
+        <a class="item" href="/projects/idiom_network/"><span>Idiom network graph</span></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Other pages <small>5</small></h2>
+      <div class="grid">
+        <a class="item" href="/sale/"><span>Moving sale</span></a>
+        <a class="item" href="/new-IST-webpage/"><span>Wildlife Conservation Conference</span></a>
+        <a class="item" href="/projects/0_unlisted/pyscript/pyscript.html"><span>Ice cream picker</span></a>
+        <a class="item" href="/Product-Manager-Report/draft/gantt-chart.html"><span>Product launch Gantt chart</span></a>
+        <a class="item" href="/Product-Manager-Report/github-pages-subpage/pre-k-flashcards-ceo-report/"><span>Pre-K Flashcards · Alternate report</span></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Carbon / PDMS notebook <small>4</small></h2>
+      <div class="grid">
+        <a class="item" href="/projects/carbon-pdms-notebook/"><span>Notebook home</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/README.html"><span>Introduction</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/contents.html"><span>Study contents</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/review.html"><span>Experiment &amp; evidence audit</span></a>
+      </div>
+    </section>
+    <details class="group">
+      <summary>Carbon / PDMS studies <small>21</small></summary>
+      <div class="grid">
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/01-contact.html"><span>01 · Equilibrium contact</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/02-geometry.html"><span>02 · Periodic structures in ASE</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/03-bulk.html"><span>03 · Bulk PDMS density</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/04-proxy.html"><span>04 · Cooling a bead-chain matrix</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/05-interface.html"><span>05 · Atomistic interface cooling</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/06-fragment.html"><span>06 · Molecular adhesion energy</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/07-periodic.html"><span>07 · Periodic graphite binding</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/08-pathway.html"><span>08 · Siloxane ring closure</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/09-metadynamics.html"><span>09 · Desorption free energy</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/10-stacking.html"><span>10 · Crystal stacking search</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/11-validation.html"><span>11 · Model transferability</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/12-continuum.html"><span>12 · Particle-to-pulse scaling</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/13-phonons.html"><span>13 · Phonons and heat capacity</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/14-absorption.html"><span>14 · Light absorption by carbon</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/15-kinetics.html"><span>15 · Degradation under a heat pulse</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/16-spectra.html"><span>16 · Vibrations across the interface</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/17-scale.html"><span>17 · Laser heating and cure</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/18-distance.html"><span>18 · PDMS thickness and cooling</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/19-nanosecond.html"><span>19 · One nanosecond of heat flow</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/20-branches.html"><span>20 · Four repeats from each state</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/studies/21-crossover.html"><span>21 · Switching the cooling zone</span></a>
+      </div>
+    </details>
+    <details class="group">
+      <summary>Carbon / PDMS follow-ups <small>5</small></summary>
+      <div class="grid">
+        <a class="item" href="/projects/carbon-pdms-notebook/followup/a-cure.html"><span>Loading, depth and cure</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/followup/b-conductance.html"><span>Density and thermostat, corrected</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/followup/c-pulses.html"><span>Pulsed against continuous light</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/followup/d-hotflake.html"><span>A hot flake beside a siloxane</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/followup/e-electronic.html"><span>Electrons in the contact model</span></a>
+      </div>
+    </details>
+    <details class="group">
+      <summary>Supporting notes <small>6</small></summary>
+      <div class="grid">
+        <a class="item" href="/projects/carbon-pdms-notebook/results/cold/discussion.html"><span>Thermostat sensitivity</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/results/damping/discussion.html"><span>Damping</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/results/fragment/discussion.html"><span>Fragment comparison</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/results/matched/discussion.html"><span>Matched starts</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/results/spectra/replication_notes.html"><span>Spectra replication</span></a>
+        <a class="item" href="/projects/carbon-pdms-notebook/results/stacking/discussion.html"><span>Crystal stacking</span></a>
+      </div>
+    </details>
+    <details class="group">
+      <summary>Source projects <small>2</small></summary>
+      <div class="grid">
+        <a class="item" href="https://github.com/frkatona/frkatona.github.io/blob/main/projects/data-muse-test/index.html"><span>Datamuse word explorer</span></a>
+        <a class="item" href="https://github.com/frkatona/frkatona.github.io/tree/main/projects/ak-three-game"><span>Three.js game project</span></a>
+      </div>
+    </details>
+    <p id="empty" hidden>No matches. Try a different title or topic.</p>
+    </main>
+  </div>
+  <script>
+    const input = document.querySelector('#filter');
+    const groups = [...document.querySelectorAll('.group')].map(element => ({
+      element, title: element.firstElementChild.firstChild.textContent.trim().toLowerCase(),
+      items: [...element.querySelectorAll('.item')], expanded: false
+    }));
+    let searching = false;
+    function filterIndex() {
+      const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let total = 0;
+      for (const group of groups) {
+        let matches = 0;
+        for (const link of group.items) {
+          const text = [group.title,link.textContent,link.dataset.tags || '',link.getAttribute('href')].join(' ').toLowerCase();
+          link.hidden = !terms.every(word => text.includes(word));
+          if (!link.hidden) matches++;
+        }
+        const element = group.element;
+        element.hidden = !matches;
+        element.querySelector('small').textContent = matches;
+        if (element.tagName === 'DETAILS') {
+          if (!searching && terms.length) group.expanded = element.open;
+          if (terms.length) element.open = !!matches;
+          else if (searching) element.open = group.expanded;
+        }
+        total += matches;
+      }
+      searching = !!terms.length;
+      document.querySelector('#count').textContent = total + (total === 1 ? ' link' : ' links');
+      document.querySelector('#empty').hidden = total !== 0;
+    }
+    input.addEventListener('input',filterIndex);
+    window.addEventListener('pageshow',filterIndex);
+  </script>
+</body>
+</html>

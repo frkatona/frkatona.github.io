@@ -10,6 +10,68 @@ document.addEventListener("DOMContentLoaded", () => {
   const projectPageSelect = document.querySelector("[data-page-select]");
   const projectEmptyMessage = document.querySelector("[data-project-empty]");
 
+  const sidebar = document.querySelector(".sidebar");
+  const tab = sidebar?.querySelector(".sidebar-tab");
+  const portrait = sidebar?.querySelector(".portrait");
+
+  if (tab && portrait) {
+    let count = 0;
+    let lastHit = 0;
+    let pinned = false;
+
+    function showProfile(open) {
+      sidebar.classList.toggle("is-open", open);
+      sidebar.classList.toggle("is-dismissed", !open);
+      tab.setAttribute("aria-expanded", String(open));
+      if (!open) {
+        pinned = false;
+        count = 0;
+      }
+    }
+
+    sidebar.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") showProfile(true);
+    });
+    sidebar.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse" && !pinned && !sidebar.matches(":focus-within")) {
+        showProfile(false);
+      }
+    });
+    tab.addEventListener("click", () => {
+      pinned = !pinned;
+      showProfile(pinned);
+    });
+    sidebar.addEventListener("focusin", (event) => {
+      if (event.target === portrait) showProfile(true);
+    });
+    sidebar.addEventListener("focusout", (event) => {
+      if (!sidebar.contains(event.relatedTarget)) showProfile(false);
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (!portrait.contains(event.target)) count = 0;
+      if (!sidebar.contains(event.target)) showProfile(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && sidebar.classList.contains("is-open")) {
+        tab.focus({ preventScroll: true });
+        showProfile(false);
+      }
+      if (event.repeat && event.target === portrait && ["Enter", " "].includes(event.key)) {
+        event.preventDefault();
+      }
+    });
+    document.addEventListener("visibilitychange", () => { count = 0; });
+    portrait.addEventListener("click", () => {
+      const now = performance.now();
+      count = now - lastHit <= 1000 ? count + 1 : 1;
+      lastHit = now;
+      if (count === 5) {
+        count = 0;
+        window.location.assign("/backstage/");
+      }
+    });
+  }
+
   if (heading) {
     const shadowMaxDistance = 400;
     const shadowMaxLength = 10;
