@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow,noarchive"><title>XRD Pattern Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <main class="dashboard">
+      <section class="panel controls-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Inputs</p>
+            <h2>Crystal Controls</h2>
+          </div>
+        </div>
+
+        <div class="control-list">
+          <label class="control" for="spacing">
+            <div class="control-top">
+              <div class="control-main">
+                <span class="control-label"><strong>d,</strong> interplanar spacing</span>
+                <span class="control-help" tabindex="0" role="note" aria-label="Moves the reflecting planes closer together or farther apart." data-tip="Moves the reflecting planes closer together or farther apart.">?</span>
+              </div>
+              <output id="spacing-value" for="spacing">0.235 nm</output>
+            </div>
+            <input id="spacing" type="range" min="0.080" max="0.400" step="0.001" value="0.235">
+          </label>
+
+          <label class="control" for="wavelength">
+            <div class="control-top">
+              <div class="control-main">
+                <span class="control-label"><strong>&lambda;,</strong> x-ray wavelength</span>
+                <span class="control-help" tabindex="0" role="note" aria-label="Changes the Bragg angle and which reflection orders can exist." data-tip="Changes the Bragg angle and which reflection orders can exist.">?</span>
+              </div>
+              <output id="wavelength-value" for="wavelength">0.154 nm</output>
+            </div>
+            <input id="wavelength" type="range" min="0.050" max="0.220" step="0.001" value="0.154">
+          </label>
+
+          <label class="control" for="size">
+            <div class="control-top">
+              <div class="control-main">
+                <span class="control-label"><strong>L,</strong> crystallite size</span>
+                <span class="control-help" tabindex="0" role="note" aria-label="Smaller domains broaden peaks through the Scherrer term." data-tip="Smaller domains broaden peaks through the Scherrer term.">?</span>
+              </div>
+              <output id="size-value" for="size">60 nm</output>
+            </div>
+            <input id="size" type="range" min="10" max="150" step="1" value="60">
+          </label>
+
+          <label class="control" for="strain">
+            <div class="control-top">
+              <div class="control-main">
+                <span class="control-label"><strong>&epsilon;,</strong> microstrain</span>
+                <span class="control-help" tabindex="0" role="note" aria-label="Strain distorts plane spacing and broadens peaks at larger angles." data-tip="Strain distorts plane spacing and broadens peaks at larger angles.">?</span>
+              </div>
+              <output id="strain-value" for="strain">0.08%</output>
+            </div>
+            <input id="strain" type="range" min="0.00" max="0.60" step="0.01" value="0.08">
+          </label>
+
+          <label class="control" for="tilt">
+            <div class="control-top">
+              <div class="control-main">
+                <span class="control-label"><strong>&phi;,</strong> plane tilt</span>
+                <span class="control-help" tabindex="0" role="note" aria-label="Rotates the highlighted planes and changes the orientation factor." data-tip="Rotates the highlighted planes and changes the orientation factor.">?</span>
+              </div>
+              <output id="tilt-value" for="tilt">18&deg;</output>
+            </div>
+            <input id="tilt" type="range" min="-35" max="35" step="1" value="18">
+          </label>
+
+          <label class="control" for="order">
+            <div class="control-top">
+              <div class="control-main">
+                <span class="control-label"><strong>n,</strong> highlighted order</span>
+                <span class="control-help" tabindex="0" role="note" aria-label="Selects which Bragg reflection is emphasized in the geometry and plot." data-tip="Selects which Bragg reflection is emphasized in the geometry and plot.">?</span>
+              </div>
+              <output id="order-value" for="order">1</output>
+            </div>
+            <input id="order" type="range" min="1" max="8" step="1" value="1">
+          </label>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card">
+            <div class="summary-head">
+              <span>Visible reflections</span>
+              <span class="control-help summary-help" tabindex="0" role="note" aria-label="Orders that satisfy n lambda less than or equal to 2d." data-tip="Orders that satisfy n&lambda; &le; 2d.">?</span>
+            </div>
+            <strong id="visible-orders">1</strong>
+          </article>
+
+          <article class="summary-card">
+            <div class="summary-head">
+              <span>Selected 2&theta;</span>
+              <span class="control-help summary-help" tabindex="0" role="note" aria-label="Peak position for the highlighted order." data-tip="Peak position for the highlighted order.">?</span>
+            </div>
+            <strong id="selected-angle">38.28&deg;</strong>
+          </article>
+
+          <article class="summary-card">
+            <div class="summary-head">
+              <span>Peak width &beta;</span>
+              <span class="control-help summary-help" tabindex="0" role="note" aria-label="Combined size and strain broadening." data-tip="Combined size and strain broadening.">?</span>
+            </div>
+            <strong id="selected-width">0.15&deg;</strong>
+          </article>
+
+          <article class="summary-card">
+            <div class="summary-head">
+              <span>Orientation factor T(&phi;)</span>
+              <span class="control-help summary-help" tabindex="0" role="note" aria-label="A simple intensity penalty from plane misalignment." data-tip="A simple intensity penalty from plane misalignment.">?</span>
+            </div>
+            <strong id="orientation-factor">0.70</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="material-panel">
+        <svg id="material-visual" viewBox="0 0 600 420" role="img" aria-label="Crystal lattice and Bragg scattering geometry"></svg>
+      </section>
+
+      <section class="panel spectrum-panel">
+        <div class="panel-heading compact tight">
+          <h2>Simulated XRD Pattern</h2>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="spectrum-canvas" aria-label="Simulated XRD spectrum"></canvas>
+        </div>
+        <div id="peak-pills" class="peak-pills" aria-live="polite"></div>
+        <p id="spectrum-caption" class="caption"></p>
+      </section>
+
+      <section class="panel equations-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Formulae</p>
+            <h2>Formulae</h2>
+          </div>
+        </div>
+
+        <div class="equation-grid">
+          <article class="equation-card">
+            <p class="equation-title">Bragg condition</p>
+            <div class="equation-scroll">
+              <div class="equation">\[ n\lambda = 2d\sin\theta \]</div>
+            </div>
+            <p id="eq-bragg-values" class="equation-copy"></p>
+          </article>
+
+          <article class="equation-card">
+            <p class="equation-title">Peak position</p>
+            <div class="equation-scroll">
+              <div class="equation">\[ 2\theta_n = 2\sin^{-1}\!\left(\frac{n\lambda}{2d}\right) \]</div>
+            </div>
+            <p id="eq-position-values" class="equation-copy"></p>
+          </article>
+
+          <article class="equation-card">
+            <p class="equation-title">Peak broadening</p>
+            <div class="equation-scroll">
+              <div class="equation">\[ \beta_n \approx \left[\left(\frac{K\lambda}{L\cos\theta}\right)^2 + \left(4\epsilon\tan\theta\right)^2\right]^{1/2} \]</div>
+            </div>
+            <p id="eq-width-values" class="equation-copy"></p>
+          </article>
+
+          <article class="equation-card">
+            <p class="equation-title">Spectrum profile</p>
+            <div class="equation-scroll">
+              <div class="equation">\[ I(2\theta) = \sum_n A_n \exp\!\left[-\frac{(2\theta - 2\theta_n)^2}{2\sigma_n^2}\right] \]</div>
+            </div>
+            <p id="eq-profile-values" class="equation-copy"></p>
+          </article>
+        </div>
+
+        <p class="model-note">
+          This is a deliberately simplified teaching model, not a full Rietveld refinement.
+          It is built to show how spacing, wavelength, size, strain, and orientation combine
+          to shape an XRD trace.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"]],
+        displayMath: [["\\[", "\\]"]],
+      },
+      svg: {
+        fontCache: "global",
+      },
+      options: {
+        renderActions: {
+          addMenu: [],
+        },
+      },
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

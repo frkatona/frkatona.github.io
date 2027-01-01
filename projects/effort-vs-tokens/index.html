@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Effort versus tokens</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#4d5a66,#a9b4be);--rule:light-dark(#d5dadf,#333c45);--panel:light-dark(#fff,#181e24);--focus:light-dark(#101418,#ffd84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,Arial,sans-serif;overflow-x:clip}
+main,footer{max-width:1240px;margin:auto;padding:clamp(24px,4vw,52px) max(4vw,16px)}
+h1,h2,p,dl,dd,figure{margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:700;letter-spacing:-.025em;max-width:30ch;text-wrap:balance}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.15;font-weight:700;letter-spacing:-.015em}
+.intro{margin-top:16px;max-width:62ch;font-size:17px}
+a{color:inherit;text-underline-offset:3px}
+img{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;margin:26px 0 14px;padding:0;list-style:none;font-weight:600;font-size:15px}
+.key li{display:flex;align-items:center;gap:9px}
+.key i{width:30px;height:12px;background:linear-gradient(var(--c),var(--c)) center/100% 2px no-repeat;display:grid;place-items:center}
+.key i::after{content:"";width:12px;height:12px;border:2.5px solid var(--c);border-radius:50%;background:var(--bg)}
+
+.plot{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;padding:0;border:1px solid var(--rule);background:var(--panel);text-align:left;cursor:zoom-in;transition:border-color .15s}
+.plot:hover{border-color:var(--ink)}
+.plot .art{display:block;background:#fff;padding:12px}
+.plot .txt{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 14px 14px;border-top:1px solid var(--rule)}
+.plot b{font-weight:700}
+.plot .sub{grid-column:1;color:var(--soft);font-size:15px;line-height:1.4}
+.plot .cue{grid-column:2;grid-row:1;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+
+.lead{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:20px}
+.facts{display:grid;grid-template-rows:auto 1fr 1fr}
+.facts div{padding:18px 0;border-top:1px solid var(--rule);align-content:center}
+.facts div:first-child{background:#ffd84a;color:#101418;padding:20px;border:0}
+.facts strong{display:block;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.facts div:first-child strong{font-size:clamp(48px,6vw,72px);line-height:1}
+.facts p{margin-top:6px;font-size:16px;line-height:1.45}
+
+.nine{margin-top:clamp(36px,5vw,64px)}
+.nine>p{margin:8px 0 20px;max-width:62ch;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+
+footer{border-top:1px solid var(--rule);padding-block:26px 44px;color:var(--soft);font-size:15px;display:grid;gap:10px}
+footer p{max-width:84ch}
+
+dialog{width:min(1080px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;background:var(--panel);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(8 11 14/.72)}
+dialog header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 22px;background:var(--panel);border-bottom:1px solid var(--rule)}
+dialog h2{flex:1;font-size:clamp(19px,2.4vw,25px)}
+dialog header button{flex:none;min-width:44px;height:44px;padding:0 13px;border:1px solid var(--rule);background:none;font-weight:600;font-size:15px}
+dialog header button:hover{border-color:var(--ink)}
+dialog .art{background:#fff;padding:14px 18px}
+dialog .art img{width:auto;max-width:100%;max-height:52dvh;margin:auto}
+figcaption{padding:20px 22px 26px}
+figcaption>p{max-width:80ch;font-weight:600}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin-top:16px}
+.how dt{font-weight:700}
+.how dd{margin-top:3px;font-size:16px;line-height:1.5}
+.nums{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);font-size:15px;color:var(--soft)}
+.nums b{color:var(--ink);font-weight:600}
+
+@media(min-width:641px) and (max-width:1000px){.grid{gap:14px}.grid .txt{grid-template-columns:minmax(0,1fr)}.grid .cue{grid-column:1;grid-row:auto;order:1;margin-top:4px}}
+@media(max-width:860px){.lead{grid-template-columns:minmax(0,1fr)}.facts{grid-template:auto/repeat(3,minmax(0,1fr));gap:0 18px}.facts div{border-top:0;padding:16px 0;align-content:start}.facts div:first-child{padding:16px}.facts div:first-child strong{font-size:44px}.how{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts div+div{padding:14px 0;border-top:1px solid var(--rule)}.facts div:nth-child(2){border-top:0}
+dialog{width:100vw;height:100dvh;max-height:none}dialog header{padding-left:16px}dialog .art{padding:10px}dialog .art img{max-height:none;width:100%}figcaption{padding:16px 16px 28px}.word{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <p><strong>Benchmark snapshot · 25 December 2026</strong></p><h1>Opus 5.6 scores highest, <span style="white-space:nowrap">GPT-6.3 Astra</span> uses the fewest tokens</h1>
+  <p class="intro">Four models at every effort level, on the nine benchmarks that Artificial Analysis ran on all of them. Select any plot to enlarge it and read how the benchmark works.</p>
+
+  <ul class="key" aria-label="Colour key">
+    <li style="--c:#0072B2"><i></i>Claude Opus 5.6</li>
+    <li style="--c:#D55E00"><i></i>Claude Sonnet 5.6</li>
+    <li style="--c:#009E73"><i></i>GPT-6.3 Astra</li>
+    <li style="--c:#CC79A7"><i></i>Gemini Helium</li>
+  </ul>
+
+  <div class="lead">
+    <button class="plot" id="plot-index" data-i="0" aria-haspopup="dialog">
+      <span class="art"><picture><source media="(max-width:640px)" srcset="plots/index-tall.png" width="1080" height="1380"><img src="plots/index-large.png" width="1920" height="1230" alt="Line plot of Intelligence Index score against output tokens per task for four models. GPT-6.3 Astra is furthest left, Claude Opus 5.6 reaches the top, Claude Sonnet 5.6 sits below both and Gemini Helium is lowest."></picture></span>
+      <span class="txt"><b>All nine combined: the Intelligence Index</b><span class="cue">Enlarge</span><span class="sub">Each circle is one effort level; lines join them in order</span></span>
+    </button>
+    <div class="facts">
+      <div><strong>65.2</strong><p>The highest index score: Opus 5.6 at max, using 200k output tokens per task.</p></div>
+      <div><strong>10k tokens</strong><p>What GPT-6.3 Astra needs per task to score 53.7. Sonnet 5.6 needs 57k for a similar score.</p></div>
+      <div><strong>3× the tokens</strong><p>What Opus 5.6 spends going from xhigh to max, for 3 more points.</p></div>
+    </div>
+  </div>
+
+  <section class="nine">
+    <h2>The nine benchmarks</h2>
+    <p>Up is a better score and left is fewer tokens. Each plot has its own scales.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Scores and token counts were measured by Artificial Analysis and retrieved on 25 December 2026. Output tokens are reasoning plus answer; input tokens are not counted. Token axes are logarithmic. The source gives no error range for most of these benchmarks, so treat gaps of a point or two as ties.</p>
+  <p>This snapshot includes Gemini Helium (18 December 2026).</p>
+  <p>Sources: <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">how each benchmark is run</a>, <a href="https://artificialanalysis.ai/models/claude-opus-5-6">model results</a>, <a href="https://artificialanalysis.ai/evaluations">results by benchmark</a>.</p>
+</footer>
+
+<dialog id="zoom" aria-labelledby="zoom-title">
+  <header>
+    <h2 id="zoom-title"></h2>
+    <button id="prev" aria-label="Previous plot">←<span class="word"> Previous</span></button>
+    <button id="next" aria-label="Next plot"><span class="word">Next </span>→</button>
+    <button id="close" aria-label="Close">Close</button>
+  </header>
+  <figure>
+    <div class="art"><picture><source id="zoom-tall" media="(max-width:640px)" width="1080" height="1380"><img id="zoom-img" width="1920" height="1230" alt=""></picture></div>
+    <figcaption>
+      <p id="zoom-lede"></p>
+      <dl class="how">
+        <div><dt>How it is run</dt><dd id="zoom-run"></dd></div>
+        <div><dt>What it evaluates</dt><dd id="zoom-tests"></dd></div>
+        <div><dt>What makes it unique</dt><dd id="zoom-unique"></dd></div>
+      </dl>
+      <div class="nums" id="zoom-nums"></div>
+    </figcaption>
+  </figure>
+</dialog>
+
+<script>
+{
+const page = 'https://artificialanalysis.ai/evaluations/';
+const plots = [
+  {id:'index', name:'Intelligence Index v5.1.1', link:'artificial-analysis-intelligence-index',
+   lede:'Figure 1. Intelligence Index score against output tokens per task, by effort level.',
+   run:'Artificial Analysis runs all nine benchmarks on every model and averages the results. Knowledge work, coding, science and general knowledge count for 25% each. Tokens per task are averaged with the same weights.',
+   tests:'Overall ability across those four areas, in a single number.',
+   unique:'It is a composite, not a test of its own. One independent lab ran every model and effort level through the same suite, so the scores do not come from the companies that make the models.',
+   nums:{Benchmarks:'9', Score:'weighted average'}},
+  {id:'briefcase', name:'AA-Briefcase v1.1', sub:'Multi-week office projects', link:'aa-briefcase',
+   run:'An agent works on tasks from four simulated business projects, each spanning several weeks, with up to 500 turns per task and no internet. It gets the project’s files, such as Slack exports, spreadsheets, emails and PDFs, and hands in finished documents.',
+   tests:'Whether a model can do long, messy office work: find what matters among thousands of files, then produce work that is correct, well analysed and well presented.',
+   unique:'The score is an Elo rating, as in chess. Submissions are compared in pairs, so a score says how a model does against the others and is not a percentage correct.',
+   nums:{Tasks:'91', 'Runs per task':'1', Score:'Elo rating', 'Index weight':'15%'}},
+  {id:'automationbench', name:'AutomationBench-AA v1.5', sub:'Workflows across business apps', link:'automationbench-aa',
+   run:'The model works in simulated versions of apps such as Gmail, Salesforce, Slack and QuickBooks, finding and calling the REST APIs it needs, with a 50-turn cap. Code then checks the final state of the apps.',
+   tests:'Whether a model can complete business workflows that span several apps, in finance, HR, marketing, operations, sales and support.',
+   unique:'It punishes side effects. Breaking a guardrail, something that was right at the start and had to stay that way, scores the whole task zero. No AI judge is involved.',
+   nums:{Tasks:'100, private', 'Runs per task':'3', Score:'share of objectives met', 'Index weight':'5%'}},
+  {id:'gdp-pdf', name:'GDP.pdf v1.1', sub:'Questions on long professional PDFs', link:'gdp-pdf',
+   run:'The model gets a question, the original PDF and a sandbox without internet, with up to 100 turns. It has to extract the text, run OCR or render pages itself. A GPT-6 Luna judge marks the answer against a rubric five times, and the majority verdict counts.',
+   tests:'Whether a model can answer professional questions that depend on long, real documents, across ten fields.',
+   unique:'It is all or nothing. An attempt counts only if it meets every one of its criteria, so a nearly complete answer scores the same as a wrong one.',
+   nums:{Tasks:'100, over 4,592 pages', 'Runs per task':'5', Score:'attempts meeting all criteria', 'Index weight':'5%'}},
+  {id:'frontiercode', name:'FrontierCode-AA 2.0', sub:'Changes to real open-source code', link:'frontiercode-2-0',
+   run:'An agent makes a requested change to a real open-source repository, with up to 500 turns. The change is graded with tests the agent has not seen and a rubric marked by a GPT-6 Luna judge.',
+   tests:'Whether the code is good enough for a maintainer to merge, not only whether it runs.',
+   unique:'It was built with open-source maintainers. Failing a single blocking check scores zero, and so does an attempt that a scanner flags for looking up the solution.',
+   nums:{Tasks:'132, private', 'Runs per task':'3', Score:'weighted rubric score', 'Index weight':'15%'}},
+  {id:'terminal-bench', name:'Terminal-Bench 4.1', sub:'Command-line work of many kinds', link:'terminalbench-4-1',
+   run:'An agent gets a command line and up to 500 steps to finish each task. A task passes only if every one of its tests passes.',
+   tests:'Whether a model can carry out complex work in a terminal, across software, machine learning, science, operations, security, hardware and media.',
+   unique:'It is built to resist gaming. Version 4.1 keeps the tasks of 4.0 but strengthens the checks against agents that satisfy a test without doing the work, and grading runs in a container isolated from the agent.',
+   nums:{Tasks:'66', 'Runs per task':'3', Score:'tasks passed', 'Index weight':'10%'}},
+  {id:'terminal-bench-science', name:'Terminal-Bench-Science 0.1', sub:'Research workflows in five sciences', link:'terminal-bench-science',
+   run:'An agent gets a command line and up to 1,000 steps to finish each research task. A task passes only if every one of its tests passes, checked in a container isolated from the agent.',
+   tests:'Whether a model can carry out research workflows in the life, physical, mathematical, engineering and earth sciences.',
+   unique:'The tasks come from real scientific practice, with contributions from scientists around the world, and experts review each one. It uses the same agent setup as Terminal-Bench 4.1 with twice the steps.',
+   nums:{Tasks:'70', 'Runs per task':'3', Score:'tasks passed', 'Index weight':'15%'}},
+  {id:'frontierphysics', name:'FrontierPhysics', sub:'Physics research, from reading to write-up', link:'frontierphysics',
+   run:'An agent reviews the literature, plans and runs simulations or analyses, and submits its results with a manuscript. Each run can take 750 turns and 20 hours. Automatic checks come first, then three GPT-6 Luna reviewers mark it against an expert’s rubric.',
+   tests:'Whether a model can take a physics research problem all the way through, across nine areas of physics.',
+   unique:'It is marked like a paper sent for publication. Any flaw serious enough to stop a paper being published scores the whole run zero, however good the rest is.',
+   nums:{Tasks:'54, private', 'Runs per task':'3', Score:'mean quality rating', 'Index weight':'10%'}},
+  {id:'hle-diamond', name:'HLE-Diamond', sub:'Hard questions, answered without tools', link:'hle-diamond',
+   run:'The model answers each question once, with no tools, giving an explanation, an answer and a confidence score. A GPT-5.6 Luna judge compares the answer with the reference.',
+   tests:'Expert-level reasoning and knowledge, with 500 questions for each.',
+   unique:'It is a cleaned-up version of Humanity’s Last Exam, refined with input from research communities. 272 of the questions include an image, and the model has nothing to rely on but itself.',
+   nums:{Questions:'1,000', 'Runs per question':'1', Score:'answers correct', 'Index weight':'10%'}},
+  {id:'omniscience', name:'AA-Omniscience v1.1', sub:'Knowing facts, and knowing when you don’t', link:'omniscience',
+   run:'The model answers factual questions on 42 topics, with no tools. Each answer is graded correct, partly correct, incorrect or not attempted.',
+   tests:'How much a model knows, and whether it recognises what it does not know.',
+   unique:'Wrong answers cost points and declining to answer does not, so bluffing is penalised. The net score shown is the percentage correct minus the percentage incorrect. The index itself uses accuracy and hallucination rate instead.',
+   nums:{Questions:'3,000', 'Runs per question':'1', Score:'net score', 'Index weight':'15%'}}
+];
+const $ = id => document.getElementById(id);
+const box = $('zoom');
+let at = 0;
+
+$('grid').innerHTML = plots.slice(1).map((p, k) => `
+  <button class="plot" id="plot-${p.id}" data-i="${k + 1}" aria-haspopup="dialog">
+    <span class="art"><img src="plots/${p.id}-thumb.png" width="1020" height="780" alt="${p.name}: score against output tokens per task"></span>
+    <span class="txt"><b>${p.name}</b><span class="cue">Enlarge</span><span class="sub">${p.sub}</span></span>
+  </button>`).join('');
+
+function show(i) {
+  at = (i + plots.length) % plots.length;
+  const p = plots[at];
+  $('zoom-title').textContent = p.name;
+  $('zoom-tall').srcset = `plots/${p.id}-tall.png`;
+  $('zoom-img').src = `plots/${p.id}-large.png`;
+  $('zoom-img').alt = `${p.name} score against output tokens per task, with every effort level labelled, for Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra and Gemini Helium`;
+  $('zoom-lede').textContent = p.lede || `Figure ${at + 1}. ${p.name} score against output tokens per task, by effort level.`;
+  $('zoom-run').textContent = p.run;
+  $('zoom-tests').textContent = p.tests;
+  $('zoom-unique').textContent = p.unique;
+  $('zoom-nums').innerHTML = Object.entries(p.nums).map(([k, v]) => `<span>${k}: <b>${v}</b></span>`).join('')
+    + `<a href="${page + p.link}">Source</a>`;
+  box.scrollTop = 0;
+}
+document.querySelector('main').addEventListener('click', e => {
+  const b = e.target.closest('.plot');
+  if (b) { show(+b.dataset.i); box.showModal(); $('close').focus({preventScroll: true}); }
+});
+$('prev').addEventListener('click', () => show(at - 1));
+$('next').addEventListener('click', () => show(at + 1));
+$('close').addEventListener('click', () => box.close());
+box.addEventListener('click', e => { if (e.target === box) box.close(); });
+box.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') show(at - 1);
+  if (e.key === 'ArrowRight') show(at + 1);
+});
+box.addEventListener('close', () => $('plot-' + plots[at].id).focus());
+}
+</script>
+</body>
+</html>

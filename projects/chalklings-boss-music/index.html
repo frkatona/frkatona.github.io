@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Chalklings • Boss music</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#19262e;color:#fff1cd;font:16px/1.45 'Segoe UI',sans-serif}main{width:min(1200px,96%);margin:auto;padding:clamp(14px,3vw,38px) 0}header,nav,.actions,.controls,footer,.group{display:flex;align-items:center;gap:12px}header{justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}h1{margin:0;font: bold 26px Georgia}h1 span{color:#a9c6cb;font:500 16px 'Segoe UI';padding-left:14px}
+button,a{font:inherit;cursor:pointer;color:inherit}button{background:#263944;border:1px solid #526773;border-radius:10px;padding:10px 18px}button:hover{background:#355161}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff}button[aria-pressed=true],#play{background:#f8cb72;color:#222d39;border-color:#f8cb72;font-weight:700}body.sea button[aria-pressed=true],body.sea #play{background:#76e6cd;border-color:#76e6cd}article{display:grid;grid-template-columns:minmax(0,1fr) 299px;gap:20px}video{width:100%;display:block;aspect-ratio:16/9;background:black;cursor:pointer;border-radius:12px}.controls{margin:12px 0}input{accent-color:#80e4cc;min-width:0;cursor:pointer}#seek{flex:1}#play{width:88px}time{font:14px monospace}aside{display:flex;gap:9px;flex-direction:column}aside button{padding:13px 14px;text-align:left;width:100%;display:flex;align-items:center;gap:14px;flex:1}aside button b{width:24px;font: bold 21px Georgia;opacity:.76}small{display:block;font-weight:400;opacity:.83;font-size:14px;margin-top:3px}.actions{justify-content:space-between;flex-wrap:wrap}.group{font-size:14px}a{color:#a2ebd0;text-underline-offset:4px}footer{border-top:1px solid #47606c;margin-top:16px;padding-top:12px;color:#b3cad1;font-size:14px;justify-content:space-between;flex-wrap:wrap}#status{font: bold 18px Georgia}#level{width:80px}#info{margin-top:8px;color:#f6bc9f}nav{gap:6px}
+@media(max-width:835px){article{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}aside button{gap:4px;padding:10px;font-size:15px}aside button b{font-size:15px}button{padding:8px 12px}.controls{flex-wrap:wrap}#level{max-width:72px}.controls{gap:5px}.group{gap:8px}time{font-size:12px}h1{font-size:22px}}
+</style><main>
+<header><h1>Chalklings<span>Boss music</span></h1><nav aria-label="Choose a fight"><button data-b=0 aria-pressed=true>Minotaur</button><button data-b=1 aria-pressed=false>Marigold the gecko</button></nav></header>
+<article><section>
+<video muted playsinline preload=metadata id=film aria-label="In-game boss footage"></video>
+<div class=controls><button id=play>Play</button><input type=range min=0 max=19.99 step=.01 value=0 id=seek aria-label="Position"><time>0:00 / 0:20</time><span class=vol>Vol</span><input type=range min=0 max=1 step=.02 value=.8 id=level aria-label="Volume"></div>
+<div class=actions><div id=status aria-live=polite>Paper Chase</div><div class=group><a id=mp3 download>MP3</a></div></div><div id=info></div>
+</section><aside aria-label="Music options"></aside></article>
+<footer><span>Press 1&ndash;5 to change tracks at the current frame. Space plays or pauses.</span><span>20-second excerpts &middot; Original instrumental demos &middot; Matched loudness</span></footer>
+<script>
+const $=s=>document.querySelector(s),film=$('#film'),play=$('#play'),seek=$('#seek'),level=$('#level'),msg=$('#info');
+const names=['Paper Chase','Bronze and Bone','Fever Glass','The Thorn Reel','Last Bell'];
+const tone=['Toy piano and plucked strings','Low brass and timpani','Electronic breakbeat','Fiddle and wood flute','Heavy guitars and live drums'];
+const movies=["minotaur.mp4", "marigold.mp4"],sources=["take1.mp3", "take2.mp3", "take3.mp3", "take4.mp3", "take5.mp3"],bosses=['Minotaur','Marigold'];
+let b=0,k=0,active=false,changing=false,revision=0,at=0;
+const songs=sources.map(x=>{let a=new Audio(x); a.preload="auto"; a.volume=.8;return a});
+function tags(){
+ document.body.classList.toggle('sea',b===1);
+ document.querySelectorAll('[data-b]').forEach((v,n)=>v.setAttribute('aria-pressed',n===b));
+ document.querySelectorAll('aside button').forEach((v,n)=>v.setAttribute('aria-pressed',n===k));
+ $('#status').textContent=names[k];$('#mp3').href=sources[k];$('#mp3').download=names[k]+'.mp3';
+}
+function pause(){active=false;film.pause();songs.forEach(a=>a.pause());play.textContent='Play'}
+function start(){
+ active=true;msg.textContent='';play.textContent='Pause';
+ if(changing)return;
+ const a=songs[k],index=k;a.currentTime=film.currentTime;
+ Promise.all([film.play(),a.play()]).catch(e=>{if(active&&!changing&&index===k&&e.name!=='AbortError'){pause();msg.textContent='Playback paused. Open this file in a desktop browser and press Play.'}});
+}
+function toggle(){if(active)pause();else start()}
+function cue(i){songs[k].pause();k=i;tags();start()}
+function scene(i){
+ at=changing?at:film.currentTime;
+ const version=++revision;
+ b=i;changing=true;film.pause();songs[k].pause();tags();
+ film.onloadedmetadata=()=>{if(version!==revision)return;changing=false;film.currentTime=at;if(active)start()};
+ film.src=movies[i];film.load();
+}
+names.forEach((n,i)=>{let a=document.createElement('button');a.innerHTML='<b>0'+(i+1)+'</b><span>'+n+'<small>'+tone[i]+'</small></span>';a.onclick=()=>cue(i);$('aside').append(a)});
+document.querySelectorAll('[data-b]').forEach((v,n)=>v.onclick=()=>{if(n!==b)scene(n)});
+play.onclick=film.onclick=toggle;
+seek.oninput=()=>{at=+seek.value;if(!changing){film.currentTime=at;songs[k].currentTime=at}};
+level.oninput=()=>songs.forEach(a=>a.volume=+level.value);
+film.ontimeupdate=()=>{if(changing)return;const t=film.currentTime;seek.value=t;$('time').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:20';if(active&&!film.seeking&&Math.abs(songs[k].currentTime-t)>.12)songs[k].currentTime=t};
+film.onended=()=>{film.currentTime=0;if(active)start()};
+document.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;if(/^[1-5]$/.test(e.key))cue(+e.key-1);else if(e.code==='Space'){e.preventDefault();toggle()}};
+scene(0);
+</script></main></html>

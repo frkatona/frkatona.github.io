@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow,noarchive"><title>Relative Harmony Atlas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <p class="eyebrow">Chord Progression Assistant</p>
+        <h1>Relative Harmony Atlas</h1>
+        <p class="lede">
+          A relative chord progression flowchart built as a network graph, with optional harmonic layers
+          that expand from core functional movement into borrowed color, chromatic detours, and modulation.
+        </p>
+      </div>
+
+      <section class="control-card transport-card">
+        <div class="card-header">
+          <div>
+            <p class="card-kicker">Metronome</p>
+            <h2>Pulse Control</h2>
+          </div>
+          <button id="metronome-toggle" class="transport-button" type="button" aria-pressed="false">Start</button>
+        </div>
+
+        <div class="tempo-row">
+          <label for="bpm-input">BPM</label>
+          <input id="bpm-input" type="number" min="1" step="1" value="90" inputmode="numeric" aria-describedby="slider-note">
+        </div>
+
+        <input id="bpm-slider" type="range" min="60" max="160" step="10" value="90" aria-label="BPM coarse slider">
+        <p id="slider-note" class="tempo-note">Slider snaps to 10 BPM steps from 60 to 160. Type any integer for the exact tempo.</p>
+
+        <div id="beat-strip" class="beat-strip" aria-label="Beat indicator">
+          <span class="beat-dot is-accent" data-beat="0"></span>
+          <span class="beat-dot" data-beat="1"></span>
+          <span class="beat-dot" data-beat="2"></span>
+          <span class="beat-dot" data-beat="3"></span>
+        </div>
+      </section>
+
+      <section class="control-card">
+        <div class="card-header">
+          <div>
+            <p class="card-kicker">Starting Key Center</p>
+            <h2>Absolute Labels</h2>
+          </div>
+        </div>
+
+        <label class="select-field" for="key-center-select">Choose a starting key center</label>
+        <select id="key-center-select" class="control-select" aria-describedby="key-center-note"></select>
+        <p id="key-center-note" class="tempo-note">
+          Selecting a key center adds absolute chord labels to mapped nodes while keeping the graph relative.
+        </p>
+      </section>
+
+      <section class="control-card">
+        <div class="card-header">
+          <div>
+            <p class="card-kicker">Expansion Toggles</p>
+            <h2>Harmonic Layers</h2>
+          </div>
+        </div>
+
+        <div class="toggle-list">
+          <label class="switch-row">
+            <input type="checkbox" data-feature="offTonicStarts">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-copy">
+              <strong>Phrase starts off tonic</strong>
+              <span>Launch openings from vi, ii, IV, or V instead of only I.</span>
+            </span>
+          </label>
+
+          <label class="switch-row">
+            <input type="checkbox" data-feature="modeMixture">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-copy">
+              <strong>Primary mode mixture</strong>
+              <span>Add borrowed iv, bVI, and bVII colors from the parallel minor.</span>
+            </span>
+          </label>
+
+          <label class="switch-row">
+            <input type="checkbox" data-feature="secondaryDominants">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-copy">
+              <strong>Secondary dominants</strong>
+              <span>Tonicize local targets like ii, iii, vi, and V before their arrival.</span>
+            </span>
+          </label>
+
+          <label class="switch-row">
+            <input type="checkbox" data-feature="colorTones">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-copy">
+              <strong>Extensions, sus, altered</strong>
+              <span>Decorate tonic, predominant, and dominant function without changing the lane.</span>
+            </span>
+          </label>
+
+          <label class="switch-row">
+            <input type="checkbox" data-feature="chromaticism">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-copy">
+              <strong>Chromaticism</strong>
+              <span>Expose #ivdim7, bII7, and bIII detours with directed resolution.</span>
+            </span>
+          </label>
+
+          <label class="switch-row">
+            <input type="checkbox" data-feature="modulation">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-copy">
+              <strong>Modulation</strong>
+              <span>Branch to a pivot chord, then a new dominant and tonic center.</span>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section class="control-card legend-card">
+        <p class="card-kicker">Color Map</p>
+        <ul class="legend-list">
+          <li><span class="legend-swatch category-entry"></span>Entry</li>
+          <li><span class="legend-swatch category-tonic"></span>Tonic family</li>
+          <li><span class="legend-swatch category-predominant"></span>Predominant</li>
+          <li><span class="legend-swatch category-dominant"></span>Dominant</li>
+          <li><span class="legend-swatch category-mixture"></span>Mode mixture</li>
+          <li><span class="legend-swatch category-secondary"></span>Secondary dominants</li>
+          <li><span class="legend-swatch category-color"></span>Extensions and sus</li>
+          <li><span class="legend-swatch category-chromatic"></span>Chromaticism</li>
+          <li><span class="legend-swatch category-modulation"></span>Modulation</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="main-panel">
+      <section class="graph-card">
+        <div class="card-header graph-header">
+          <div>
+            <p class="card-kicker">Interactive Graph</p>
+            <h2>Relative chord progression flowchart</h2>
+          </div>
+          <div class="status-pills">
+            <span id="visible-node-count" class="status-pill">0 nodes</span>
+            <span id="active-layer-count" class="status-pill">Core only</span>
+          </div>
+        </div>
+
+        <div class="graph-stage">
+          <svg id="progression-graph" viewBox="0 0 1040 720" role="img" aria-label="Relative chord progression network graph"></svg>
+          <div class="graph-overlay">Click a node to inspect likely exits.</div>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <article class="info-card">
+          <p class="card-kicker">Selected Chord</p>
+          <h2 id="selection-title">I</h2>
+          <p id="selection-description" class="selection-description"></p>
+
+          <div class="selection-meta">
+            <div>
+              <span>Function</span>
+              <strong id="selection-function"></strong>
+            </div>
+            <div>
+              <span>Layer</span>
+              <strong id="selection-concept"></strong>
+            </div>
+            <div>
+              <span>Absolute</span>
+              <strong id="selection-absolute"></strong>
+            </div>
+          </div>
+
+          <h3>Likely next moves</h3>
+          <ul id="selection-exits" class="chip-list"></ul>
+        </article>
+
+        <article class="info-card">
+          <p class="card-kicker">Active Logic</p>
+          <h2>What the graph allows right now</h2>
+          <ul id="logic-list" class="logic-list"></ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
